@@ -43,7 +43,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-s
 main{padding-block:20px 130px}
 .scr{animation:in .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.scr{animation:none}}.scr.still{animation:none}#qrbox{display:flex;justify-content:center;margin:14px 0 4px}.qrpin{position:relative}#qrbox svg{background:#fff;border-radius:14px;width:264px;height:264px}button.lvb{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:inherit;cursor:pointer}.lvpin{max-height:82vh;overflow:auto;position:relative}.lvx{position:absolute;top:10px;left:10px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}.lvh{display:block;font:800 18px Heebo;padding-left:40px}.lvt{margin:12px 0 4px;font-size:14px}.lvt.bad{color:var(--red)}.lvl2{list-style:none;margin:0;padding:0}.lvl2 li{display:grid;grid-template-columns:18px 1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:start}.lvl2 li span{font-weight:800;color:var(--mut)}.lvl2 li.y span{color:var(--ok)}.lvl2 li i{font-style:normal;color:var(--mut);font-size:12px}.lvl2 li em{grid-column:2/-1;font-style:normal;color:var(--red);font-size:13px}.rpend{background:var(--red);color:#fff;border-radius:22px;padding:22px 16px;text-align:center;margin-bottom:12px}.rpend .rpe-ic{font-size:40px;line-height:1}.rpend b{display:block;font:900 26px Heebo;margin-top:6px}.rpend span{display:block;opacity:.9;margin-top:4px}.scr.still .qi.dn button{animation:none}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}.scr.still{animation:none}.sndb{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:100%;margin-top:10px;padding:11px 16px;border-radius:16px;border:1px dashed var(--line);background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.sndb span{grid-row:1/3;font-size:22px}.sndb b{font-size:15px}.sndb small{color:var(--mut);font-size:12.5px}#sndfab{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom,0px));left:16px;z-index:35;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:evp 1.2s infinite alternate;cursor:pointer}.sndg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sndg button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:11px 12px;font:700 15px Heebo;cursor:pointer;text-align:start}.sndg button.on{border-color:var(--red)}.sndg button.on .ck2{background:var(--red);border-color:var(--red);color:#fff}.brief{background:#14181c;color:#f2f2f2;border-radius:20px;padding:18px 18px 16px;border-inline-start:6px solid var(--red)}.brh{font:900 20px Heebo;margin-bottom:8px}.mech{display:inline-block;background:var(--red);color:#fff;font:800 14px Heebo;padding:4px 12px;border-radius:99px;margin-bottom:10px}.brief p{font:600 17.5px/1.55 Heebo;margin:0 0 10px}.brief small{color:#a8b0b8;font-size:13px}#qrbox{display:flex;justify-content:center;margin:14px 0 4px}.qrpin{position:relative}#qrbox svg{background:#fff;border-radius:14px;width:264px;height:264px}button.lvb{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:inherit;cursor:pointer}.lvpin{max-height:82vh;overflow:auto;position:relative}.lvx{position:absolute;top:10px;left:10px;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}.lvh{display:block;font:800 18px Heebo;padding-left:40px}.lvt{margin:12px 0 4px;font-size:14px}.lvt.bad{color:var(--red)}.lvl2{list-style:none;margin:0;padding:0}.lvl2 li{display:grid;grid-template-columns:18px 1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:start}.lvl2 li span{font-weight:800;color:var(--mut)}.lvl2 li.y span{color:var(--ok)}.lvl2 li i{font-style:normal;color:var(--mut);font-size:12px}.lvl2 li em{grid-column:2/-1;font-style:normal;color:var(--red);font-size:13px}.rpend{background:var(--red);color:#fff;border-radius:22px;padding:22px 16px;text-align:center;margin-bottom:12px}.rpend .rpe-ic{font-size:40px;line-height:1}.rpend b{display:block;font:900 26px Heebo;margin-top:6px}.rpend span{display:block;opacity:.9;margin-top:4px}.scr.still .qi.dn button{animation:none}
 .door{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-bottom:12px;cursor:pointer;color:var(--ink);font:inherit}
 .door.main{background:var(--pur);border-color:var(--pur);color:#fff}
 .door .ic{grid-row:1/3;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--pur2)}
@@ -536,7 +536,7 @@ function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   FBP=add("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js").then(()=>add("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js")).then(()=>{firebase.initializeApp(FB_CONFIG);FBDB=firebase.database();return FBDB}).catch(()=>null);return FBP}
 const fbSet=(p,v)=>fbReady().then(db=>{if(db)db.ref(p).set(JSON.parse(JSON.stringify(v))).catch(()=>{})});
 function fbWatch(sid){if(!FB_CONFIG||!sid||(FBSUB&&FBSUB.sid===sid))return;if(FBSUB)FBSUB.off();FBSUB={sid,off:()=>{}};
-  fbReady().then(db=>{if(!db)return;const r=db.ref("s/"+sid),h=r.on("value",sn=>{LIVE[sid]=sn.val()||{};onLive(sid)});FBSUB={sid,off:()=>r.off("value",h)}})}
+  fbReady().then(db=>{if(!db)return;const r=db.ref("s/"+sid),h=r.on("value",sn=>{LIVE[sid]=fbNorm(sn.val());onLive(sid)});FBSUB={sid,off:()=>r.off("value",h)}})}
 function onLive(sid){const d=LIVE[sid]||{};
   {const x=load().find(q=>q.id===openId);if(x&&x.part&&x.sid===sid){
     if(d.start&&!x.run&&scr==="view"&&!d.end){startRun(d.start);return}
@@ -559,6 +559,43 @@ function lvBody(){const x=getX();if(!x||!LVK)return"";const d=LIVE[x.sid]||{},n=
 function lvDraw(){let el=$("#lvsheet");if(!LVK){if(el)el.remove();return}if(!el){el=document.createElement("div");el.id="lvsheet";el.className="psheet";el.innerHTML=`<div class="pin lvpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><div id="lvb"></div><p class="note" style="margin:10px 0 0">מתעדכן בזמן אמת</p></div>`;document.body.appendChild(el);
   el.onclick=e=>{if(e.target===el||e.target.closest(".lvx")){LVK=null;lvDraw()}}}$("#lvb").innerHTML=lvBody()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b){LVK=b.dataset.lv;lvDraw()}});
+
+/* ---- רעשי רקע לתרגול – נוצרים בטלפון (Web Audio), בלי קבצים ובלי אינטרנט ---- */
+const SFX={on:false,lv:1,L:{shot:1,mg:1,boom:1,heli:0,radio:1,siren:0},ctx:null,m:null,nb:null,tm:null,heli:null,sir:null};
+const SFXN={shot:"ירי בודד",mg:"צרורות ומקלעים",boom:"פיצוצים",heli:"מסוק",radio:"קשר",siren:"אזעקה"};
+function sfxInit(){if(SFX.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  const c=SFX.ctx=new C();SFX.m=c.createGain();SFX.m.gain.value=.8;const comp=c.createDynamicsCompressor();SFX.m.connect(comp);comp.connect(c.destination);
+  const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFX.nb=b}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function sfxNoise(t,dur,f,q,type,g0,dec,pan){const c=SFX.ctx,s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+dec);
+  const p=c.createStereoPanner?c.createStereoPanner():null;s.connect(fl);fl.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(SFX.m)}else g.connect(SFX.m);s.start(t,Math.random());s.stop(t+dur);return fl}
+function sfxShot(t,dist,pan){const v=1-dist*.75;sfxNoise(t,.35,1800-dist*1300,.7,"bandpass",.9*v,.12+dist*.25,pan);sfxNoise(t,.5,220,.8,"lowpass",.7*v,.18+dist*.3,pan)}
+function sfxBoom(t){const c=SFX.ctx,dist=Math.random(),pan=rnd(-.8,.8),f=sfxNoise(t,3.2,500,.5,"lowpass",1.3-dist*.6,2.4+dist,pan);f.frequency.setValueAtTime(900-dist*500,t);f.frequency.exponentialRampToValueAtTime(70,t+2);
+  const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(28,t+1.2);g.gain.setValueAtTime(.9-dist*.5,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g);g.connect(SFX.m);o.start(t);o.stop(t+1.5)}
+function sfxRadio(t){const dur=rnd(.6,1.8);sfxNoise(t,dur,2200,1.2,"bandpass",.16,dur,rnd(-.3,.3));const c=SFX.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=1150;g.gain.setValueAtTime(0,t+dur);g.gain.linearRampToValueAtTime(.08,t+dur+.01);g.gain.linearRampToValueAtTime(0,t+dur+.09);o.connect(g);g.connect(SFX.m);o.start(t+dur);o.stop(t+dur+.1)}
+function sfxHeli(on){const c=SFX.ctx;if(on&&!SFX.heli){const s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=260;const g=c.createGain();g.gain.value=0;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=17;lg.gain.value=.35;lfo.connect(lg);lg.connect(g.gain);
+    const v=c.createGain();v.gain.setValueAtTime(0,c.currentTime);v.gain.linearRampToValueAtTime(.9,c.currentTime+4);s.connect(f);f.connect(g);g.connect(v);v.connect(SFX.m);s.start();lfo.start();SFX.heli={s,lfo,v}}
+  else if(!on&&SFX.heli){const h=SFX.heli;SFX.heli=null;h.v.gain.linearRampToValueAtTime(0,c.currentTime+2);setTimeout(()=>{try{h.s.stop();h.lfo.stop()}catch(e){}},2200)}}
+function sfxSiren(on){const c=SFX.ctx;if(on&&!SFX.sir){const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type="sawtooth";o.frequency.value=850;l.frequency.value=.12;lg.gain.value=300;l.connect(lg);lg.connect(o.frequency);const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=1500;g.gain.value=.05;o.connect(f);f.connect(g);g.connect(SFX.m);o.start();l.start();SFX.sir={o,l}}
+  else if(!on&&SFX.sir){try{SFX.sir.o.stop();SFX.sir.l.stop()}catch(e){}SFX.sir=null}}
+function sfxTick(){if(!SFX.on)return;const c=SFX.ctx,t=c.currentTime+.05,k=[.45,1,1.9][SFX.lv],L=SFX.L;
+  if(L.shot&&Math.random()<.22*k){const d=Math.random(),pan=rnd(-1,1),n=Math.random()<.4?2:1;for(let i=0;i<n;i++)sfxShot(t+i*rnd(.25,.7),d,pan)}
+  if(L.mg&&Math.random()<.1*k){const d=Math.random(),pan=rnd(-1,1),n=Math.floor(rnd(4,14)),gap=rnd(.07,.11);for(let i=0;i<n;i++)sfxShot(t+i*gap+rnd(0,.01),d,pan)}
+  if(L.boom&&Math.random()<.035*k)sfxBoom(t+rnd(0,.4));
+  if(L.radio&&Math.random()<.07*k)sfxRadio(t);
+  sfxHeli(!!L.heli);sfxSiren(!!L.siren)}
+function sfxSet(on){sfxInit();if(!SFX.ctx)return;SFX.on=on;if(on){SFX.ctx.resume();clearInterval(SFX.tm);SFX.tm=setInterval(sfxTick,500);sfxTick()}else{clearInterval(SFX.tm);sfxHeli(false);sfxSiren(false)}sfxFab()}
+function sfxFab(){let f=$("#sndfab");if(SFX.on&&!f){f=document.createElement("button");f.id="sndfab";f.type="button";f.setAttribute("aria-label","רעשי רקע");f.textContent="🔊";document.body.appendChild(f)}else if(!SFX.on&&f)f.remove()}
+function sfxSheet(){let el=$("#sndsheet");if(el)el.remove();el=document.createElement("div");el.id="sndsheet";el.className="psheet";
+  const draw=()=>{el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh">🔊 רעשי רקע לתרגול</b><small>מפעילים ומשאירים ברקע – ממשיך גם בזמן התרגול</small>
+    <div class="sndg">${Object.entries(SFXN).map(([k,n])=>`<button type="button" class="${SFX.L[k]?"on":""}" data-snd="${k}"><span class="ck2">${SFX.L[k]?"✓":""}</span>${n}</button>`).join("")}</div>
+    <p class="lab" style="margin:12px 0 6px">עוצמת הקרב</p><div class="segs">${["שקט יחסי","בינוני","קרב"].map((n,i)=>`<button type="button" class="seg ${SFX.lv===i?"on":""}" data-sl="${i}">${n}</button>`).join("")}</div>
+    <button type="button" class="btn ${SFX.on?"ghost":""}" id="sndgo" style="margin-top:14px">${SFX.on?"⏹ עצירה":"▶ הפעלה"}</button><p class="note" style="margin:8px 0 0">באייפון: אם אין קול – בדקו שהווליום למעלה.</p></div>`;
+    el.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const k=b.dataset.snd;SFX.L[k]=SFX.L[k]?0:1;if(SFX.on)sfxTick();draw()});
+    el.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>{SFX.lv=+b.dataset.sl;draw()});
+    el.querySelector("#sndgo").onclick=()=>{sfxSet(!SFX.on);draw()}};
+  draw();document.body.appendChild(el);el.addEventListener("click",e=>{if(e.target===el||e.target.closest(".lvx"))el.remove()})}
+document.addEventListener("click",e=>{if(e.target.closest("#sndopen,#sndfab"))sfxSheet()});
 /* QR לקישור – סורקים מהטלפון של הממשב / הנפגע */
 function showQR(link,title,sub){let el=$("#qrsheet");if(el)el.remove();el=document.createElement("div");el.id="qrsheet";el.className="psheet";
   el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh">${esc(title)}</b><small>${esc(sub||"")}</small><div id="qrbox"><p class="note">טוען…</p></div><p class="note" style="text-align:center;margin:8px 0 0">סורקים עם המצלמה של הטלפון</p></div>`;document.body.appendChild(el);
@@ -707,7 +744,7 @@ function casCard(c,i,x,edit){const tx=txFor(c,x.who);
 let RP=null,rpT=null;
 const rpItems=(c,w)=>{const it=[["פנו אליך, שאלו איך קוראים לך ומה קרה","avpu"],["חיפשו פצעים בכל הגוף – הפכו והפשיטו אותך","hid"],["בדקו לך דופק ביד","hr"],["שמו לך פאלס על האצבע","spo2"]];
   if(w!=="mahlaka")it.push(["מדדו לך לחץ דם","bp"]);it.push(["הסתכלו לך בפה ושאלו אם קשה לנשום","aw"],["הסתכלו על החזה וספרו נשימות","rrc"],["בדקו לך את הראש","head"]);
-  txFor(c,w).forEach(t=>it.push(["ביצעו: "+t,""]));it.push(["כיסו וחיממו אותך",""],["הסבירו לך מה קורה ומה הלאה",""]);return it};
+  const tx=txFor(c,w);if(!tx.some(t=>/וריד|IO/.test(t)))it.push(["פתחו לך וריד ביד",""]);tx.forEach(t=>it.push(["ביצעו: "+t,""]));it.push(["כיסו וחיממו אותך",""],["הסבירו לך מה קורה ומה הלאה",""]);return it};
 function openRP(h,P){let p=P;if(!p){try{p=JSON.parse(unhex(h))}catch(e){return false}}if(!p)return false;const inj=INJS.find(i=>i.id===p.s);if(!inj||!WHO[p.w])return false;
   const c=Object.assign(mkCas(inj,(p.n||1)-1),p.e||{});RP={c,w:p.w,loc:p.l,sc:p.sc,sid:p.sid||"",items:rpItems(c,p.w),done:{},t0:0,el:0,on:false};return true}
 const rpNow=()=>RP.on?RP.el+(Date.now()-RP.t0)/1000:RP.el;
@@ -715,13 +752,20 @@ const fmtT=s=>s<0?`-${fmtT(-s)}`:`${Math.floor(s/60)}:${String(Math.floor(s%60))
 /* מה הנפגע המדומה אומר – בלי מונחים רפואיים ובלי רמזים לטיפול */
 const LAYC={g5:"יש לך חור בחזה ימין וקשה לך לנשום",s1:"יש לך פצע בחזה שמאל וקשה לך לנשום",k4:"כואב לך מאוד בצלעות בצד ימין כשאתה נושם",b6:"אתה משתעל דם וקשה לך לנשום",b1:"יש לך שריטות על החזה, הנשימה רגילה",b5:"כואבת לך הבטן כשנוגעים בה",g6:"הבטן שלך נפוחה וכואבת כשנוגעים בה",k6:"כואב לך בבטן שמאל למעלה כשנוגעים",f1:"יש לך כוויות בחזה",f2:"יש לך כוויות בחזה ובבטן",f4:"יש לך כוויה בכף היד",e1:"חם לך מאוד",e2:"קר לך ואתה רועד"};
 const layF=t=>{const [a,...r]=t.split(" – ");const keep=r.join(" – ").split(/,\s*/).filter(q=>q&&!/דורש|חשד|טיפול|מעקב|חבישה|כיסוי|קירור|חימום|הושבה|לא לוחצים|מגן|סכנה|פינוי|נשלט/.test(q));return (a+(keep.length?" – "+keep.join(", "):"")).replace("המטומה","נפיחות כחולה")};
-function sayVal(k){const c=RP.c;const worse=rpWorse();if(k==="avpu")return {A:"תענה כרגיל",V:"תענה רק כשצועקים עליך",P:"תגיב רק לכאב",U:"אל תגיב בכלל"}[worse?({A:"V",V:"P",P:"U",U:"U"})[c.avpu]:c.avpu];
-  if(k==="hr")return `דופק ${c.hr==="0"?"אין":c.hr}, ${worse&&c.rad==="חזק"?"חלש":c.rad}`;
-  if(k==="spo2")return c.spo2==="—"||shockish(c)||worse?"הפאלס לא נותן מדידה":`סטורציה ${c.spo2}`;
-  if(k==="bp")return `לחץ דם ${c.bp}`;if(k==="rr")return `${c.rr} נשימות בדקה`;
+/* המצב הנוכחי של הנפגע המדומה – מחמיר בלי טיפול ומגיב לפעולות שבוצעו בו, כמו בצ׳קליסט */
+function rpCas(){const c=RP.c,o={...(rpWorse()?worseVit(c):c)};o.sec=SEC0[c.src]||"";o.ed=c.src==="f1";o.adj=false;
+  (RP.evs||[]).forEach(e=>{const d=evOf(e.id);if(!d||!d.adj)return;const N=k=>parseInt(o[k],10);for(const[k,a]of Object.entries(d.adj)){if(k==="aw")o.sec=a;else if(typeof a==="string")o[k]=a;else if(!isNaN(N(k))&&N(k)>0)o[k]=String(k==="spo2"?Math.max(70,N(k)+a):N(k)+a)}});
+  Object.keys(RP.done).map(Number).sort((a,b)=>RP.done[a]-RP.done[b]).forEach(i=>{const t=(RP.items[i]||[""])[0];if((RP.items[i]||[])[1])return;const a=actOf(t.replace(/^ביצעו: /,""));if(a)actFx(o,a,{cas:[c]},0)});return o}
+const layAw=o=>{const rr=parseInt(o.rr,10);if(!rr)return "אל תנשום – תשכב בלי לזוז";const p=[];if(o.sec)p.push(/קיא/.test(o.sec)?"יש לך קיא בפה":/דם/.test(o.sec)?"יש לך דם בפה":/(^|\s)פיח/.test(o.sec)?"יש לך פיח בפה":"יש לך הפרשות בפה");if(/נפיחות בצוואר/.test(o.sec))p.push("הצוואר שלך נפוח");
+  if(isUnc(o)&&!o.adj)p.push("תשמיע נחירות");if(o.ed)p.push("הקול שלך צרוד");if(rr>=24||parseInt(o.spo2,10)<92)p.push("תגיד שקשה לך לנשום");return p.length?p.join(" · "):"תדבר רגיל ותגיד שאתה נושם בסדר"};
+function sayVal(k){const c=RP.c,o=rpCas(),rr=parseInt(o.rr,10);
+  if(k==="avpu")return {A:"תענה כרגיל",V:"תענה רק כשצועקים עליך",P:"תגיב רק לכאב",U:"אל תגיב בכלל"}[o.avpu]||"תענה כרגיל";
+  if(k==="hr")return o.hr==="0"?"אין דופק":`דופק ${o.hr}, ${o.rad}`;
+  if(k==="spo2")return o.spo2==="—"||shockish(o)?"הפאלס לא נותן מדידה":`סטורציה ${o.spo2}`;
+  if(k==="bp")return `לחץ דם ${o.bp}`;if(k==="rr")return `${o.rr} נשימות בדקה`;
   const f=FND[c.src]||[];if(k==="hid")return layF(f[0]||FDEF[0]);if(k==="head")return f[2]?layF(f[2]):"אין לך כלום בראש";
-  if(k==="rrc")return `${c.rr} נשימות בדקה · ${LAYC[c.src]||"הנשימה שלך רגילה"}`;
-  if(k==="aw"){const ev=(RP.evs||[]).map(e=>e.id),o={...c,sec:ev.includes("vomit")?"קיא בפה":SEC0[c.src]||"",ed:c.src==="f1",avpu:worse?({A:"V",V:"P",P:"U",U:"U"})[c.avpu]:c.avpu};return awTxt(o)}return ""}
+  if(k==="rrc")return !rr?"אתה לא נושם":`${rr} נשימות בדקה · ${LAYC[c.src]||(rr<10?"תנשום לאט ושטוח":rr>=24?"תנשום מהר":"הנשימה שלך רגילה")}`;
+  if(k==="aw")return layAw(o);return ""}
 const EVB_LAY={
  vomit:[["עצרו וחזרו לבדוק לך את הנשימה","med"],["סובבו אותך על הצד","med"],["ניקו לך את הפה","med"],["בדקו שוב אם קל לך לנשום","med"],["שמו שוב פאלס על האצבע","med"]],
  seize:[["שמרו לך על הראש ולא הכניסו כלום לפה","med"],["אחרי הפרכוס חזרו לבדוק אותך מההתחלה","med"],["בדקו אם אתה מגיב","med"],["הסתכלו לך בעיניים עם פנס","med"],["ניקו לך את הפה","med"],["פתחו לך את נתיב האוויר – הרימו לסת או הכניסו צינור לפה","med"],["בדקו לך דופק ביד","med"],["נתנו לך תרופה נגד פרכוס","mtb"],["נתנו לך חמצן","tg"]],
@@ -739,16 +783,26 @@ function rpEvTick(){if(!RP.on)return;RP.evs=RP.evs||[];const t=rpNow(),due=[90,2
   RP.evs.push({id:e.id,t:Math.round(t)});(EVB_LAY[e.id]||EVB[e.id]||[]).filter(([,l])=>lvOK(l,RP.w)).forEach(([q])=>RP.items.push(["⚡ "+q,""]));try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(_){}drawRP()}
 const rpWorse=()=>{const crit=RP.items.findIndex(x=>x[0].startsWith("ביצעו:"));return RP.c.tri==="u"&&crit>=0&&!RP.done[crit]&&rpNow()>180};
 function rpStart(t0){RP.on=true;RP.t0=t0||Date.now();RP.el=0;clearInterval(rpT);let lw=rpWorse();rpT=setInterval(()=>{const e=$("#rpc");if(e)e.textContent=fmtT(rpNow());rpEvTick();if(rpWorse()!==lw){lw=rpWorse();drawRP()}},500)}
+/* Firebase הופך אובייקט עם מפתחות מספריים למערך עם חורים – מחזירים לאובייקט רגיל */
+const objN=o=>{const r={};if(o&&typeof o==="object")for(const k of Object.keys(o))if(o[k]!=null)r[k]=o[k];return r};
+function fbNorm(v){const d=v&&typeof v==="object"?{...v}:{};["parts","rp","live","L"].forEach(k=>{if(d[k])d[k]=objN(d[k])});if(d.rp)for(const n in d.rp){const r={...d.rp[n]};r.done=objN(r.done);r.items=Array.isArray(r.items)?r.items:Object.values(objN(r.items));d.rp[n]=r}if(d.parts)for(const n in d.parts){const q={...d.parts[n]};["mi","er"].forEach(k=>{if(q[k]&&!Array.isArray(q[k]))q[k]=Object.values(objN(q[k]))});d.parts[n]=q}return d}
 let RPW=0;function rpWatch(){if(RPW||!RP.sid||!FB_CONFIG)return;RPW=1;fbReady().then(db=>{if(!db)return;db.ref(`s/${RP.sid}/start`).on("value",sn=>{const v=sn.val();if(v&&!RP.on&&!RP.el){rpStart(Math.min(v,Date.now()));drawRP()}});
   db.ref(`s/${RP.sid}/end`).on("value",sn=>{if(sn.val()&&!RP.ended){if(RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT)}RP.ended=1;drawRP()}});
   db.ref(`s/${RP.sid}/pause`).on("value",sn=>{const v=sn.val();if(!v||!RP.t0)return;if(v.pa&&RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT);drawRP()}else if(!v.pa&&!RP.on&&RP.el){RP.on=true;RP.t0=Date.now();rpStart(Date.now()-RP.el*1000);drawRP()}})})}
-function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySelector("#app .rpt");rpWatch();if(RP.sid)fbSet(`s/${RP.sid}/rp/${c.n}`,{n:c.n,t:c.t,items:RP.items.map(q=>q[0]),done:RP.done,el:Math.round(rpNow())});
+const rpActH=()=>{const c=RP.c,w=rpWorse();return `<div class="act ${w?"bad":""}" id="rpw"><b>${w?"המצב שלך מחמיר":"איך לשחק"}</b>${esc(w?c.dyn:c.see)}</div>`};
+const rpList=()=>RP.items.map(([t,k],i)=>`<div class="qi ${RP.done[i]!=null?"dn":""}"><span>${esc(t)}${RP.done[i]!=null?`<small>בוצע ב-${fmtT(RP.done[i])}</small>`:""}</span><button data-q="${i}">${RP.done[i]!=null?"✓":"בוצע"}</button>${RP.done[i]!=null&&k?`<div class="say">תגיד: ${esc(sayVal(k))}</div>`:""}</div>`).join("");
+function rpPush(){if(RP.sid)fbSet(`s/${RP.sid}/rp/${RP.c.n}`,{n:RP.c.n,t:RP.c.t,items:RP.items.map(q=>q[0]),done:RP.done,el:Math.round(rpNow())})}
+/* לחיצה על "בוצע" – מעדכנים רק את הרשימה, בלי לבנות את המסך מחדש (בלי הבהוב) */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b||!RP||RP.ended)return;const i=+b.dataset.q;
+  if(RP.done[i]!=null)delete RP.done[i];else{if(!RP.on&&!RP.el&&$("#rpgo"))$("#rpgo").click();RP.done[i]=Math.round(rpNow())}
+  const q=$("#rpq");if(!q){drawRP();return}q.innerHTML=rpList();const n=$("#rpcnt");if(n)n.textContent=`בוצעו ${Object.keys(RP.done).length} מתוך ${RP.items.length}`;const w=$("#rpw");if(w)w.outerHTML=rpActH();rpPush()});
+function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySelector("#app .rpt");rpWatch();rpPush();
   $("#app").innerHTML=`<div class="scr${again?" still":""}"><div class="sum"><div class="rpt"><div><span class="note">פצוע ${c.n}${RP.loc&&LOC[RP.loc]?" · "+LOC[RP.loc].n:""}</span><b>${esc(c.t)}</b></div><div class="clk"><div id="rpc">${fmtT(rpNow())}</div>${RP.ended?`<p class="pzn">🏁 המדריך סיים את התרגול – אי אפשר לסמן יותר. אפשר להעתיק את המשוב.</p>`:""}<button class="mini pri" id="rpgo" ${RP.ended?"hidden":""}>${RP.on?"עצירה":RP.el?"המשך":RP.sid&&FB_CONFIG?"התחלה בלי לחכות":"התחלה – החובש הגיע"}</button></div></div></div>
    ${(RP.evs||[]).filter(e=>e.id).map(e=>{const d=evOf(e.id);return `<div class="act bad"><b>⚡ ${fmtT(e.t)} – עכשיו תשחק: ${esc(d.n)}</b>${esc(d.see)}</div>`}).reverse().join("")}
-   <div class="act ${w?"bad":""}"><b>${w?"המצב שלך מחמיר":"איך לשחק"}</b>${esc(w?c.dyn:c.see)}</div>
+   ${rpActH()}
    <p class="note">כשהחובש עושה משהו – לוחצים ״בוצע״. כשהוא מודד, מופיע מה להגיד לו.</p>
-   ${RP.items.map(([t,k],i)=>`<div class="qi ${RP.done[i]!=null?"dn":""}"><span>${esc(t)}${RP.done[i]!=null?`<small>בוצע ב-${fmtT(RP.done[i])}</small>`:""}</span><button data-q="${i}">${RP.done[i]!=null?"✓":"בוצע"}</button>${RP.done[i]!=null&&k?`<div class="say">תגיד: ${esc(sayVal(k))}</div>`:""}</div>`).join("")}
-   <div class="sum" style="margin-top:14px"><b>משוב למתרגל</b><p class="note" style="margin:4px 0 10px">בוצעו ${Object.keys(RP.done).length} מתוך ${RP.items.length} · ${fmtT(rpNow())}</p><button class="btn" id="rpcopy">העתקת המשוב לשליחה</button></div></div>`;
+   <div id="rpq">${rpList()}</div>
+   <div class="sum" style="margin-top:14px"><b>משוב למתרגל</b><p class="note" style="margin:4px 0 10px" id="rpcnt">בוצעו ${Object.keys(RP.done).length} מתוך ${RP.items.length}</p><button class="btn" id="rpcopy">העתקת המשוב לשליחה</button></div></div>`;
   if(RP.ended){const dn=Object.keys(RP.done).length,N=RP.items.length,pc=N?Math.round(dn/N*100):0;
     $("#app").innerHTML=`<div class="scr"><div class="rpend"><div class="rpe-ic">🏁</div><b>התרגול הסתיים</b><span>פצוע ${c.n} · ${esc(c.t)}</span></div>
     <div class="sumk" style="grid-template-columns:1fr 1fr"><div><b>${fmtT(rpNow())}</b><span>זמן תרגול</span></div><div class="${pc>=80?"ok":"bad"}"><b>${dn}/${N}</b><span>פעולות שבוצעו בך</span></div></div>
@@ -757,7 +811,7 @@ function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySele
     <p class="note" style="margin:12px 2px">${RP.sid&&FB_CONFIG?"המשוב שלך כבר הגיע למדריך. ":"העתיקו את המשוב ושלחו למדריך. "}תודה ששיחקתם נפגע!</p><button class="btn" id="rpcopy">העתקת המשוב</button></div>`;scrollTo(0,0)}
   else{if(again)scrollTo(0,y0);
   $("#rpgo").onclick=()=>{if(RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT)}else{const el=RP.el;rpStart(Date.now()-el*1000);RP.el=0;RP.t0=Date.now()-el*1000}drawRP()};
-  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{if(RP.ended)return;const i=+b.dataset.q;if(RP.done[i]!=null)delete RP.done[i];else{if(!RP.on&&!RP.el)$("#rpgo").click();RP.done[i]=Math.round(rpNow())}drawRP()})}
+  }
   $("#rpcopy").onclick=async()=>{const t=`*משוב נפגע מדומה – פצוע ${c.n}: ${c.t}*\nזמן: ${fmtT(rpNow())} · בוצעו ${Object.keys(RP.done).length}/${RP.items.length}\n\n`+RP.items.map(([q],i)=>`${RP.done[i]!=null?"✅":"❌"} ${q}${RP.done[i]!=null?` (${fmtT(RP.done[i])})`:""}`).join("\n");
     try{await navigator.clipboard.writeText(t);$("#rpcopy").textContent="הועתק – שלחו למדריך"}catch(e){$("#rpcopy").textContent="ההעתקה נחסמה בדפדפן"}}}
 
@@ -943,13 +997,8 @@ function baseCas(x,R,i){const c=x.cas[i],first=firstTx(x,R,i),t=rTime(R);const w
     if(w){const m=Math.max(0,(end-WORSE_AT)/60);if(m>0){if(!isNaN(N("hr"))&&N("hr")>0)o.hr=String(Math.min(165,N("hr")+Math.round(5*m)));if(!isNaN(N("rr"))&&N("rr")>0)o.rr=String(Math.min(40,N("rr")+Math.round(2*m)));
       const b=/(\d+)\/(\d+)/.exec(o.bp||"");if(b)o.bp=`${Math.max(50,+b[1]-Math.round(6*m))}/${Math.max(30,+b[2]-Math.round(4*m))}`;if(m>=2)o.rad="לא נמוש";if(m>=3)o.avpu={A:"V",V:"P",P:"U",U:"U"}[o.avpu]||o.avpu}}}
   o.sec=SEC0[c.src]||"";o.ed=c.src==="f1";o.adj=false;return o}
-function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
-  (R.evs||[]).forEach(e=>{if(e.ci===i){const d=evOf(e.id);if(d&&d.adj)tl.push([e.t,0,d.adj])}});(R.man||[]).forEach(m=>{if(m.ci===i)tl.push([m.t,0,m.adj])});
-  ckRows(x,R).forEach(r=>{if(r.ci===-1||r.ci===i){const a=actOf(r.t);if(a)tl.push([r.at,1,a])}});
-  tl.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const N=k=>parseInt(o[k],10),S=(k,v)=>{o[k]=String(v)};
-  for(const [,ty,v] of tl){
-    if(!ty){for(const[k,a]of Object.entries(v)){if(k==="bpd"){const b=/(\d+)\/(\d+)/.exec(o.bp||"");if(b)o.bp=`${Math.max(40,+b[1]+a)}/${Math.max(20,+b[2]+Math.round(a*.7))}`;continue}if(k==="avd"){o.avpu={A:"V",V:"P",P:"U",U:"U"}[o.avpu]||o.avpu;continue}if(k==="aw")o.sec=a;else if(typeof a==="string")o[k]=a;else if(!isNaN(N(k))&&N(k)>0)S(k,k==="spo2"?Math.max(70,N(k)+a):N(k)+a)}continue}
-    const unc=isUnc(o);
+/* השפעת פעולה על המדדים – משותף לצ׳קליסט ולנפגע המדומה */
+function actFx(o,v,x,i){const N=k=>parseInt(o[k],10),S=(k,val)=>{o[k]=String(val)},unc=isUnc(o);
     switch(v){case"mouth":o.sec="";break;case"jt":if(unc)o.adj=true;break;
      case"intub":break;
      case"sit":if(!unc){if(N("rr")>20)S("rr",N("rr")-3);if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+2))}break;
@@ -959,6 +1008,13 @@ function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
      case"plasma":{const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+12}/${+m[2]+8}`;if(N("hr")>100)S("hr",N("hr")-8);if(o.rad==="לא נמוש")o.rad="חלש";break}
      case"actiq":case"anal":case"painx":if(N("hr")>90)S("hr",N("hr")-6);break;
      case"cat":case"pack":case"foley":case"press":case"fx":if(N("hr")>100)S("hr",N("hr")-4);break}}
+function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
+  (R.evs||[]).forEach(e=>{if(e.ci===i){const d=evOf(e.id);if(d&&d.adj)tl.push([e.t,0,d.adj])}});(R.man||[]).forEach(m=>{if(m.ci===i)tl.push([m.t,0,m.adj])});
+  ckRows(x,R).forEach(r=>{if(r.ci===-1||r.ci===i){const a=actOf(r.t);if(a)tl.push([r.at,1,a])}});
+  tl.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const N=k=>parseInt(o[k],10),S=(k,v)=>{o[k]=String(v)};
+  for(const [,ty,v] of tl){
+    if(!ty){for(const[k,a]of Object.entries(v)){if(k==="bpd"){const b=/(\d+)\/(\d+)/.exec(o.bp||"");if(b)o.bp=`${Math.max(40,+b[1]+a)}/${Math.max(20,+b[2]+Math.round(a*.7))}`;continue}if(k==="avd"){o.avpu={A:"V",V:"P",P:"U",U:"U"}[o.avpu]||o.avpu;continue}if(k==="aw")o.sec=a;else if(typeof a==="string")o[k]=a;else if(!isNaN(N(k))&&N(k)>0)S(k,k==="spo2"?Math.max(70,N(k)+a):N(k)+a)}continue}
+    actFx(o,v,x,i);}
   if(tubeOK(R,i)){o.adj=true;o.sec="";o.tube=true;o.rr="12";o.cric=!tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed"));if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+8))}
   return o}
 function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return["pack","press"];if(isUnc(c0))return["jt","intub","mouth","vent"];
@@ -1146,7 +1202,7 @@ function triBlock(x){if(x.cas.length<2)return"";const T=RUN.tri||{},done=x.cas.e
   return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">T</b><span>טריאז׳ – סיווג כל הפצועים</span></div>${x.cas.map((c,i)=>{const v=T[i],ok=v&&v[0]===c.tri;
    return `<div class="trr"><span><b>${c.n}.</b> ${esc(c.t)}</span><span class="pch">${TRIO.map(([k,n])=>`<button type="button" class="${v&&v[0]===k?(ok?"on":"on err"):""}" data-tri="${i}" data-tv="${k}">${n}</button>`).join("")}</span>${v&&!ok?`<span class="rsp bad">⚠ סיווג שגוי – הנכון: ${TRI[c.tri]}</span>`:""}</div>`}).join("")}</div>`}
 function frBlock(x){const L=RUN.fr||[];if(!L.length)return"";return `<div class="blk evblk frblk"><div class="bh"><b class="lt">+</b><span>ממצאים מהסריקה – דורשים טיפול</span></div>${L.map((r,n)=>rowHTML(r.t+(x.cas.length>1?` (פצוע ${x.cas[r.ci].n})`:""),"F"+n,x,r.ci,"")).join("")}</div>`}
-let RT={};window.dbgRun=()=>RUN;window.dbgDraft=()=>draft;
+let RT={};window.dbgRun=()=>RUN;window.dbgRP=()=>RP;window.dbgDraft=()=>draft;
 function rowHTML(t,k,x,ci,fw,who){RT[k]={t,ci,who};const v=RUN.ck[k],tr=x.fb!=="rp",vv=tr?rowVit(t,x,k,ci):"",rs=(RUN.rs&&RUN.rs[k])||[];
   const tag=(isBonus(t)?`<b class="bn">בונוס</b>`:"")+(who&&who.length&&x.cas.length>1&&!isBonus(t)?`<b class="rw">${who.map(i=>"פצוע "+x.cas[i].n).join(", ")}</b>`:"");
   return `<label class="ri ${v?"ck":""}"><input type="checkbox" data-ck="${k}" ${v?"checked":""}><span><span class="rt0">${esc(t)}</span>${tag}${vv}${fw||""}${v&&tr&&rs.length?rs.map(q=>`<span class="rsp ${/⚠/.test(q)?"bad":""}">${esc(q)}</span>`).join(""):""}${v&&actOf(t)==="painx"?painUI(x,k):""}${v&&SUBM[actOf(t)]?`<span class="pch"><button type="button" class="${RUN.sm&&RUN.sm[k]?"on":""}" data-sm="${k}">${RUN.sm&&RUN.sm[k]?"✓ ":""}${esc(subLab(actOf(t)))}</button></span>`:""}${v&&IVROW.test(t)?ivUI(x,k):""}${v&&TUBEROW.test(t)?tubeUI(x,k):""}</span>${v?`<small>${fmtT(v)}</small>`:""}</label>`}
@@ -1167,7 +1223,7 @@ function statsHTML(l){const D=l.filter(x=>x.status==="done"&&WHO[x.who]).map(x=>
    ${F.length?`<div class="sumk" style="margin-top:10px"><div><b>${F.length}</b><span>תרגולים</span></div><div class="${avg>=80?"ok":"bad"}"><b>${avg}%</b><span>ציון חובה ממוצע</span></div><div><b>${F[0].s.pct}%</b><span>אחרון</span></div></div>
    ${pts.length>1?`<svg viewBox="0 0 ${W} ${H}" class="spk" role="img" aria-label="מגמת ציונים"><line x1="0" x2="${W}" y1="${ys(80)}" y2="${ys(80)}" class="g80"/><polyline points="${pts.map((q,i)=>xs(i)+","+ys(q.s.pct)).join(" ")}"/>${pts.map((q,i)=>`<circle cx="${xs(i)}" cy="${ys(q.s.pct)}" r="3.5"/>`).join("")}</svg><p class="note" style="margin:0">מגמת ציוני החובה ב-${pts.length} התרגולים האחרונים · הקו המקווקו = 80%</p>`:""}
    ${top.length?`<h3 class="sh">הטעויות שחוזרות הכי הרבה</h3><ul class="bl">${top.map(([m,n])=>`<li>${esc(m)} <small>(${n} פעמים)</small></li>`).join("")}</ul>`:""}`:`<p class="note">אין עדיין תרגולים שהסתיימו לצוות הזה.</p>`}</div>`}
-function rpSummary(x){const R=x.run,dur=elapsed(R),RF=Object.values(x.rpf||{}).sort((a,b)=>a.n-b.n),T=R.tri||{};
+function rpSummary(x){const R=x.run,dur=elapsed(R),RF=Object.values(objN(x.rpf)).sort((a,b)=>a.n-b.n),T=R.tri||{};
   const trs=x.cas.length>=2?x.cas.map((c,i)=>{const v=T[i];return !v?`פצוע ${c.n}: לא סווג`:v[0]===c.tri?`פצוע ${c.n}: ${TRI[c.tri]} ✓`:`פצוע ${c.n}: סווג ${TRI[v[0]]} – הנכון ${TRI[c.tri]} ✗`}):[];
   const rows=RF.map(r=>{const it=r.items||[],dn=r.done||{},ms=it.filter((_,k)=>dn[k]==null);return {r,dn:Object.keys(dn).length,tot:it.length,ms}});
   const avg=rows.length?Math.round(rows.reduce((a,q)=>a+(q.tot?q.dn/q.tot*100:0),0)/rows.length):0;
@@ -1214,9 +1270,9 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
     ...(R.notes.length?["","*הערות:*",...R.notes.map(n=>`${fmtT(n.el)} – ${n.t}`)]:[])].join("\n");
   const mi=miss.flatMap(g=>g.replace(/^[^:]*:\s*/,"").split(" · ")).filter(Boolean);SCORE={pct,bD,bA,mi,er:perr.length,part:(x.part||x.allCas)?{n:x.cas[0].n,t:x.cas[0].t,pct,bD,bA,mi:mi.slice(0,10),er:perr.slice(0,6)}:null};
   const code=x.part?"\n\nקוד סיכום: "+hex(JSON.stringify({n:x.cas[0].n,t:x.cas[0].t,pct,bD,bA,mi:mi.slice(0,10),er:perr.slice(0,6)})):"";
-  const P=Object.values(x.parts||{}).sort((a,b)=>a.n-b.n);
+  const P=Object.values(objN(x.parts)).sort((a,b)=>a.n-b.n);
   const ptxt=P.length?["","*סיכום משולב מהממשבים:*",...P.map(q=>`פצוע ${q.n} (${q.t}): ${q.pct}% · בונוס +${q.bD}${q.mi&&q.mi.length?" · חסר: "+q.mi.slice(0,4).join(", "):""}`),`ממוצע: ${Math.round(P.reduce((a,q)=>a+q.pct,0)/P.length)}%`].join("\n"):"";
-  const RF=Object.values(x.rpf||{}).sort((a,b)=>a.n-b.n);
+  const RF=Object.values(objN(x.rpf)).sort((a,b)=>a.n-b.n);
   const rtxt=RF.length?["","*משוב הנפגעים המדומים:*",...RF.map(r=>{const it=r.items||[],dn=r.done||{},ms=it.filter((_,k)=>dn[k]==null);return `פצוע ${r.n}: ${Object.keys(dn).length}/${it.length} בוצעו${ms.length?" · לא בוצע: "+ms.slice(0,5).join(", "):""}`})].join("\n"):"";
   SUMTXT=txt+ptxt+rtxt+code;
   return `<div class="sumk"><div><b>${fmtT(dur)}</b><span>זמן תרגול</span></div><div class="${pct>=80?"ok":"bad"}"><b>${pct}%</b><span>ציון חובה</span></div><div class="bon"><b>+${bD}</b><span>בונוס מתוך ${bA}</span></div></div>
@@ -1235,8 +1291,8 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
    ${casH}
    ${(R.evs||[]).length?`<h3 class="sh">אירועים</h3>${evSum(x,R).map(e=>`<div class="srow"><b>${esc(e.s)}</b><span>${e.ok?esc(e.h):`<em class="bad">${esc(e.h)}</em>`}</span></div>`).join("")}`:""}
    ${R.notes.length?`<h3 class="sh">הערות</h3>${R.notes.map(n=>`<div class="nt">${esc(n.t)}<small>${fmtT(n.el)}</small></div>`).join("")}`:""}
-   ${(()=>{const P=Object.values(x.parts||{}).sort((a,b)=>a.n-b.n);return P.length?`<h3 class="sh">סיכום משולב מהממשבים</h3>${P.map(q=>`<div class="srow"><b>פצוע ${q.n}. ${esc(q.t)}</b><span>${q.pct}% · בונוס +${q.bD}${q.er&&q.er.length?` · <em class="bad">${q.er.length} טעויות</em>`:""}</span></div>${q.mi&&q.mi.length?`<p class="note" style="margin:2px 0 8px">חסר: ${esc(q.mi.slice(0,6).join(" · "))}</p>`:""}`).join("")}<p class="note"><b>ממוצע כל הפצועים: ${Math.round(P.reduce((a,q)=>a+q.pct,0)/P.length)}%</b></p>`:""})()}
-   ${(()=>{const RF=Object.values(x.rpf||{}).sort((a,b)=>a.n-b.n);return RF.length?`<h3 class="sh">משוב הנפגעים המדומים</h3>${RF.map(r=>{const it=r.items||[],dn=r.done||{},ms=it.filter((_,k)=>dn[k]==null);return `<div class="srow"><b>פצוע ${r.n}. ${esc(r.t||"")}</b><span>${Object.keys(dn).length}/${it.length} בוצעו</span></div>${ms.length?`<p class="note" style="margin:2px 0 8px">לא בוצע: ${esc(ms.join(" · "))}</p>`:""}`}).join("")}`:""})()}
+   ${(()=>{const P=Object.values(objN(x.parts)).sort((a,b)=>a.n-b.n);return P.length?`<h3 class="sh">סיכום משולב מהממשבים</h3>${P.map(q=>`<div class="srow"><b>פצוע ${q.n}. ${esc(q.t)}</b><span>${q.pct}% · בונוס +${q.bD}${q.er&&q.er.length?` · <em class="bad">${q.er.length} טעויות</em>`:""}</span></div>${q.mi&&q.mi.length?`<p class="note" style="margin:2px 0 8px">חסר: ${esc(q.mi.slice(0,6).join(" · "))}</p>`:""}`).join("")}<p class="note"><b>ממוצע כל הפצועים: ${Math.round(P.reduce((a,q)=>a+q.pct,0)/P.length)}%</b></p>`:""})()}
+   ${(()=>{const RF=Object.values(objN(x.rpf)).sort((a,b)=>a.n-b.n);return RF.length?`<h3 class="sh">משוב הנפגעים המדומים</h3>${RF.map(r=>{const it=r.items||[],dn=r.done||{},ms=it.filter((_,k)=>dn[k]==null);return `<div class="srow"><b>פצוע ${r.n}. ${esc(r.t||"")}</b><span>${Object.keys(dn).length}/${it.length} בוצעו</span></div>${ms.length?`<p class="note" style="margin:2px 0 8px">לא בוצע: ${esc(ms.join(" · "))}</p>`:""}`}).join("")}`:""})()}
    ${!x.part&&x.cas.length>1&&!FB_CONFIG?`<details class="tx" style="margin-top:12px"><summary>צירוף סיכומים מהממשבים</summary><p class="note">מדביקים כאן את ההודעות שהממשבים שלחו בוואטסאפ (אפשר כמה ביחד)</p><textarea id="parts" rows="4" class="pta" placeholder="הדבקה…"></textarea><button class="mini pri" id="partsadd">צירוף</button></details>`:""}
    <button class="btn" id="sumcopy" style="margin-top:14px">העתקת הסיכום לוואטסאפ</button><button class="btn ghost" id="pdf" style="margin-top:8px">ייצוא ל-PDF</button>`}
 let SUMTXT="",SCORE=null;
@@ -1249,6 +1305,12 @@ const SCREENS={home:{t:"בתרנגול",s:"תרגולי טראומה לפי הס
   hist:{t:"תרגולים קודמים",s:"נשמרים בטלפון הזה בלבד"},view:{t:"פרטי תרגול",s:""},run:{t:"תרגול פעיל",s:""}};
 const lvlHTML=(L,pre)=>(L.secs||[[null,L.l]]).map(([h,l],k)=>`<div class="lvl"><h3>${L.t}${h?" – "+h:""}${pre&&k===0&&!h?" – מה יידרש":""}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 const scOf=x=>SCN.find(s=>s[0]===x.scen);
+/* תדריך פתיחה – מה שהצוות יודע לפני שהשעון רץ */
+const CATHINT={fire:"הכוח עדיין במגע – נכנסים לטיפול רק כשהזירה מאובטחת.",blast:"ייתכנו מטענים נוספים – מבצעים סריקות ונכנסים בציר בטוח.",terror:"המחבל נוטרל, הזירה בתהליך אבטחה.",vehicle:"ייתכן שיש לכודים ברכב – היערכו לחילוץ.",accident:"אירוע בטיחות, הזירה בטוחה.",env:"אין איום בזירה."};
+const MECH=[[/נ״ט|טיל נ/,"טיל נ״ט"],[/רחפן|כטב״ם/,"רחפן נפץ"],[/פצמ״ר|תלול|רקטה/,"ירי תלול מסלול"],[/קריסת מבנה|הריסות/,"קריסת מבנה"],[/מוקש/,"מוקש"],[/רימון/,"רימון"],[/מטען|ממולכד|פיצוץ/,"מטען"],[/צלף|צלפ/,"ירי צלפים"],[/דקירה|דוקר/,"דקירה"],[/להב|חתך/,"חתך מלהב"],[/דריסה|רכב פוגע/,"דריסה"],[/התהפכות|תאונה|התנגשות/,"תאונת רכב"],[/נמחצ|מעיכה/,"מעיכה"],[/פליטה|פליטת/,"פליטת כדור"],[/נפילה|נפל/,"נפילה"],[/התחשמלות/,"התחשמלות"],[/פחמן חד/,"הרעלת פחמן חד-חמצני"],[/עשן|אבק/,"שאיפת עשן"],[/נחש/,"הכשת נחש"],[/כוויה|התלקחות|שריפה/,"כוויה"],[/אבן|אבנים/,"יידוי אבנים"],[/חום|מסע/,"מכת חום"],[/רטוב|קור|חורף|היפותרמיה/,"היפותרמיה"],[/ירי|אש|היתקלות|מארב|יורה|הסתערות|חטיפה|מחבלים/,"ירי מנשק קל"]];
+const mechOf=sc=>{const t=(sc[2]||"")+" "+(sc[3]||"");const m=MECH.find(([r])=>r.test(t));return m?m[1]:""};
+function briefHTML(x){const sc=scOf(x)||[],n=x.cas.length,loc=x.loc&&LOC[x.loc]?LOC[x.loc].n:"";
+  return `<div class="brief"><div class="brh">📻 קראו לכם בקשר</div>${mechOf(sc)?`<span class="mech">${esc(mechOf(sc))}</span>`:""}<p>${loc?esc(loc)+" – ":""}${esc(sc[3]||sc[2]||"")}. כרגע ידוע על ${n===1?"פצוע אחד":n+" פצועים"}. ${esc(CATHINT[sc[1]]||"")} אתם הכוח הרפואי הקרוב – נעים לזירה.</p><small>מקריאים לצוות ולוחצים ״התחלת תרגול״. הפצועים והצ׳קליסט נפתחים רק אחרי ההתחלה.</small></div>`}
 const scDL=x=>{const c=scOf(x);return (x.cas?`<dt>פצועים</dt><dd>${x.cas.length} · ${["u","n","w","d"].map(k=>{const m=x.cas.filter(c=>c.tri===k).length;return m?m+" "+TRI[k]:""}).filter(Boolean).join(", ")}</dd><dt>משוב</dt><dd>${x.fb==="rp"?"הנפגעים המדומים":"המדריך"}</dd>`:"")+(x.loc&&LOC[x.loc]?`<dt>גזרה</dt><dd>${LOC[x.loc].n}</dd>`:"")+(c?`<dt>תרחיש</dt><dd>${esc(c[2])}<br><span class="note">${esc(c[3])} · ${c[5]} פצועים</span></dd>`:"")};
 const evTimes=e=>{if(!e.ground)return `<div class="evt"><span>מסוק בעוד <b>${e.heli}</b> דק׳</span></div>`;
   const g=e.ground+e.drive,h=e.heli+e.fly;
@@ -1281,7 +1343,7 @@ const VIEW={
   <div class="stats"><div><b>${l.length}</b><span>תרגולים</span></div><div><b>${done}</b><span>הסתיימו</span></div><div><b>${last?new Date(last.at).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"}):"—"}</b><span>אחרון</span></div></div>
   <div class="cta"><button class="big1" data-go="new"><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>תרגול חדש</b><small>צוות, תרחיש ופצועים</small></span></button>
   <button class="big2" id="quick"><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>תרגול מהיר</b><small>בוחרים צוות – כל השאר מוגרל</small></span></button>
-  <button class="big2" data-go="hist"><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span><b>תרגולים קודמים</b><small>${l.length?l.length+" שמורים בטלפון":"עוד אין תרגולים"}</small></span></button></div></div>
+  <button class="big2" data-go="hist"><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span><b>תרגולים קודמים</b><small>${l.length?l.length+" שמורים בטלפון":"עוד אין תרגולים"}</small></span></button><button class="sndb" id="sndopen" type="button"><span>🔊</span><b>רעשי רקע לתרגול</b><small>ירי, פיצוצים, מסוק, קשר</small></button></div></div>
   ${l.length?`<p class="lab" style="margin-top:22px">אחרונים</p><div class="grp">${l.slice(0,3).map(x=>`<button class="item" data-open="${esc(x.id)}"><b>${esc(nameOf(x))}</b><span class="pill ${x.status==="done"?"dn":""}">${x.status==="done"?"הסתיים":"טיוטה"}</span><small>${esc(WHO[x.who].name)} · ${esc(when(x.at))}</small></button>`).join("")}</div>`:""}
   <p class="note" style="margin-top:18px;text-align:center">התרגולים נשמרים בטלפון הזה. עדכונים חיים עוברים רק למי שקיבל קישור לתרגול.</p>`},
  who(){const IC={"taagad": "<path d=\"M3 20V9l9-5 9 5v11\"/><path d=\"M10 20v-5h4v5M12 8v4M10 10h4\"/>", "hulia": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M2.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14 15.3c.9-.5 1.9-.8 3-.8 2.3 0 4 1.4 4.5 4.5\"/>", "mahlaka": "<circle cx=\"12\" cy=\"7\" r=\"3.2\"/><path d=\"M5.5 20c.7-3.8 3.3-6 6.5-6s5.8 2.2 6.5 6\"/>"};return Object.entries(WHO).map(([k,w])=>`<button class="opt ${draft.who===k?"on":""}" data-who="${k}"><span class="rd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span><b>${w.name}</b><span>${{taagad:"מט״ב, מנהל אירוע וחובשים",hulia:"מט״ב וחובש",mahlaka:"חובשים בלבד"}[k]||w.d}</span></button>`).join("")},
@@ -1315,13 +1377,15 @@ const VIEW={
  hist(){const l=load();return l.length?statsHTML(l)+`<p class="lab" style="margin-top:18px">כל התרגולים</p>`+l.map(x=>`<button class="item" data-open="${esc(x.id)}"><b>${esc(WHO[x.who]?nameOf(x):"תרגול")}</b><span class="pill">${x.status==="done"?"הסתיים":"טיוטה"}</span><small>${esc(WHO[x.who]?WHO[x.who].name:"")} · ${esc(when(x.at))}</small></button>`).join("")
    :`<div class="empty">עוד אין תרגולים שמורים בטלפון הזה.<br><br><button class="btn" data-go="new" style="max-width:260px">תרגול חדש</button></div>`},
  view(){const x=getX();if(!x||!WHO[x.who])return `<div class="empty">התרגול לא נמצא.</div>`;const L=LEVEL[x.who];if((x.status==="done"&&!x.part)||(x.part&&!x.run))fbWatch(x.sid);
-  return `<div class="sum"><dl><dt>תאריך</dt><dd>${esc(when(x.at))}</dd><dt>מתרגל</dt><dd>${esc(WHO[x.who].name)}</dd><dt>צוות</dt><dd>${esc(teamTxt(x))}</dd>${scDL(x)}<dt>מצב</dt><dd>${x.status==="done"?"הסתיים":x.run?"בתרגול":"טיוטה"}</dd></dl></div>
+  const pre=x.status!=="done"&&!x.run;
+  return `${pre?briefHTML(x):""}${pre?`<details class="tx" style="margin-top:12px"><summary>פרטי התרגול – למדריך בלבד</summary>`:""}<div class="sum"><dl><dt>תאריך</dt><dd>${esc(when(x.at))}</dd><dt>מתרגל</dt><dd>${esc(WHO[x.who].name)}</dd><dt>צוות</dt><dd>${esc(teamTxt(x))}</dd>${scDL(x)}<dt>מצב</dt><dd>${x.status==="done"?"הסתיים":x.run?"בתרגול":"טיוטה"}</dd></dl></div>
+   ${pre?lvlHTML(L)+evacHTML(x)+"</details>":""}
    ${x.status==="done"?`<div class="sum" style="margin-top:14px"><h3 style="margin:0 0 8px;font:900 20px Heebo">סיכום התרגול</h3>${runSummary(x)}</div>`:`${x.part&&!x.run&&FB_CONFIG?`<p class="pzn" style="margin-top:14px">⏳ מחכים שהמדריך יתחיל – התרגול ייפתח אצלך אוטומטית</p>`:""}<button class="btn ${x.part&&!x.run&&FB_CONFIG?"ghost":""}" id="startrun" style="margin-top:${x.part&&!x.run&&FB_CONFIG?8:14}px">${x.run?"המשך התרגול":x.part&&FB_CONFIG?"התחלה בלי לחכות":"התחלת תרגול"}</button>`}
-   ${x.status==="done"?"":lvlHTML(L)+evacHTML(x)}${`<div class="row2"><button class="btn ghost" id="again">תרגול חדש עם אותו צוות</button><button class="btn danger" id="del">${confirmDel?"ללחוץ שוב למחיקה":"מחיקה"}</button></div>`}`}};
+   ${x.status==="done"||pre?"":lvlHTML(L)+evacHTML(x)}${`<div class="row2"><button class="btn ghost" id="again">תרגול חדש עם אותו צוות</button><button class="btn danger" id="del">${confirmDel?"ללחוץ שוב למחיקה":"מחיקה"}</button></div>`}`}};
 const BIND={
  hist(){document.querySelectorAll("[data-stw]").forEach(b=>b.onclick=()=>{STW=b.dataset.stw;render()})},
  who(){document.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{const k=b.dataset.who;if(draft.who!==k){draft.who=k;draft.team=Object.fromEntries(Object.entries(WHO[k].roles).map(([r,[d]])=>[r,d]))}render()});
-   $("#next").disabled=!draft.who;$("#next").textContent="המשך"},
+   $("#next").disabled=!draft.who;$("#next").textContent=draft.quick?"לתרגול המהיר":"המשך"},
  team(){document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r,[,mn,mx]=WHO[draft.who].roles[r];draft.team[r]=Math.max(mn,Math.min(mx,draft.team[r]+ +b.dataset.d));render()});
    $("#next").disabled=false;$("#next").textContent=draft.quick?"התחלת תרגול מהיר":"המשך"},
  scen(){document.querySelectorAll("[data-loc]").forEach(b=>b.onclick=()=>{draft.loc=b.dataset.loc;const c=scOf(draft);if(c&&!c[4].split(" ").includes(draft.loc))draft.scen=null;render()});
@@ -1351,7 +1415,7 @@ const BIND={
    $("#next").disabled=false;$("#next").textContent="המשך"},
  rp(){drawRP()},
  run(){runBind()},
- ready(){$("#next").disabled=false;$("#next").textContent="התחלת תרגול";document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{draft.diff=b.dataset.diff;const t=$("#tname");if(t)draft.name=t.value;render()});const t=$("#tname");if(t)t.oninput=()=>{draft.name=t.value}},
+ ready(){$("#next").disabled=false;$("#next").textContent="לתדריך הפתיחה";document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{draft.diff=b.dataset.diff;const t=$("#tname");if(t)draft.name=t.value;render()});const t=$("#tname");if(t)t.oninput=()=>{draft.name=t.value}},
  view(){const sr=$("#startrun");if(sr)sr.onclick=()=>startRun();const pf=$("#pdf");if(pf)pf.onclick=()=>{try{window.print()}catch(e){}};
    const pa=$("#partsadd");if(pa)pa.onclick=()=>{const t=$("#parts").value,l=load(),i=l.findIndex(q=>q.id===openId);if(i<0)return;let n=0;l[i].parts=l[i].parts||{};
      for(const m of t.matchAll(/קוד סיכום:\s*([0-9a-f]+)/gi)){try{const q=JSON.parse(unhex(m[1]));if(q&&q.n!=null){l[i].parts[q.n]=q;n++}}catch(e){}}save(l);pa.textContent=n?`צורפו ${n}`:"לא נמצא קוד סיכום";if(n)setTimeout(render,500)};const sc=$("#sumcopy");if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(SUMTXT);sc.textContent="הסיכום הועתק"}catch(e){sc.textContent="ההעתקה נחסמה בדפדפן"}};const a=$("#again");if(a)a.onclick=()=>{const x=load().find(i=>i.id===openId);draft={who:x.who,team:{...x.team},loc:x.loc,scen:x.scen,evac:x.evac,cas:x.cas,casFor:x.scen,fb:x.fb};go("team")};
@@ -1362,11 +1426,11 @@ document.addEventListener("click",e=>{if(e.target.closest("#quick")){draft={...l
   const o=e.target.closest("[data-open]");if(o){openId=o.dataset.open;go("view")}});
 $("#next").onclick=()=>{if(scr==="who"&&draft.who&&!draft.quick)go("scen");else if((scr==="team"||scr==="who")&&draft.who&&draft.quick){const lk=Object.keys(LOC),lc=lk[Math.floor(Math.random()*lk.length)],L=LOC[lc],sl=SCN.filter(z=>z[4].split(" ").includes(lc)),sc=sl[Math.floor(Math.random()*sl.length)];
     draft.loc=lc;draft.scen=sc[0];draft.evac={loc:lc,heli:rint(L.heli),fly:L.fly?rint(L.fly):0,ground:L.ground?rint(L.ground):0,drive:L.drive?rint(L.drive):0};const r=scRange(sc[0]);draft.cas=genCas(r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)));draft.casFor=sc[0];draft.diff="mid";
-    const l=load();const x={id:Date.now().toString(36),sid:draft.sid||newSid(),at:Date.now(),who:draft.who,team:{...draft.team},loc:draft.loc,scen:draft.scen,evac:draft.evac,cas:draft.cas,fb:"tr",procs:[],tsince:0,fev:[],diff:draft.diff||"mid",name:"",status:"draft"};l.unshift(x);saveLast(x);save(l);openId=x.id;startRun()}
+    const l=load();const x={id:Date.now().toString(36),sid:draft.sid||newSid(),at:Date.now(),who:draft.who,team:{...draft.team},loc:draft.loc,scen:draft.scen,evac:draft.evac,cas:draft.cas,fb:"tr",procs:[],tsince:0,fev:[],diff:draft.diff||"mid",name:"",status:"draft"};l.unshift(x);saveLast(x);save(l);openId=x.id;go("view")}
   else if(scr==="team")go("scen");else if(scr==="scen"&&draft.loc&&draft.scen){const L=LOC[draft.loc];if(!draft.evac||draft.evac.loc!==draft.loc)draft.evac={loc:draft.loc,heli:rint(L.heli),fly:L.fly?rint(L.fly):0,ground:L.ground?rint(L.ground):0,drive:L.drive?rint(L.drive):0};if(!draft.cas||draft.casFor!==draft.scen){const r=scRange(draft.scen);draft.cas=genCas(r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)));draft.casFor=draft.scen}if(!draft.fb)draft.fb="tr";EDIT=-1;go("cas")}
   else if(scr==="cas")go("ready");
   else if(scr==="ready"){const l=load();const x={id:Date.now().toString(36),sid:draft.sid||newSid(),at:Date.now(),who:draft.who,team:{...draft.team},loc:draft.loc,scen:draft.scen,evac:draft.evac,cas:draft.cas,fb:draft.fb,procs:draft.procs||[],tsince:draft.tsince||0,fev:draft.fev||[],diff:draft.diff||"mid",startAt:draft.split&&!FB_CONFIG&&draft.startAt||0,split:!!draft.split,mine:draft.mine||0,name:(($("#tname")||{}).value||"").trim(),status:"draft"};l.unshift(x);saveLast(x);
-    if(!save(l)){$("#next").textContent="השמירה בטלפון נחסמה בדפדפן";return}openId=x.id;startRun()}};
+    if(!save(l)){$("#next").textContent="השמירה בטלפון נחסמה בדפדפן";return}openId=x.id;go("view")}};
 $("#nform").onsubmit=e=>{e.preventDefault();const t=$("#ntxt").value.trim();if(!t||!RUN)return;RUN.notes.push({t:t.slice(0,500),at:Date.now(),el:Math.round(rNow())});saveRun();$("#ntxt").value="";drawNotesRun();$("#nbar").hidden=true;$("#nfab").hidden=false;const f=$("#nfab");f.classList.remove("sent");void f.offsetWidth;f.classList.add("sent")};
 $("#ncnt").onclick=()=>{$("#nbar").hidden=true;$("#nfab").hidden=false};
 $("#nfab").onclick=()=>{$("#nbar").hidden=false;$("#nfab").hidden=true;$("#ntxt").focus()};
