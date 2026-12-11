@@ -144,7 +144,7 @@ details.tx summary{cursor:pointer;font:700 14px Heebo;color:var(--pur2)}details.
 .nbar form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.nbar input{font:16px Heebo;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);width:100%}
 .nlist{max-height:32vh;overflow:auto;display:grid;gap:6px;margin-bottom:8px}
 .nt{background:var(--soft);border-radius:10px;padding:7px 10px;font-size:14.5px;margin-top:6px}.nt small{display:block;color:var(--mut);font-size:12px}
-.top3{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--red) 9%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}.top3 b{display:block;font-size:15px;margin-bottom:4px}.top3 ol{margin:0;padding-inline-start:20px;line-height:1.55}.top3.ok{background:color-mix(in srgb,#1a9b55 10%,transparent);border-color:color-mix(in srgb,#1a9b55 35%,transparent)}
+.top3{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--red) 9%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}.top3 b{display:block;font-size:15px;margin-bottom:4px}.top3 ul{margin:0;padding-inline-start:20px;line-height:1.55}.top3 ol{margin:0;padding-inline-start:20px;line-height:1.55}.top3.ok{background:color-mix(in srgb,#1a9b55 10%,transparent);border-color:color-mix(in srgb,#1a9b55 35%,transparent)}
 .sumk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sumk div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.sumk b{display:block;font:900 24px Heebo;direction:ltr}.sumk span{font-size:12.5px;color:var(--mut)}.sumk .ok b{color:var(--ok)}.sumk .bad b{color:light-dark(#b4232a,#f07a7f)}
 .sh{font:800 16px Heebo;margin:14px 0 4px}.gl,.bl{margin:0;padding-inline-start:20px;font-size:14.5px}.gl li::marker{color:var(--ok)}.bl li::marker{color:light-dark(#b4232a,#f07a7f)}
 .srow{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.srow span{color:var(--mut)}.srow em.bad{color:light-dark(#b4232a,#f07a7f);font-style:normal;font-weight:700}
@@ -1145,12 +1145,12 @@ function rpSummary(x){const R=x.run,dur=elapsed(R),RF=Object.values(x.rpf||{}).s
    <button class="btn" id="sumcopy" style="margin-top:14px">העתקת הסיכום לוואטסאפ</button><button class="btn ghost" id="pdf" style="margin-top:8px">ייצוא ל-PDF</button>`}
 function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")return rpSummary(x);setDiff(x);const B=blocksFor(x),dur=elapsed(R);
   B.forEach((b,bi)=>{b.sh=b.it.map((t,ii)=>!!R.ck[bi+"-"+ii]||relKey(b.ks&&b.ks[ii],x,R)||isBonus(t)&&!["pupil","iv2","junc"].includes(b.ks[ii]))});
-  const miss=[],bmiss=[],late=[],good=[];let prev=0,mA=0,mD=0,bA=0,bD=0;
+  const miss=[],bmiss=[],late=[],good=[],fullB=[];let prev=0,mA=0,mD=0,bA=0,bD=0;
   const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else{mA++;if(R.ck[k])mD++}};
   B.forEach((b,bi)=>{b.it.forEach((t,ii)=>{const d=fcEarly(t,R.ck[bi+"-"+ii],b.it.map((q,qi)=>[q,R.ck[bi+"-"+qi]]));if(d)late.push(`חבישת FC ${fmtT(d)} אחרי הפאקינג – פחות מ-3 דקות`)});if(!b.sh.some(Boolean))return;
     b.it.forEach((t,ii)=>{if(b.sh[ii])cnt(t,bi+"-"+ii)});
     const ts=b.it.map((_,ii)=>R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
-    if(m.length)miss.push(`${b.l} · ${b.n}: ${m.join(" · ")}`);if(bm.length)bmiss.push(`${b.l}: ${bm.join(" · ")}`);
+    if(m.length)miss.push(`${b.l} · ${b.n}: ${m.join(" · ")}`);else if(b.it.some((t,ii)=>b.sh[ii]&&!isBonus(t)))fullB.push(`${b.l} · ${b.n}`);if(bm.length)bmiss.push(`${b.l}: ${bm.join(" · ")}`);
     if(!m.length&&ts.length){const end=Math.max(...ts),d=end-prev;if(b.t){(d<=b.t?good:late).push(`${b.l} · ${b.n}: ${fmtT(d)} (יעד ${b.t} שנ׳)`)}prev=end}});
   (R.evs||[]).forEach((ev,n)=>{const it=evItems(x,ev.id);it.forEach((t,ii)=>cnt(t,"E"+n+"-"+ii));const m=it.filter((t,ii)=>!isBonus(t)&&!R.ck["E"+n+"-"+ii]),bm=it.filter((t,ii)=>isBonus(t)&&!R.ck["E"+n+"-"+ii]);
     if(m.length)miss.push(`⚡ סבב חוזר · ${evOf(ev.id).n}: ${m.join(" · ")}`);if(bm.length)bmiss.push(`⚡ ${evOf(ev.id).n}: ${bm.join(" · ")}`)});
@@ -1167,8 +1167,13 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
   let casH="";if(x.fb!=="rp"){casH=`<h3 class="sh">לפי פצוע</h3>`+x.cas.map((c,i)=>{const first=firstTx(x,R,i);
     const w=c.tri==="u"&&((!first&&dur>WORSE_AT)||first>WORSE_AT);return `<div class="srow"><b>${c.n}. ${esc(c.t)}</b><span>${c.tri==="u"?(w?`<em class="bad">החמיר – טיפול מציל חיים ${first?"ב-"+fmtT(first):"לא בוצע"}</em>`:first?`טיפול מציל חיים ב-${fmtT(first)}`:`<em class="bad">טיפול מציל חיים לא בוצע</em>`):"לא דחוף"}</span></div>`}).join("")}
   const pct=mA?Math.round(mD/mA*100):0;
+  const tops=[];x.cas.forEach(c=>{if(c.tri!=="u")return;const i=x.cas.indexOf(c),f=firstTx(x,R,i);if(f&&f<=WORSE_AT)tops.push(`טיפול מציל חיים${x.cas.length>1?" לפצוע "+c.n:""} תוך ${fmtT(f)} – לפני שהחמיר`)});
+  evSum(x,R).filter(e=>e.ok).forEach(e=>tops.push(`תגובה מלאה לאירוע: ${e.s.replace(/ ב-[\d:]+$/,"")}`));
+  if(x.cas.length>=2&&x.cas.every((c,i)=>{const v=(R.tri||{})[i];return v&&v[0]===c.tri}))tops.push("טריאז׳ נכון לכל הפצועים");
+  good.forEach(g=>tops.push(`בזמן – ${g}`));const gb=good.map(g=>g.split(":")[0]);fullB.filter(f=>!gb.includes(f)).forEach(f=>tops.push(`כל פעולות החובה בוצעו – ${f}`));
+  if(bD)tops.push(`${bD} פעולות בונוס מעבר לחובה`);const top4=tops.slice(0,4);
   const top3=[...perr.map(e=>"⚠ "+e),...miss.flatMap(g=>{const m=/^(.*?):\s*(.*)$/.exec(g);return m?m[2].split(" · ").map(q=>q+" ("+m[1].replace(/^⚡ /,"")+")"):[g]}),...late].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
-  const txt=[`*${nameOf(x)}*`,`${WHO[x.who].name}`,`${(scOf(x)||[])[2]||""} · ${x.loc&&LOC[x.loc]?LOC[x.loc].n:""} · ${x.cas.length} פצועים`,`זמן: ${fmtT(dur)} · ציון חובה ${pct}% (${mD}/${mA}) · בונוס +${bD}/${bA}`,...(top3.length?["","*3 נקודות לשיפור:*",...top3.map((t,i)=>`${i+1}. ${t}`)]:[]),
+  const txt=[`*${nameOf(x)}*`,`${WHO[x.who].name}`,`${(scOf(x)||[])[2]||""} · ${x.loc&&LOC[x.loc]?LOC[x.loc].n:""} · ${x.cas.length} פצועים`,`זמן: ${fmtT(dur)} · ציון חובה ${pct}% (${mD}/${mA}) · בונוס +${bD}/${bA}`,...(top4.length?["","*מה היה טוב:*",...top4.map(t=>"✅ "+t)]:[]),...(top3.length?["","*נקודות לשיפור:*",...top3.map((t,i)=>`${i+1}. ${t}`)]:[]),
     ...(good.length?["","*בזמן:*",...good.map(g=>"✅ "+g)]:[]),...(late.length?["","*מעבר ליעד:*",...late.map(g=>"🔸 "+g)]:[]),...(trs.length?["","*טריאז׳:* "+trs.join(" / ")]:[]),...(tbs.length?["","*נתיב אוויר מתקדם:* "+tbs.join(" / ")]:[]),...(acc.length?["","*גישה:* "+acc.join(" / ")]:[]),...(pg.length?["","*טיפול בכאב:* "+pg.join(" / ")]:[]),...(perr.length?["","*טעויות בטיפול:*",...perr.map(g=>"⚠️ "+g)]:[]),...(miss.length?["","*חובה שלא בוצע:*",...miss.map(g=>"❌ "+g)]:[]),...(bmiss.length?["","*בונוס שלא בוצע:*",...bmiss.map(g=>"▫️ "+g)]:[]),
     ...((R.evs||[]).length?["","*אירועים:*",...evSum(x,R).map(e=>`${e.ok?"✅":"❌"} ${e.s} – ${e.h}`)]:[]),
     ...(R.notes.length?["","*הערות:*",...R.notes.map(n=>`${fmtT(n.el)} – ${n.t}`)]:[])].join("\n");
@@ -1180,6 +1185,7 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
   const rtxt=RF.length?["","*משוב הנפגעים המדומים:*",...RF.map(r=>{const it=r.items||[],dn=r.done||{},ms=it.filter((_,k)=>dn[k]==null);return `פצוע ${r.n}: ${Object.keys(dn).length}/${it.length} בוצעו${ms.length?" · לא בוצע: "+ms.slice(0,5).join(", "):""}`})].join("\n"):"";
   SUMTXT=txt+ptxt+rtxt+code;
   return `<div class="sumk"><div><b>${fmtT(dur)}</b><span>זמן תרגול</span></div><div class="${pct>=80?"ok":"bad"}"><b>${pct}%</b><span>ציון חובה</span></div><div class="bon"><b>+${bD}</b><span>בונוס מתוך ${bA}</span></div></div>
+   ${top4.length?`<div class="top3 ok"><b>מה היה טוב</b><ul>${top4.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
    ${top3.length?`<div class="top3"><b>${top3.length===1?"נקודה לשיפור":top3.length+" נקודות לשיפור"}</b><ol>${top3.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`:`<div class="top3 ok"><b>אין נקודות לשיפור – כל החובה בוצעה בלי טעויות</b></div>`}
    <p class="note" style="margin:8px 2px 0">שלבים בזמן: ${good.length}/${good.length+late.length}</p>
    ${good.length?`<h3 class="sh">בזמן</h3><ul class="gl">${good.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}
