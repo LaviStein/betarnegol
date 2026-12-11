@@ -735,6 +735,7 @@ const PROCS=[
  {id:"tube",n:"אינטובציה",lv:"mtb",inj:["j1","g4"],ovr:{spo2:"85",rr:"32"}},
  {id:"cric",n:"קוניוטומיה",lv:"mtb",inj:["j1"],ovr:{spo2:"84",rr:"34"},flag:"tubex",note:"שינוי צורה בפנים – אינטובציה לא תצליח"},
  {id:"drain",n:"נקז חזה",lv:"mtb",inj:["g5","s1"],ovr:{avpu:"U",rr:"6",spo2:"84"},ev:"ppv",note:"יונשם בלחץ חיובי ויתדרדר – זו ההתוויה לנקז"},
+ {id:"vol",n:"החזר נפח",lv:"mtb",inj:["g6","b5","k6","g2"],ovr:{bp:"74/42",rad:"לא נמוש",hr:"142",rr:"28",avpu:"V"},note:"הלם עמוק מדימום – גישה, פלזמה או דם ו-TXA"},
  {id:"io",n:"EZ-IO",lv:"mtb",inj:["g6","g2","b2"],ovr:{bp:"78/45",rad:"לא נמוש",hr:"140"},flag:"ivx",note:"ורידים קרסו – ניסיונות הווריד ייכשלו"}];
 function applyProcs(){const P=PROCS.filter(p=>(draft.procs||[]).includes(p.id)&&lvOK(p.lv,draft.who));draft.tsince=0;draft.fev=[];
   draft.cas=draft.cas.map((c,i)=>c.alt?mkCas(INJS.find(q=>q.id===c.src),i):c);draft.cas.forEach(c=>{delete c.proc;delete c.pnote;delete c.ivx;delete c.tubex});if(!P.length)return;
