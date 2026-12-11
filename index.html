@@ -731,7 +731,7 @@ const trainMin=m=>Math.max(3,Math.round(m*SCALE));
 // בלוקים לפי הסכמה האחודה X-CARE. דרג: med לכולם, mtb רק עם מט״ב, mh רק חובש מחלקה, nm לא בחובש מחלקה
 const XB=[
  {l:"X",n:"חילוץ ובטיחות",it:[["וידוא שהזירה מאובטחת לפני הגישה לפצוע","med"],["עצירת דימום פורץ – CAT בראש הגפה","med","cat"],["דיווח ראשוני: פנייה, הזדהות, מה קרה, מיקום, מספר פצועים ודחיפות","med"]]},
- {l:"C",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
+ {l:"C",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","mtb","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
  {l:"C",n:"הערכה קלינית",t:60,it:[["בדיקת הכרה לפי AVPU","med"],["בהיעדר נשימה או תגובה לכאב – JT והחדרת AW","med","unc"],["דופק רדיאלי – נוכחות ואיכות","med"],["פאלס אצבע – חוסר מדידה = סימן להלם","med"],["מדידת לחץ דם","nm"]]},
  {l:"C",n:"החלטה על הלם",it:[["וריד פריפרי – עד 2 ניסיונות למטפל","med"],["הלם עמוק – הנחיית הצוות לגישה ולהכנת מוצרי דם","mtb","dshock"],["דם מלא – הלם עמוק","tg","dshock"],["פלזמה במנות עם הערכה חוזרת – יעד SBP 90","mtb","dshock"],["TXA 1 גרם – פציעה חודרת בגו או באזור מעבר","mtb","txa"]]},
  {l:"A",n:"נתיב אוויר",t:30,it:[["הערכת נתיב אוויר ומצוקה נשימתית","med"],["פתיחת פה וסילוק הפרשות","med","mouth"],["הושבה","med","sit"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["אינטובציה – פגיעת נתיב אוויר משמעותית שלא נשלטת בפעולות שמרניות","mtb","intub"]]},
@@ -761,7 +761,7 @@ function runView(){const x=getX();if(!x||!RUN)return `<div class="empty">התר�
    <p class="note" style="margin:6px 2px 10px">רמה: ${(DIFF[x.diff||"mid"]||DIFF.mid).n} · זמני הפינוי מקוצרים לתרגול (${Math.round(SCALE*100)}% מהזמן האמיתי).</p>
    ${tr?"":`<p class="note">הנפגעים המדומים ממשבים – כל אחד את עצמו. ${FB_CONFIG?"ההתקדמות שלהם מופיעה כאן בזמן אמת.":"המשוב שלהם יגיע אליך בוואטסאפ."}</p>`}${x.allCas?`<p class="note">אתה ממשב את פצוע ${x.cas[0].n}. שאר הפצועים אצל הממשבים.</p>`:""}`+(tr?evSection(x):liveHTML(x));
   let body="",casB="";
-  RT={};if(!tr){body=triBlock(x)+`<h3 class="sh">${x.cas.length>1?"הפצועים":"הפצוע"}</h3>`+x.cas.map(c=>`<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div><p class="see">${esc(c.see)}</p></div>`).join("")}else{body=triBlock(x)+evBlocks(x)+frBlock(x)+B.map((b,bi)=>{const wh=b.it.map((_,ii)=>relWho(b.ks&&b.ks[ii],x,RUN)),sh=b.it.map((t,ii)=>!!RUN.ck[bi+"-"+ii]||!wh[ii]||wh[ii].length>0||isBonus(t)&&!["pupil","iv2"].includes(b.ks[ii]));if(!sh.some(Boolean))return"";const done=b.it.every((t,ii)=>!sh[ii]||isBonus(t)||RUN.ck[bi+"-"+ii]);return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">${b.l}</b><span>${esc(b.n)}</span>${b.t?`<em>יעד ${b.t} שנ׳</em>`:""}</div>
+  RT={};if(!tr){body=triBlock(x)+`<h3 class="sh">${x.cas.length>1?"הפצועים":"הפצוע"}</h3>`+x.cas.map(c=>`<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div><p class="see">${esc(c.see)}</p></div>`).join("")}else{body=triBlock(x)+evBlocks(x)+frBlock(x)+B.map((b,bi)=>{const wh=b.it.map((_,ii)=>relWho(b.ks&&b.ks[ii],x,RUN)),sh=b.it.map((t,ii)=>!!RUN.ck[bi+"-"+ii]||!wh[ii]||wh[ii].length>0||isBonus(t)&&!["pupil","iv2","junc"].includes(b.ks[ii]));if(!sh.some(Boolean))return"";const done=b.it.every((t,ii)=>!sh[ii]||isBonus(t)||RUN.ck[bi+"-"+ii]);return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">${b.l}</b><span>${esc(b.n)}</span>${b.t?`<em>יעד ${b.t} שנ׳</em>`:""}</div>
      ${b.it.map((t,ii)=>{if(!sh[ii])return"";const k=bi+"-"+ii,fw=fcWarn(t,RUN.ck[k],b.it.map((q,qi)=>[q,RUN.ck[bi+"-"+qi]]));return rowHTML(t,k,x,-1,fw,wh[ii])}).join("")}</div>`}).join("")}
   if(tr){casB=x.cas.map((c0,i)=>{const w=casWorse(c0,i),c=w?worseVit(c0):c0,tx=txFor(c0,x.who);
      return `<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div>
@@ -887,7 +887,7 @@ const FND={g1:["פצע יציאה בירך האחורית – מדמם, נשלט
  e1:["","עור חם ויבש – דורש קירור"],e2:["","עור קר, רועד – דורש חימום"],e3:["","","כאב ראש, ללא חבלה"],e4:["","","פיח באף ובפה – סכנה לנתיב האוויר"],e5:["סימני הכשה בשוק עם נפיחות – קיבוע ללא חסם"],
  j1:["","","שבר בלסת התחתונה – דם בפה, הושבה ורכינה קדימה"],w1:["","","פגיעה קשה בראש"]};
 const HX={gsw:["רסיס קטן בגב – דימום קל, לא דחוף","פצע רסיס בבית השחי – מדמם משמעותית, דורש פאקינג","חתך קטן בברך – לא מדמם משמעותית"],blast:["רסיסים קטנים בגב – לא מדממים משמעותית","רסיס בצוואר – מדמם, דורש לחץ ופאקינג","חתכים ביד שמאל – דימום קל, חבישה"],blunt:["חתך בקרקפת – מדמם, דורש חבישה","חבורה בצלעות – לא דורש טיפול מיידי","שפשופים בברכיים – לא מדממים"],crush:["חבורות ברגל השנייה – לא דורש טיפול מיידי"],stab:["חתך הגנה בכף היד – דימום קל, חבישה"]};
-const ACTS=[[/^אנטיביוטיקה/,"abx"],[/ל-3 צדדים/,"w3"],[/^דם מלא/,"plasma"],[/^סד תומאס/,"thomas"],[/^מידאזולם/,"midaz"],[/^טיפול בכאב/,"painx"],[/^טיפול בממצא/,"fx"],[/בדיקת החבישות|בדיקה חוזרת של ה-CAT/,"chk"],[/הפיכה והפשטה|הפשטה מלאה/,"hid"],[/חשיפת בית החזה/,"chest"],[/^ראש – סימני חבלה/,"head"],[/CAT/,"cat"],[/וידוא שהדימום/,"bleedok"],[/^לחץ ישיר/,"press"],
+const ACTS=[[/^פולי/,"foley"],[/^אנטיביוטיקה/,"abx"],[/ל-3 צדדים/,"w3"],[/^דם מלא/,"plasma"],[/^סד תומאס/,"thomas"],[/^מידאזולם/,"midaz"],[/^טיפול בכאב/,"painx"],[/^טיפול בממצא/,"fx"],[/בדיקת החבישות|בדיקה חוזרת של ה-CAT/,"chk"],[/הפיכה והפשטה|הפשטה מלאה/,"hid"],[/חשיפת בית החזה/,"chest"],[/^ראש – סימני חבלה/,"head"],[/CAT/,"cat"],[/וידוא שהדימום/,"bleedok"],[/^לחץ ישיר/,"press"],
  [/^חבישת FC/,"fc"],[/פאקינג/,"pack"],[/JT|החדרת AW/,"jt"],[/אינטובציה/,"intub"],[/סילוק הפרשות/,"mouth"],[/^סיבוב על הצד/,"side"],[/^הושבה/,"sit"],[/חמצן/,"o2"],[/אמבו/,"vent"],
  [/נונין/,"nonin"],[/וריד/,"iv"],[/פלזמה/,"plasma"],[/מוצרי דם/,"prep"],[/^IO/,"io"],[/אקטיק/,"actiq"],[/קטמין|מורפיום/,"anal"],[/הערכת כאב/,"painq"],[/כיסוי וחימום/,"warm"],
  [/צווארון|עמש״צ/,"spine"],[/כריכת אגן/,"pelv"],[/נקז חזה/,"drain"],[/^מחסה/,"cover"],[/קיבוע הגפה/,"splint"]];
@@ -918,7 +918,7 @@ function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
      case"drain":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+10));if(N("rr")>20)S("rr",N("rr")-6);if(o.rad==="לא נמוש"){o.rad="חלש";o.bp="98/60";if(N("hr")>110)S("hr",N("hr")-15)}break;
      case"plasma":{const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+12}/${+m[2]+8}`;if(N("hr")>100)S("hr",N("hr")-8);if(o.rad==="לא נמוש")o.rad="חלש";break}
      case"actiq":case"anal":case"painx":if(N("hr")>90)S("hr",N("hr")-6);break;
-     case"cat":case"pack":case"press":case"fx":if(N("hr")>100)S("hr",N("hr")-4);break}}
+     case"cat":case"pack":case"foley":case"press":case"fx":if(N("hr")>100)S("hr",N("hr")-4);break}}
   if(tubeOK(R,i)){o.adj=true;o.sec="";o.tube=true;o.rr="12";o.cric=!tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed"));if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+8))}
   return o}
 function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return["pack","press"];if(isUnc(c0))return["jt","intub","mouth","vent"];
@@ -933,7 +933,7 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"chest":r=f[1]||FDEF[1];break;case"head":r=f[2]||FDEF[2];break;
     case"cat":r=S_CAT.includes(src)?"CAT הוצב בראש הגפה – הדימום נעצר, אין דופק דיסטלי":"אין דימום פורץ מגפה";break;
     case"press":r=bl?"הדימום נחלש תחת הלחץ":"אין דימום פעיל";break;
-    case"bleedok":r=!bl?"אין דימום פורץ":hasAct(x,RUN,i,["cat","pack"])?"הדימום נעצר":"הדימום ממשיך!";break;
+    case"bleedok":r=!bl?"אין דימום פורץ":hasAct(x,RUN,i,["cat","pack","foley"])?"הדימום נעצר":"הדימום ממשיך!";break;
     case"chk":r=bl?"החבישות וה-CAT במקום, ללא דימום חוזר":"החבישות במקום";break;
     case"pack":r=S_JUNC.includes(src)?"הפצע מולא – הדימום נעצר בלחץ":"אין דימום באזורי מעבר";break;
     case"fc":r=S_JUNC.includes(src)?"החבישה מהודקת ולא מדממת":"החבישה במקום";break;
@@ -947,7 +947,7 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"nonin":r=o.spo2==="—"?"נונין: לא נמדד":`נונין: ${o.spo2}`;break;
     case"iv":r=IVROW.test(t)?"":"וריד הוכנס ומקובע";break;case"plasma":r="פלזמה זורמת";break;case"prep":r="הגישה ומוצרי הדם בהכנה";break;case"io":r="IO הוכנס ומקובע";break;
     case"actiq":r=unc?"הפצוע לא בהכרה – אין התוויה":"הכאב יורד ל-4/10";break;case"anal":r="הכאב יורד, הפצוע רגוע יותר";break;
-    case"painx":r="";break;
+    case"painx":r="";break;case"foley":r=S_JUNC.includes(src)||isS(c0,["g4"])?"הבלון נופח – הדימום נעצר":"אין דימום מאזור מעבר";break;
     case"abx":{const pen=tags.some(q=>["gsw","stab","blast"].includes(q))&&!["b6","b7"].includes(src),iv=ivOK(x,RUN,i)||hasAct(x,RUN,i,["io"]);
      r=!pen&&idx.length>1?"":!pen?"⚠ אנטיביוטיקה בלי התוויה – אין פציעה חודרת":!iv&&deepShock(o,x.who)?"⚠ אין גישה ורידית ו-IM אסור בהלם":`צפטריאקסון 2 גרם ${iv?"IV":"IM"}${["g6","b5","g7"].includes(src)?" + מטרונידזול 500 מ״ג IV (בטן / ראש)":""}`;break}case"w3":r="החבישה במקום – צד אחד פתוח לשחרור אוויר";break;case"thomas":r="סד תומאס הונח, משיכה – דופק דיסטלי נבדק לפני ואחרי";break;case"midaz":r="הפרכוס פוסק";break;case"fx":r="הדימום נשלט";break;
     case"painq":r=unc?"לא ניתן להעריך":`כאב ${PAIN.includes(src)?"9":"6"}/10`;break;
@@ -1034,12 +1034,12 @@ const relKey=(key,x,R)=>{const w=relWho(key,x,R);return !w||w.length>0};
 function rowVit(t,x,k,ci){const m=ROWV.find(([r])=>r.test(t));if(!m||!x.cas||!x.cas.length)return"";const L=(RUN.meas&&RUN.meas[k])||[];
   const last=L[L.length-1],nm=(e,j)=>x.cas.length>1?`<i>${x.cas[e.ix?e.ix[j]:j].n}</i>`:"";
   return `<span class="rv">${last?last.v.map((v,j)=>`<em class="v-${v.c}">${nm(last,j)}${esc(v.t)}</em>`).join(""):`<em class="v-none">עוד לא נמדד</em>`}<button type="button" class="mbtn" data-meas="${k}" data-mk="${m[1]}" data-ci="${ci}">${L.length?"מדידה חוזרת":"מדידה"}</button></span>${L.length>1?`<span class="mh">${L.slice(0,-1).reverse().map(e=>`<span>${fmtT(e.t)} · ${e.v.map(v=>esc(v.t)).join(" / ")}</span>`).join("")}</span>`:""}`}
-const BONUS=new Set(["העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
+const BONUS=new Set(["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
  "פאלס אצבע חוזר","דיווח עדכון","דיווח עדכון והאצת הפינוי","דיווח ובקשה להאיץ את הפינוי","יעדי פגיעת ראש: SBP 110, סטורציה 92, ראש ב-30°","חימום נוזלים בקינפלו",
  "הערכת כאב 1–10","קטמין או מורפיום לפי התוויה","קיבוע הגפה","עדכון הדיווח ותיעוד ב-101","נונין לסטורציה מהאוזן","וריד שני – סקר שניוני","אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה"]);
 const isBonus=t=>BONUS.has(t);
 const SUBM={cat:"נרשמה שעת הנחה על ה-CAT",fc:"סומן על הפצוע: CG / פולי מתחת לחבישה"};
-const packM=()=>{const v=Object.values(RUN.pm||{}).filter(Boolean);return v.length?v[v.length-1]:""};
+const packM=()=>{const x=getX();if(!x||!RUN)return"";const a=ckRows(x,RUN).map(r=>actOf(r.t));return [a.includes("pack")?"CG":"",a.includes("foley")?"פולי":""].filter(Boolean).join(" + ")};
 const subLab=a=>a==="fc"&&packM()?`סומן על הפצוע: ${packM()} מתחת לחבישה`:SUBM[a];
 const PAINO=w=>w==="mahlaka"?["אקטיק"]:["קטמין IV","מורפיום IV","אקטיק","פרצטמול / דיפירון פומי"];
 /* ---- וריד: מוצלח / לא מוצלח, ואז ניסיון נוסף או IO ---- */
@@ -1104,7 +1104,7 @@ function frBlock(x){const L=RUN.fr||[];if(!L.length)return"";return `<div class=
 let RT={};window.dbgRun=()=>RUN;window.dbgDraft=()=>draft;
 function rowHTML(t,k,x,ci,fw,who){RT[k]={t,ci,who};const v=RUN.ck[k],tr=x.fb!=="rp",vv=tr?rowVit(t,x,k,ci):"",rs=(RUN.rs&&RUN.rs[k])||[];
   const tag=(isBonus(t)?`<b class="bn">בונוס</b>`:"")+(who&&who.length&&x.cas.length>1&&!isBonus(t)?`<b class="rw">${who.map(i=>"פצוע "+x.cas[i].n).join(", ")}</b>`:"");
-  return `<label class="ri ${v?"ck":""}"><input type="checkbox" data-ck="${k}" ${v?"checked":""}><span><span class="rt0">${esc(t)}</span>${tag}${vv}${fw||""}${v&&tr&&rs.length?rs.map(q=>`<span class="rsp ${/⚠/.test(q)?"bad":""}">${esc(q)}</span>`).join(""):""}${v&&actOf(t)==="painx"?painUI(x,k):""}${v&&actOf(t)==="pack"?`<span class="pnq">במה מולא הפצע?</span><span class="pch">${["CG","פולי"].map(m=>`<button type="button" class="${RUN.pm&&RUN.pm[k]===m?"on":""}" data-pm="${k}" data-pv="${m}">${m}</button>`).join("")}</span>`:""}${v&&SUBM[actOf(t)]?`<span class="pch"><button type="button" class="${RUN.sm&&RUN.sm[k]?"on":""}" data-sm="${k}">${RUN.sm&&RUN.sm[k]?"✓ ":""}${esc(subLab(actOf(t)))}</button></span>`:""}${v&&IVROW.test(t)?ivUI(x,k):""}${v&&TUBEROW.test(t)?tubeUI(x,k):""}</span>${v?`<small>${fmtT(v)}</small>`:""}</label>`}
+  return `<label class="ri ${v?"ck":""}"><input type="checkbox" data-ck="${k}" ${v?"checked":""}><span><span class="rt0">${esc(t)}</span>${tag}${vv}${fw||""}${v&&tr&&rs.length?rs.map(q=>`<span class="rsp ${/⚠/.test(q)?"bad":""}">${esc(q)}</span>`).join(""):""}${v&&actOf(t)==="painx"?painUI(x,k):""}${v&&SUBM[actOf(t)]?`<span class="pch"><button type="button" class="${RUN.sm&&RUN.sm[k]?"on":""}" data-sm="${k}">${RUN.sm&&RUN.sm[k]?"✓ ":""}${esc(subLab(actOf(t)))}</button></span>`:""}${v&&IVROW.test(t)?ivUI(x,k):""}${v&&TUBEROW.test(t)?tubeUI(x,k):""}</span>${v?`<small>${fmtT(v)}</small>`:""}</label>`}
 function doMeasure(x,k,key,ci){const t=Math.max(1,Math.round(rNow())),idx=ci>=0?[ci]:x.cas.map((_,i)=>i);RUN.meas=RUN.meas||{};
   const v=idx.map(i=>vitVal(jit(effCas(x,RUN,i),key),key,x.who));(RUN.meas[k]=RUN.meas[k]||[]).push({t,v,ix:idx})}
 
@@ -1134,7 +1134,7 @@ function rpSummary(x){const R=x.run,dur=elapsed(R),RF=Object.values(x.rpf||{}).s
    ${R.notes.length?`<h3 class="sh">הערות</h3><ul class="nl">${R.notes.map(n=>`<li><b>${fmtT(n.el)}</b> ${esc(n.t)}</li>`).join("")}</ul>`:""}
    <button class="btn" id="sumcopy" style="margin-top:14px">העתקת הסיכום לוואטסאפ</button><button class="btn ghost" id="pdf" style="margin-top:8px">ייצוא ל-PDF</button>`}
 function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")return rpSummary(x);setDiff(x);const B=blocksFor(x),dur=elapsed(R);
-  B.forEach((b,bi)=>{b.sh=b.it.map((t,ii)=>!!R.ck[bi+"-"+ii]||relKey(b.ks&&b.ks[ii],x,R)||isBonus(t)&&!["pupil","iv2"].includes(b.ks[ii]))});
+  B.forEach((b,bi)=>{b.sh=b.it.map((t,ii)=>!!R.ck[bi+"-"+ii]||relKey(b.ks&&b.ks[ii],x,R)||isBonus(t)&&!["pupil","iv2","junc"].includes(b.ks[ii]))});
   const miss=[],bmiss=[],late=[],good=[];let prev=0,mA=0,mD=0,bA=0,bD=0;
   const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else{mA++;if(R.ck[k])mD++}};
   B.forEach((b,bi)=>{b.it.forEach((t,ii)=>{const d=fcEarly(t,R.ck[bi+"-"+ii],b.it.map((q,qi)=>[q,R.ck[bi+"-"+qi]]));if(d)late.push(`חבישת FC ${fmtT(d)} אחרי הפאקינג – פחות מ-3 דקות`)});if(!b.sh.some(Boolean))return;
