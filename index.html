@@ -756,15 +756,15 @@ const layF=t=>{const [a,...r]=t.split(" – ");const keep=r.join(" – ").split(
 function rpCas(){const c=RP.c,o={...(rpWorse()?worseVit(c):c)};o.sec=SEC0[c.src]||"";o.ed=c.src==="f1";o.adj=false;
   (RP.evs||[]).forEach(e=>{const d=evOf(e.id);if(!d||!d.adj)return;const N=k=>parseInt(o[k],10);for(const[k,a]of Object.entries(d.adj)){if(k==="aw")o.sec=a;else if(typeof a==="string")o[k]=a;else if(!isNaN(N(k))&&N(k)>0)o[k]=String(k==="spo2"?Math.max(70,N(k)+a):N(k)+a)}});
   Object.keys(RP.done).map(Number).sort((a,b)=>RP.done[a]-RP.done[b]).forEach(i=>{const t=(RP.items[i]||[""])[0];if((RP.items[i]||[])[1])return;const a=actOf(t.replace(/^ביצעו: /,""));if(a)actFx(o,a,{cas:[c]},0)});return o}
-const layAw=o=>{const rr=parseInt(o.rr,10);if(!rr)return "אל תנשום – תשכב בלי לזוז";const p=[];if(o.sec)p.push(/קיא/.test(o.sec)?"יש לך קיא בפה":/דם/.test(o.sec)?"יש לך דם בפה":/(^|\s)פיח/.test(o.sec)?"יש לך פיח בפה":"יש לך הפרשות בפה");if(/נפיחות בצוואר/.test(o.sec))p.push("הצוואר שלך נפוח");
-  if(isUnc(o)&&!o.adj)p.push("תשמיע נחירות");if(o.ed)p.push("הקול שלך צרוד");if(rr>=24||parseInt(o.spo2,10)<92)p.push("תגיד שקשה לך לנשום");return p.length?p.join(" · "):"תדבר רגיל ותגיד שאתה נושם בסדר"};
+const layAw=o=>{const rr=parseInt(o.rr,10);if(!rr)return "אין נשימה";const p=[];if(o.sec)p.push(/קיא/.test(o.sec)?"קיא בפה":/דם/.test(o.sec)?"דם בפה":/(^|\s)פיח/.test(o.sec)?"פיח בפה":"הפרשות בפה");if(/נפיחות בצוואר/.test(o.sec))p.push("צוואר נפוח");
+  if(isUnc(o)&&!o.adj)p.push("נחירות");if(o.ed)p.push("קול צרוד");if(rr>=24||parseInt(o.spo2,10)<92)p.push("קשה לנשום");return p.length?p.join(" · "):"הפה נקי, אין קושי בנשימה"};
 function sayVal(k){const c=RP.c,o=rpCas(),rr=parseInt(o.rr,10);
   if(k==="avpu")return {A:"תענה כרגיל",V:"תענה רק כשצועקים עליך",P:"תגיב רק לכאב",U:"אל תגיב בכלל"}[o.avpu]||"תענה כרגיל";
   if(k==="hr")return o.hr==="0"?"אין דופק":`דופק ${o.hr}, ${o.rad}`;
   if(k==="spo2")return o.spo2==="—"||shockish(o)?"הפאלס לא נותן מדידה":`סטורציה ${o.spo2}`;
   if(k==="bp")return `לחץ דם ${o.bp}`;if(k==="rr")return `${o.rr} נשימות בדקה`;
   const f=FND[c.src]||[];if(k==="hid")return layF(f[0]||FDEF[0]);if(k==="head")return f[2]?layF(f[2]):"אין לך כלום בראש";
-  if(k==="rrc")return !rr?"אתה לא נושם":`${rr} נשימות בדקה · ${LAYC[c.src]||(rr<10?"תנשום לאט ושטוח":rr>=24?"תנשום מהר":"הנשימה שלך רגילה")}`;
+  if(k==="rrc")return !rr?"אין נשימה":`${rr} נשימות בדקה · ${LAYC[c.src]||"החזה עולה שווה בשני הצדדים"}`;
   if(k==="aw")return layAw(o);return ""}
 const EVB_LAY={
  vomit:[["עצרו וחזרו לבדוק לך את הנשימה","med"],["סובבו אותך על הצד","med"],["ניקו לך את הפה","med"],["בדקו שוב אם קל לך לנשום","med"],["שמו שוב פאלס על האצבע","med"]],
