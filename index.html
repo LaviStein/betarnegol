@@ -648,10 +648,10 @@ const unhex=h=>new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>par
 function casLink(c,x){if(!x.sid)x.sid=newSid();const inj=INJS.find(i=>i.id===c.src);const e={};
   FIELDS.forEach(f=>{const base=f==="t"?inj.t:inj[f];if(c[f]!==base)e[f]=c[f]});
   const p={s:c.src,n:c.n,w:x.who,l:x.loc||"",sc:x.scen||"",sid:x.sid||""};if(Object.keys(e).length)p.e=e;
-  return BASE+"#c-"+hex(JSON.stringify(p))}
+  if(FB_CONFIG){fbSet(`s/${x.sid}/L/r${c.n}`,p);return BASE+"#r-"+x.sid+"-"+c.n}return BASE+"#c-"+hex(JSON.stringify(p))}
 function evalLink(c,i,x){if(!x.sid)x.sid=newSid();const p={w:x.who,tm:x.team,l:x.loc,sc:x.scen,ev:x.evac,c:{...c,hist:undefined},fev:(x.fev||[]).filter(f=>f.ci===i).map(f=>({...f,ci:0})),ts:x.tsince||0,N:x.cas.length,st:x.split&&!FB_CONFIG&&x.startAt||0,df:x.diff||"mid",sid:x.sid||""};
-  return BASE+"#m-"+hex(JSON.stringify(p))}
-function openEval(h){let p;try{p=JSON.parse(unhex(h))}catch(e){return false}if(!p||!WHO[p.w]||!p.c)return false;
+  if(FB_CONFIG){fbSet(`s/${x.sid}/L/e${c.n}`,p);return BASE+"#e-"+x.sid+"-"+c.n}return BASE+"#m-"+hex(JSON.stringify(p))}
+function openEval(h,P){let p=P;if(!p){try{p=JSON.parse(unhex(h))}catch(e){return false}}if(!p||!WHO[p.w]||!p.c)return false;
   let hs=0;for(let k=0;k<h.length;k+=7)hs=(hs*31+h.charCodeAt(k))>>>0;const id="m"+hs.toString(36),l=load();
   if(!l.some(q=>q.id===id)){const sc=(SCN.find(z=>z[0]===p.sc)||[])[2]||"";l.unshift({id,at:Date.now(),who:p.w,team:p.tm||{},loc:p.l,scen:p.sc,evac:p.ev,cas:[{...p.c,n:p.c.n||1}],fb:"tr",fev:p.fev||[],tsince:p.ts||0,startAt:p.st||0,diff:p.df||"mid",sid:p.sid||"",name:`פצוע ${p.c.n} מתוך ${p.N} – ${sc}`,status:"draft",part:1});save(l)}
   openId=id;return true}
@@ -682,7 +682,7 @@ let RP=null,rpT=null;
 const rpItems=(c,w)=>{const it=[["פנו אליך, שאלו איך קוראים לך ומה קרה","avpu"],["חיפשו פצעים בכל הגוף – הפכו והפשיטו אותך","hid"],["בדקו לך דופק ביד","hr"],["שמו לך פאלס על האצבע","spo2"]];
   if(w!=="mahlaka")it.push(["מדדו לך לחץ דם","bp"]);it.push(["הסתכלו לך בפה ושאלו אם קשה לנשום","aw"],["הסתכלו על החזה וספרו נשימות","rrc"],["בדקו לך את הראש","head"]);
   txFor(c,w).forEach(t=>it.push(["ביצעו: "+t,""]));it.push(["כיסו וחיממו אותך",""],["הסבירו לך מה קורה ומה הלאה",""]);return it};
-function openRP(h){let p;try{p=JSON.parse(unhex(h))}catch(e){return false}const inj=INJS.find(i=>i.id===p.s);if(!inj||!WHO[p.w])return false;
+function openRP(h,P){let p=P;if(!p){try{p=JSON.parse(unhex(h))}catch(e){return false}}if(!p)return false;const inj=INJS.find(i=>i.id===p.s);if(!inj||!WHO[p.w])return false;
   const c=Object.assign(mkCas(inj,(p.n||1)-1),p.e||{});RP={c,w:p.w,loc:p.l,sc:p.sc,sid:p.sid||"",items:rpItems(c,p.w),done:{},t0:0,el:0,on:false};return true}
 const rpNow=()=>RP.on?RP.el+(Date.now()-RP.t0)/1000:RP.el;
 const fmtT=s=>s<0?`-${fmtT(-s)}`:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
@@ -1321,7 +1321,12 @@ $("#ncnt").onclick=()=>{$("#nbar").hidden=true;$("#nfab").hidden=false};
 $("#nfab").onclick=()=>{$("#nbar").hidden=false;$("#nfab").hidden=true;$("#ntxt").focus()};
 if(/^#c-[0-9a-f]+$/i.test(location.hash)&&openRP(location.hash.slice(3)))scr="rp";
 else if(/^#m-[0-9a-f]+$/i.test(location.hash)&&openEval(location.hash.slice(3))){scr="view";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-render();
+const SL=/^#([er])-([a-z0-9]{12,})-(\d+)$/i.exec(location.hash);
+if(SL){$("#app").innerHTML=`<div class="empty" style="padding:60px 0">טוען את התרגול…</div>`;
+  fbReady().then(db=>db?db.ref(`s/${SL[2]}/L/${SL[1]}${SL[3]}`).once("value"):null).then(sn=>{const p=sn&&sn.val();
+    if(SL[1]==="r"&&openRP(null,p))scr="rp";else if(SL[1]==="e"&&openEval(SL[2]+"-"+SL[3],p)){scr="view";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+    else{$("#app").innerHTML=`<div class="empty" style="padding:60px 0">הקישור לא נמצא – בקשו מהמדריך קישור חדש.</div>`;return}render()}).catch(()=>{$("#app").innerHTML=`<div class="empty" style="padding:60px 0">אין חיבור – נסו שוב.</div>`})}
+else render();
 }
 </script>
 
