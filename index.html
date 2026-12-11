@@ -43,7 +43,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-s
 main{padding-block:20px 130px}
 .scr{animation:in .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.scr{animation:none}}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}.scr.still{animation:none}.rpend{background:var(--red);color:#fff;border-radius:22px;padding:22px 16px;text-align:center;margin-bottom:12px}.rpend .rpe-ic{font-size:40px;line-height:1}.rpend b{display:block;font:900 26px Heebo;margin-top:6px}.rpend span{display:block;opacity:.9;margin-top:4px}.scr.still .qi.dn button{animation:none}
 .door{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-bottom:12px;cursor:pointer;color:var(--ink);font:inherit}
 .door.main{background:var(--pur);border-color:var(--pur);color:#fff}
 .door .ic{grid-row:1/3;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--pur2)}
@@ -691,12 +691,15 @@ function openRP(h,P){let p=P;if(!p){try{p=JSON.parse(unhex(h))}catch(e){return f
   const c=Object.assign(mkCas(inj,(p.n||1)-1),p.e||{});RP={c,w:p.w,loc:p.l,sc:p.sc,sid:p.sid||"",items:rpItems(c,p.w),done:{},t0:0,el:0,on:false};return true}
 const rpNow=()=>RP.on?RP.el+(Date.now()-RP.t0)/1000:RP.el;
 const fmtT=s=>s<0?`-${fmtT(-s)}`:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+/* מה הנפגע המדומה אומר – בלי מונחים רפואיים ובלי רמזים לטיפול */
+const LAYC={g5:"יש לך חור בחזה ימין וקשה לך לנשום",s1:"יש לך פצע בחזה שמאל וקשה לך לנשום",k4:"כואב לך מאוד בצלעות בצד ימין כשאתה נושם",b6:"אתה משתעל דם וקשה לך לנשום",b1:"יש לך שריטות על החזה, הנשימה רגילה",b5:"כואבת לך הבטן כשנוגעים בה",g6:"הבטן שלך נפוחה וכואבת כשנוגעים בה",k6:"כואב לך בבטן שמאל למעלה כשנוגעים",f1:"יש לך כוויות בחזה",f2:"יש לך כוויות בחזה ובבטן",f4:"יש לך כוויה בכף היד",e1:"חם לך מאוד",e2:"קר לך ואתה רועד"};
+const layF=t=>{const [a,...r]=t.split(" – ");const keep=r.join(" – ").split(/,\s*/).filter(q=>q&&!/דורש|חשד|טיפול|מעקב|חבישה|כיסוי|קירור|חימום|הושבה|לא לוחצים|מגן|סכנה|פינוי|נשלט/.test(q));return (a+(keep.length?" – "+keep.join(", "):"")).replace("המטומה","נפיחות כחולה")};
 function sayVal(k){const c=RP.c;const worse=rpWorse();if(k==="avpu")return {A:"תענה כרגיל",V:"תענה רק כשצועקים עליך",P:"תגיב רק לכאב",U:"אל תגיב בכלל"}[worse?({A:"V",V:"P",P:"U",U:"U"})[c.avpu]:c.avpu];
   if(k==="hr")return `דופק ${c.hr==="0"?"אין":c.hr}, ${worse&&c.rad==="חזק"?"חלש":c.rad}`;
   if(k==="spo2")return c.spo2==="—"||shockish(c)||worse?"הפאלס לא נותן מדידה":`סטורציה ${c.spo2}`;
   if(k==="bp")return `לחץ דם ${c.bp}`;if(k==="rr")return `${c.rr} נשימות בדקה`;
-  const f=FND[c.src]||[];if(k==="hid")return f[0]||FDEF[0];if(k==="head")return (f[2]||FDEF[2])+(["g7","b9"].includes(c.src)?" · אישונים לא שווים":"");
-  if(k==="rrc")return `${c.rr} נשימות בדקה · ${f[1]||FDEF[1]}`;
+  const f=FND[c.src]||[];if(k==="hid")return layF(f[0]||FDEF[0]);if(k==="head")return f[2]?layF(f[2]):"אין לך כלום בראש";
+  if(k==="rrc")return `${c.rr} נשימות בדקה · ${LAYC[c.src]||"הנשימה שלך רגילה"}`;
   if(k==="aw"){const ev=(RP.evs||[]).map(e=>e.id),o={...c,sec:ev.includes("vomit")?"קיא בפה":SEC0[c.src]||"",ed:c.src==="f1",avpu:worse?({A:"V",V:"P",P:"U",U:"U"})[c.avpu]:c.avpu};return awTxt(o)}return ""}
 const EVB_LAY={
  vomit:[["עצרו וחזרו לבדוק לך את הנשימה","med"],["סובבו אותך על הצד","med"],["ניקו לך את הפה","med"],["בדקו שוב אם קל לך לנשום","med"],["שמו שוב פאלס על האצבע","med"]],
@@ -718,15 +721,22 @@ function rpStart(t0){RP.on=true;RP.t0=t0||Date.now();RP.el=0;clearInterval(rpT);
 let RPW=0;function rpWatch(){if(RPW||!RP.sid||!FB_CONFIG)return;RPW=1;fbReady().then(db=>{if(!db)return;db.ref(`s/${RP.sid}/start`).on("value",sn=>{const v=sn.val();if(v&&!RP.on&&!RP.el){rpStart(Math.min(v,Date.now()));drawRP()}});
   db.ref(`s/${RP.sid}/end`).on("value",sn=>{if(sn.val()&&!RP.ended){if(RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT)}RP.ended=1;drawRP()}});
   db.ref(`s/${RP.sid}/pause`).on("value",sn=>{const v=sn.val();if(!v||!RP.t0)return;if(v.pa&&RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT);drawRP()}else if(!v.pa&&!RP.on&&RP.el){RP.on=true;RP.t0=Date.now();rpStart(Date.now()-RP.el*1000);drawRP()}})})}
-function drawRP(){const c=RP.c,w=rpWorse();rpWatch();if(RP.sid)fbSet(`s/${RP.sid}/rp/${c.n}`,{n:c.n,t:c.t,items:RP.items.map(q=>q[0]),done:RP.done,el:Math.round(rpNow())});
-  $("#app").innerHTML=`<div class="scr"><div class="sum"><div class="rpt"><div><span class="note">פצוע ${c.n}${RP.loc&&LOC[RP.loc]?" · "+LOC[RP.loc].n:""}</span><b>${esc(c.t)}</b></div><div class="clk"><div id="rpc">${fmtT(rpNow())}</div>${RP.ended?`<p class="pzn">🏁 המדריך סיים את התרגול – אי אפשר לסמן יותר. אפשר להעתיק את המשוב.</p>`:""}<button class="mini pri" id="rpgo" ${RP.ended?"hidden":""}>${RP.on?"עצירה":RP.el?"המשך":RP.sid&&FB_CONFIG?"התחלה בלי לחכות":"התחלה – החובש הגיע"}</button></div></div></div>
+function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySelector("#app .rpt");rpWatch();if(RP.sid)fbSet(`s/${RP.sid}/rp/${c.n}`,{n:c.n,t:c.t,items:RP.items.map(q=>q[0]),done:RP.done,el:Math.round(rpNow())});
+  $("#app").innerHTML=`<div class="scr${again?" still":""}"><div class="sum"><div class="rpt"><div><span class="note">פצוע ${c.n}${RP.loc&&LOC[RP.loc]?" · "+LOC[RP.loc].n:""}</span><b>${esc(c.t)}</b></div><div class="clk"><div id="rpc">${fmtT(rpNow())}</div>${RP.ended?`<p class="pzn">🏁 המדריך סיים את התרגול – אי אפשר לסמן יותר. אפשר להעתיק את המשוב.</p>`:""}<button class="mini pri" id="rpgo" ${RP.ended?"hidden":""}>${RP.on?"עצירה":RP.el?"המשך":RP.sid&&FB_CONFIG?"התחלה בלי לחכות":"התחלה – החובש הגיע"}</button></div></div></div>
    ${(RP.evs||[]).filter(e=>e.id).map(e=>{const d=evOf(e.id);return `<div class="act bad"><b>⚡ ${fmtT(e.t)} – עכשיו תשחק: ${esc(d.n)}</b>${esc(d.see)}</div>`}).reverse().join("")}
    <div class="act ${w?"bad":""}"><b>${w?"המצב שלך מחמיר":"איך לשחק"}</b>${esc(w?c.dyn:c.see)}</div>
    <p class="note">כשהחובש עושה משהו – לוחצים ״בוצע״. כשהוא מודד, מופיע מה להגיד לו.</p>
    ${RP.items.map(([t,k],i)=>`<div class="qi ${RP.done[i]!=null?"dn":""}"><span>${esc(t)}${RP.done[i]!=null?`<small>בוצע ב-${fmtT(RP.done[i])}</small>`:""}</span><button data-q="${i}">${RP.done[i]!=null?"✓":"בוצע"}</button>${RP.done[i]!=null&&k?`<div class="say">תגיד: ${esc(sayVal(k))}</div>`:""}</div>`).join("")}
    <div class="sum" style="margin-top:14px"><b>משוב למתרגל</b><p class="note" style="margin:4px 0 10px">בוצעו ${Object.keys(RP.done).length} מתוך ${RP.items.length} · ${fmtT(rpNow())}</p><button class="btn" id="rpcopy">העתקת המשוב לשליחה</button></div></div>`;
+  if(RP.ended){const dn=Object.keys(RP.done).length,N=RP.items.length,pc=N?Math.round(dn/N*100):0;
+    $("#app").innerHTML=`<div class="scr"><div class="rpend"><div class="rpe-ic">🏁</div><b>התרגול הסתיים</b><span>פצוע ${c.n} · ${esc(c.t)}</span></div>
+    <div class="sumk" style="grid-template-columns:1fr 1fr"><div><b>${fmtT(rpNow())}</b><span>זמן תרגול</span></div><div class="${pc>=80?"ok":"bad"}"><b>${dn}/${N}</b><span>פעולות שבוצעו בך</span></div></div>
+    ${dn<N?`<h3 class="sh">לא בוצע</h3><ul class="bl">${RP.items.map(([q],i)=>RP.done[i]==null?`<li>${esc(q)}</li>`:"").join("")}</ul>`:""}
+    ${dn?`<h3 class="sh">בוצע</h3><ul class="gl">${RP.items.map(([q],i)=>RP.done[i]!=null?`<li>${esc(q)} <small>${fmtT(RP.done[i])}</small></li>`:"").join("")}</ul>`:""}
+    <p class="note" style="margin:12px 2px">${RP.sid&&FB_CONFIG?"המשוב שלך כבר הגיע למדריך. ":"העתיקו את המשוב ושלחו למדריך. "}תודה ששיחקתם נפגע!</p><button class="btn" id="rpcopy">העתקת המשוב</button></div>`;scrollTo(0,0)}
+  else{if(again)scrollTo(0,y0);
   $("#rpgo").onclick=()=>{if(RP.on){RP.el=rpNow();RP.on=false;clearInterval(rpT)}else{const el=RP.el;rpStart(Date.now()-el*1000);RP.el=0;RP.t0=Date.now()-el*1000}drawRP()};
-  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{if(RP.ended)return;const i=+b.dataset.q;if(RP.done[i]!=null)delete RP.done[i];else{if(!RP.on&&!RP.el)$("#rpgo").click();RP.done[i]=Math.round(rpNow())}drawRP()});
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{if(RP.ended)return;const i=+b.dataset.q;if(RP.done[i]!=null)delete RP.done[i];else{if(!RP.on&&!RP.el)$("#rpgo").click();RP.done[i]=Math.round(rpNow())}drawRP()})}
   $("#rpcopy").onclick=async()=>{const t=`*משוב נפגע מדומה – פצוע ${c.n}: ${c.t}*\nזמן: ${fmtT(rpNow())} · בוצעו ${Object.keys(RP.done).length}/${RP.items.length}\n\n`+RP.items.map(([q],i)=>`${RP.done[i]!=null?"✅":"❌"} ${q}${RP.done[i]!=null?` (${fmtT(RP.done[i])})`:""}`).join("\n");
     try{await navigator.clipboard.writeText(t);$("#rpcopy").textContent="הועתק – שלחו למדריך"}catch(e){$("#rpcopy").textContent="ההעתקה נחסמה בדפדפן"}}}
 
