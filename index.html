@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מאגר תרגולים</title>
+<title>X Train</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="תרגולים">
+<meta name="apple-mobile-web-app-title" content="X Train">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="claude:search" content="אפליקציית תרגול לצוותים רפואיים בשדה: פתיחת תרגול חדש בסדרת מסכים – בחירת מי מתרגל (תאג״ד, חוליה רפואית או חובש מחלקה), הרכב הצוות המטפל ויכולותיו, ורמת הדרישות לפי הסכמה האחודה X-CARE. התרגולים נשמרים במכשיר של המשתמש בלבד. עיצוב סגול ולבן בעברית, מותאם לטלפון.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -350,8 +350,8 @@ html.tfade *{transition:background-color .4s,color .4s,border-color .4s!importan
 </style>
 
 <header class="top gut"><div class="col">
-  <div class="bar"><button class="bk" id="bk" hidden aria-label="חזרה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="brand" id="brand"><span class="mk">X</span>מאגר תרגולים</div><div class="steps" id="dots"></div><button class="thm" id="thm" aria-label="מצב יום / לילה"></button></div>
-  <h1 id="ttl">מאגר תרגולים</h1><p id="sub"></p>
+  <div class="bar"><button class="bk" id="bk" hidden aria-label="חזרה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="brand" id="brand"><span class="mk">X</span>Train</div><div class="steps" id="dots"></div><button class="thm" id="thm" aria-label="מצב יום / לילה"></button></div>
+  <h1 id="ttl">X Train</h1><p id="sub"></p>
 </div></header>
 <main class="gut"><div class="col" id="app"></div></main>
 <button class="nfab" id="nfab" hidden>📝 הערה<span id="nfc"></span></button>
@@ -1158,7 +1158,7 @@ let SUMTXT="",SCORE=null;
 
 let EDIT=-1;
 let scr="home",draft=null,openId=null,confirmDel=false;
-const SCREENS={home:{t:"מאגר תרגולים",s:"תרגולי טראומה לפי הסכמה האחודה X-CARE"},
+const SCREENS={home:{t:"X Train",s:"תרגולי טראומה לפי הסכמה האחודה X-CARE"},
   who:{t:"מי מתרגל?",s:"הבחירה קובעת את הצוות, את היכולות ואת רמת הדרישות",dot:1},
   team:{t:"הצוות המטפל",s:"",dot:2},scen:{t:"מיקום ותרחיש",s:"",dot:3},cas:{t:"הנפגעים",s:"",dot:4},ready:{t:"התרגול מוכן להמשך",s:"",dot:5},rp:{t:"כרטיס נפגע מדומה",s:"לא צריך ידע ברפואה – לוחצים על מה שהחובש עושה"},
   hist:{t:"תרגולים קודמים",s:"נשמרים בטלפון הזה בלבד"},view:{t:"פרטי תרגול",s:""},run:{t:"תרגול פעיל",s:""}};
@@ -1192,7 +1192,7 @@ $("#bk").onclick=()=>go({who:"home",team:"who",scen:"team",cas:"scen",ready:"cas
 const VIEW={
  home(){const l=load(),done=l.filter(x=>x.status==="done").length,last=l[0];return `<div class="hero">
   <div class="wm"><span><i>X</i>-CARE</span><small>סכמה אחודה לטיפול בפצוע</small></div>
-  <h2>מאגר תרגולים</h2><p>תרגולי טראומה לצוותים רפואיים<br>לפי הסכמה האחודה X-CARE</p>
+  <h2>X Train</h2><p>תרגולי טראומה לצוותים רפואיים<br>לפי הסכמה האחודה X-CARE</p>
   <div class="stats"><div><b>${l.length}</b><span>תרגולים</span></div><div><b>${done}</b><span>הסתיימו</span></div><div><b>${last?new Date(last.at).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"}):"—"}</b><span>אחרון</span></div></div>
   <div class="cta"><button class="big1" data-go="new"><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>תרגול חדש</b><small>צוות, תרחיש ופצועים</small></span></button>
   <button class="big2" id="quick"><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>תרגול מהיר</b><small>בוחרים צוות – כל השאר מוגרל</small></span></button>
