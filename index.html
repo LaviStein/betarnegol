@@ -769,8 +769,8 @@ function runView(){const x=getX();if(!x||!RUN)return `<div class="empty">התר�
    <p class="note" style="margin:6px 2px 10px">רמה: ${(DIFF[x.diff||"mid"]||DIFF.mid).n} · זמני הפינוי מקוצרים לתרגול (${Math.round(SCALE*100)}% מהזמן האמיתי).</p>
    ${tr?"":`<p class="note">הנפגעים המדומים ממשבים – כל אחד את עצמו. ${FB_CONFIG?"ההתקדמות שלהם מופיעה כאן בזמן אמת.":"המשוב שלהם יגיע אליך בוואטסאפ."}</p>`}${x.allCas?`<p class="note">אתה ממשב את פצוע ${x.cas[0].n}. שאר הפצועים אצל הממשבים.</p>`:""}`+(tr?evSection(x):liveHTML(x));
   let body="",casB="";
-  RT={};const RSP=anyResp(x,RUN);if(!tr){body=triBlock(x)+`<h3 class="sh">${x.cas.length>1?"הפצועים":"הפצוע"}</h3>`+x.cas.map(c=>`<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div><p class="see">${esc(c.see)}</p></div>`).join("")}else{body=triBlock(x)+evBlocks(x)+frBlock(x)+B.map((b,bi)=>{const wh=b.it.map((_,ii)=>relWho(b.ks&&b.ks[ii],x,RUN)),sh=b.it.map((t,ii)=>!!RUN.ck[bi+"-"+ii]||!wh[ii]||wh[ii].length>0||isBonus(t)&&!["pupil","iv2","junc"].includes(b.ks[ii])||LADDER.includes(b.ks[ii])&&RSP);if(!sh.some(Boolean))return"";const done=b.it.every((t,ii)=>!sh[ii]||isBonus(t)||RUN.ck[bi+"-"+ii]||(wh[ii]&&!wh[ii].length));return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">${b.l}</b><span>${esc(b.n)}</span>${b.t?`<em>יעד ${b.t} שנ׳</em>`:""}</div>
-     ${b.it.map((t,ii)=>{if(!sh[ii])return"";const k=bi+"-"+ii,fw=fcWarn(t,RUN.ck[k],b.it.map((q,qi)=>[q,RUN.ck[bi+"-"+qi]]));return rowHTML(t,k,x,-1,fw,wh[ii])}).join("")}</div>`}).join("")}
+  RT={};const RSP=anyResp(x,RUN);if(!tr){body=triBlock(x)+`<h3 class="sh">${x.cas.length>1?"הפצועים":"הפצוע"}</h3>`+x.cas.map(c=>`<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div><p class="see">${esc(c.see)}</p></div>`).join("")}else{body=evBlocks(x)+frBlock(x)+B.map((b,bi)=>{const wh=b.it.map((_,ii)=>relWho(b.ks&&b.ks[ii],x,RUN)),sh=b.it.map((t,ii)=>!!RUN.ck[bi+"-"+ii]||!wh[ii]||wh[ii].length>0||isBonus(t)&&!["pupil","iv2","junc"].includes(b.ks[ii])||LADDER.includes(b.ks[ii])&&RSP);if(!sh.some(Boolean))return"";const done=b.it.every((t,ii)=>!sh[ii]||isBonus(t)||RUN.ck[bi+"-"+ii]||(wh[ii]&&!wh[ii].length));return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">${b.l}</b><span>${esc(b.n)}</span>${b.t?`<em>יעד ${b.t} שנ׳</em>`:""}</div>
+     ${b.it.map((t,ii)=>{if(!sh[ii])return"";const k=bi+"-"+ii,fw=fcWarn(t,RUN.ck[k],b.it.map((q,qi)=>[q,RUN.ck[bi+"-"+qi]]));return rowHTML(t,k,x,-1,fw,wh[ii])}).join("")}</div>${b.l==="E"?triBlock(x):""}`}).join("")}
   if(tr){casB=x.cas.map((c0,i)=>{const w=casWorse(c0,i),c=w?worseVit(c0):c0,tx=txFor(c0,x.who);
      return `<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span></div>
      ${w?`<p class="dyn bad">מחמיר: ${esc(c0.dyn)}</p>`:c0.tri==="u"&&!firstTx(getX(),RUN,i)?`<p class="note">יחמיר בעוד ${fmtT(Math.max(0,WORSE_AT-rNow()))} אם הטיפול המציל חיים לא יבוצע</p>`:""}
@@ -782,10 +782,10 @@ function runBind(){const x=getX();evBind();
   document.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>{RUN.tri=RUN.tri||{};const i=+b.dataset.tri,v=b.dataset.tv;if(RUN.tri[i]&&RUN.tri[i][0]===v)delete RUN.tri[i];else RUN.tri[i]=[v,Math.round(rNow())];saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-tb]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.tb,i=+b.dataset.tci,a=b.dataset.ta,T=tbGet(RUN,k,i);
     if(a==="pre")T.pre=T.pre?0:1;else if(a==="bg")T.bg=T.bg?0:1;
-    else if(a==="try"){const r=Math.random(),p=x.cas[i].tubex?0:T.bg?.75:.6,res=r<p*.85?"ok":r<p?"deep":"fail";T.att.push([res,T.bg,T.pre,T.att.length?"":(!tubeInd(x,i)?"אין התוויה – אין פגיעת נתיב אוויר עם סטורציה 88 ומטה":!hasAct(x,RUN,i,["sit","mouth","jt","vent"])?"דילוג בדרדור אמצעים – אינטובציה לפני פעולות שמרניות ואמבו":"")]);T.pre=0}
+    else if(a==="try"){const r=Math.random(),p=x.cas[i].tubex?0:T.bg?.75:.6,res=r<p*.85?"ok":r<p?"deep":"fail";T.att.push([res,T.bg,T.pre,T.att.length?"":tubeErr(x,i)]);T.pre=0}
     else if(a==="fix"){T.att[T.att.length-1][0]="fixed"}
     else if(a==="cric"||a==="cricj"){const fails=T.att.filter(q=>q[0]==="fail").length,face=isS(x.cas[i],["j1"])||!!x.cas[i].tubex;T.cj=a==="cricj"?1:0;
-      T.ce=!tubeInd(x,i)?"אין התוויה – אין פגיעת נתיב אוויר עם סטורציה 88 ומטה":fails>=2?"":a==="cric"?"קוניוטומיה לפני 2 ניסיונות אינטובציה שנכשלו":face?"":"קוניוטומיה ישירה בלי שינוי צורה בפנים";T.cric=Math.random()<.9?"ok":"fail"}
+      T.ce=fails>=2?"":a==="cric"?"קוניוטומיה לפני 2 ניסיונות אינטובציה שנכשלו":face?"":"קוניוטומיה ישירה בלי שינוי צורה בפנים";T.cric=Math.random()<.9?"ok":"fail"}
     saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-iv]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.iv,i=+b.dataset.ici,a=b.dataset.ia;RUN.iv=RUN.iv||{};const M=RUN.iv[k]||{},L=M[i]||[];
     if(a==="undo")L.pop();else if(a[0]==="v")L.push(["v",a==="v1"?1:0]);else{const st=ioSites(x,i)[+a.slice(2)];L.push(["io",st[0],st[1]])}
@@ -922,7 +922,8 @@ function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
     switch(v){case"mouth":o.sec="";break;case"jt":if(unc)o.adj=true;break;
      case"intub":break;
      case"sit":if(!unc){if(N("rr")>20)S("rr",N("rr")-3);if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+2))}break;
-     case"o2":case"vent":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+5));break;
+     case"o2":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+5));break;
+     case"vent":if(!isNaN(N("spo2")))S("spo2",satFail(x,i)?Math.max(70,N("spo2")-3):Math.min(99,N("spo2")+5));break;
      case"drain":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+10));if(N("rr")>20)S("rr",N("rr")-6);if(o.rad==="לא נמוש"){o.rad="חלש";o.bp="98/60";if(N("hr")>110)S("hr",N("hr")-15)}break;
      case"plasma":{const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+12}/${+m[2]+8}`;if(N("hr")>100)S("hr",N("hr")-8);if(o.rad==="לא נמוש")o.rad="חלש";break}
      case"actiq":case"anal":case"painx":if(N("hr")>90)S("hr",N("hr")-6);break;
@@ -951,7 +952,7 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"side":r="הפצוע על הצד, הקיא יוצא מהפה";break;
     case"sit":r=unc?"הפצוע לא בהכרה – לא ניתן להושיב":"הפצוע יושב, הנשימה קלה יותר";break;
     case"o2":r=isNaN(sp)?"חמצן מחובר":`סטורציה עולה ל-${Math.min(99,sp+5)}`;break;
-    case"vent":r=parseInt(o.rr,10)>0&&sp>88?"⚠ אין התוויה לאמבו – הפצוע נושם וסטורציה מעל 88":parseInt(o.rr,10)>0&&!hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"⚠ דילוג בדרדור אמצעים – אמבו לפני הפעולות השמרניות":!parseInt(o.rr,10)||parseInt(o.rr,10)<10||o.avpu==="U"?"בית החזה עולה בהנשמות":"הפצוע נושם עצמונית";break;
+    case"vent":r=parseInt(o.rr,10)>0&&sp>88?"⚠ אין התוויה לאמבו – הפצוע נושם וסטורציה מעל 88":parseInt(o.rr,10)>0&&!hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"⚠ דילוג בדרדור אמצעים – אמבו לפני הפעולות השמרניות":(!parseInt(o.rr,10)||parseInt(o.rr,10)<10||o.avpu==="U"?"בית החזה עולה בהנשמות":"הפצוע נושם עצמונית")+(satFail(x,i)?" – ריווי החמצן לא נשמר למרות אמבו (ממשיך לרדת)":" – ריווי החמצן נשמר: ממשיכים להנשים ולהעריך, לא מדרדרים לאינטובציה");break;
     case"nonin":r=o.spo2==="—"?"נונין: לא נמדד":`נונין: ${o.spo2}`;break;
     case"iv":r=IVROW.test(t)?"":"וריד הוכנס ומקובע";break;case"plasma":r="פלזמה זורמת";break;case"prep":r="הגישה ומוצרי הדם בהכנה";break;case"io":r="IO הוכנס ומקובע";break;
     case"actiq":r=unc?"הפצוע לא בהכרה – אין התוויה":"הכאב יורד ל-4/10";break;case"anal":r="הכאב יורד, הפצוע רגוע יותר";break;
@@ -1058,7 +1059,10 @@ const TUBEROW=/^אינטובציה/;
 const tbGet=(R,k,i)=>{R.tb=R.tb||{};R.tb[k]=R.tb[k]||{};return R.tb[k][i]=R.tb[k][i]||{pre:0,bg:0,ind:0,att:[],cric:""}};
 const tbState=(R,i)=>Object.values(R.tb||{}).map(M=>M[i]).filter(Boolean);
 const tubeOK=(R,i)=>tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok");
-function tubeInd(x,i){const c=effCas(x,RUN,i),sp=parseInt(c.spo2,10);return isS(x.cas[i],["j1","g4","f1","e4"])&&(isNaN(sp)||sp<=88)}
+/* פרוטוקול נתיב אוויר: אחרי אמבו – אם ריווי החמצן נשמר (גם מתחת ל-88) לא מדרדרים לאינטובציה */
+function satFail(x,i){const c=x.cas[i];return isS(c,["j1","g4","f1","e4"])||!!c.tubex||(c.proc||[]).some(q=>q==="tube"||q==="cric")}
+function tubeInd(x,i){return hasAct(x,RUN,i,["vent"])&&satFail(x,i)}
+function tubeErr(x,i){if(!hasAct(x,RUN,i,["vent"]))return hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"דילוג בדרדור אמצעים – אינטובציה לפני הנשמה באמבו":"דילוג בדרדור אמצעים – אינטובציה לפני פעולות שמרניות ואמבו";return satFail(x,i)?"":"אין התוויה – ריווי החמצן נשמר באמבו, לא מדרדרים אמצעים"}
 function tubeUI(x,k){const r=RT[k]||{ci:-1},idx=(r.ci>=0?[r.ci]:r.who&&r.who.length?r.who:x.cas.map((_,i)=>i)).filter(i=>x.cas[i].tri!=="d"&&x.cas[i].tri!=="w");
   const B=(i,a,lab,cls)=>`<button type="button" class="${cls||""}" data-tb="${k}" data-tci="${i}" data-ta="${a}">${esc(lab)}</button>`;
   return idx.map(i=>{const T=(RUN.tb&&RUN.tb[k]&&RUN.tb[k][i])||{pre:0,bg:0,att:[],cric:""},n=T.att.length,ok=T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok",deep=T.att.length&&T.att[n-1][0]==="deep";
