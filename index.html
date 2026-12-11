@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>בתרגול</title>
+<title>בתרנגול</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23d92d20%27/%3E%3Cg transform=%27translate(4 2) scale(.88)%27%3E%3Ccircle cx=%2723%27 cy=%2717%27 r=%275.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2731%27 cy=%2713.5%27 r=%276.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2739%27 cy=%2717%27 r=%275.5%27 fill=%27%23fff%27/%3E%3Cpath d=%27M14 52c0-14 6-30 20-30 9 0 15 6 15 15 0 7-4 11-9 13l-2 2z%27 fill=%27%23fff%27/%3E%3Cpath d=%27M48 31l10 5-10 4z%27 fill=%27%23ffd27a%27/%3E%3C/g%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="בתרגול">
+<meta name="apple-mobile-web-app-title" content="בתרנגול">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="claude:search" content="אפליקציית תרגול לצוותים רפואיים בשדה: פתיחת תרגול חדש בסדרת מסכים – בחירת מי מתרגל (תאג״ד, חוליה רפואית או חובש מחלקה), הרכב הצוות המטפל ויכולותיו, ורמת הדרישות לפי הסכמה האחודה X-CARE. התרגולים נשמרים במכשיר של המשתמש בלבד. עיצוב סגול ולבן בעברית, מותאם לטלפון.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -347,11 +348,15 @@ html.tfade *{transition:background-color .4s,color .4s,border-color .4s!importan
 .stt .pch button.on{background:var(--ink);color:var(--card)}.spk{width:100%;height:auto;margin-top:10px}.spk polyline{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}.spk circle{fill:var(--red)}.spk .g80{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
 .live .lvr{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:7px 0 2px;margin-top:7px;font-size:14px}.live .lvr span{color:var(--mut);font-weight:700}.live .lvr span.ok{color:var(--ok)}
 .live .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:evp 1s infinite alternate}
+.wm{direction:rtl}.wm .roo{width:84px;height:84px;display:block;margin:0 auto 6px;color:var(--bg);animation:roo .8s .15s cubic-bezier(.2,.9,.3,1.4) backwards;transform-origin:50% 90%}.wm .roo .eye{fill:var(--ink)}
+.wm span{font-size:clamp(40px,12vw,54px)!important;letter-spacing:0!important}
+@keyframes roo{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(4deg)}100%{transform:none;opacity:1}}
+.brand .mk svg{display:block}
 </style>
 
 <header class="top gut"><div class="col">
-  <div class="bar"><button class="bk" id="bk" hidden aria-label="חזרה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="brand" id="brand"><span class="mk">X</span>בתרגול</div><div class="steps" id="dots"></div><button class="thm" id="thm" aria-label="מצב יום / לילה"></button></div>
-  <h1 id="ttl">בתרגול</h1><p id="sub"></p>
+  <div class="bar"><button class="bk" id="bk" hidden aria-label="חזרה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="brand" id="brand"><span class="mk"><svg viewBox="0 0 64 64" aria-hidden="true" width="20" height="20"><circle cx="23" cy="17" r="5.5" fill="#fff"/><circle cx="31" cy="13.5" r="6.5" fill="#fff"/><circle cx="39" cy="17" r="5.5" fill="#fff"/><path d="M14 52c0-14 6-30 20-30 9 0 15 6 15 15 0 7-4 11-9 13l-2 2z" fill="#fff"/><path d="M48 31l10 5-10 4z" fill="#ffd27a"/><circle cx="39" cy="31" r="2.8" fill="var(--red)"/></svg></span>בתרנגול</div><div class="steps" id="dots"></div><button class="thm" id="thm" aria-label="מצב יום / לילה"></button></div>
+  <h1 id="ttl">בתרנגול</h1><p id="sub"></p>
 </div></header>
 <main class="gut"><div class="col" id="app"></div></main>
 <button class="nfab" id="nfab" hidden>📝 הערה<span id="nfc"></span></button>
@@ -1158,7 +1163,7 @@ let SUMTXT="",SCORE=null;
 
 let EDIT=-1;
 let scr="home",draft=null,openId=null,confirmDel=false;
-const SCREENS={home:{t:"בתרגול",s:"תרגולי טראומה לפי הסכמה האחודה X-CARE"},
+const SCREENS={home:{t:"בתרנגול",s:"תרגולי טראומה לפי הסכמה האחודה X-CARE"},
   who:{t:"מי מתרגל?",s:"הבחירה קובעת את הצוות, את היכולות ואת רמת הדרישות",dot:1},
   team:{t:"הצוות המטפל",s:"",dot:2},scen:{t:"מיקום ותרחיש",s:"",dot:3},cas:{t:"הנפגעים",s:"",dot:4},ready:{t:"התרגול מוכן להמשך",s:"",dot:5},rp:{t:"כרטיס נפגע מדומה",s:"לא צריך ידע ברפואה – לוחצים על מה שהחובש עושה"},
   hist:{t:"תרגולים קודמים",s:"נשמרים בטלפון הזה בלבד"},view:{t:"פרטי תרגול",s:""},run:{t:"תרגול פעיל",s:""}};
@@ -1191,8 +1196,8 @@ $("#bk").onclick=()=>go({who:"home",team:"who",scen:"team",cas:"scen",ready:"cas
 
 const VIEW={
  home(){const l=load(),done=l.filter(x=>x.status==="done").length,last=l[0];return `<div class="hero">
-  <div class="wm"><span><i>X</i>-CARE</span><small>סכמה אחודה לטיפול בפצוע</small></div>
-  <h2>בתרגול</h2><p>תרגולי טראומה לצוותים רפואיים<br>לפי הסכמה האחודה X-CARE</p>
+  <div class="wm"><svg viewBox="0 0 64 64" aria-hidden="true" class="roo"><circle cx="23" cy="17" r="5.5" fill="var(--red)"/><circle cx="31" cy="13.5" r="6.5" fill="var(--red)"/><circle cx="39" cy="17" r="5.5" fill="var(--red)"/><path d="M14 52c0-14 6-30 20-30 9 0 15 6 15 15 0 7-4 11-9 13l-2 2z" fill="currentColor"/><path d="M48 31l10 5-10 4z" fill="#f5a524"/><ellipse cx="44.5" cy="45" rx="3.6" ry="5.5" fill="var(--red)"/><circle cx="39" cy="31" r="2.8" class="eye"/></svg><span>בתרנגול</span><small>תרגולי X-CARE לצוותים רפואיים</small></div>
+  <h2>קוקוריקו, יש פצוע</h2><p>תרגולי טראומה לפי הסכמה האחודה X-CARE<br>לתאג״ד, חוליה רפואית וחובשי מחלקה</p>
   <div class="stats"><div><b>${l.length}</b><span>תרגולים</span></div><div><b>${done}</b><span>הסתיימו</span></div><div><b>${last?new Date(last.at).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"}):"—"}</b><span>אחרון</span></div></div>
   <div class="cta"><button class="big1" data-go="new"><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>תרגול חדש</b><small>צוות, תרחיש ופצועים</small></span></button>
   <button class="big2" id="quick"><span class="pl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>תרגול מהיר</b><small>בוחרים צוות – כל השאר מוגרל</small></span></button>
