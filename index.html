@@ -560,22 +560,44 @@ function lvDraw(){let el=$("#lvsheet");if(!LVK){if(el)el.remove();return}if(!el)
   el.onclick=e=>{if(e.target===el||e.target.closest(".lvx")){LVK=null;lvDraw()}}}$("#lvb").innerHTML=lvBody()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b){LVK=b.dataset.lv;lvDraw()}});
 
-/* ---- רעשי רקע לתרגול – נוצרים בטלפון (Web Audio), בלי קבצים ובלי אינטרנט ---- */
-const SFX={on:false,lv:1,L:{shot:1,mg:1,boom:1,heli:0,radio:1,siren:0,car:0,apc:0},loops:{},ctx:null,m:null,nb:null,tm:null,heli:null,sir:null};
-const SFXN={shot:"ירי בודד",mg:"צרורות ומקלעים",boom:"פיצוצים",heli:"מסוק",radio:"קשר",siren:"אזעקה",car:"נסיעה ברכב",apc:"נסיעה ברק״ם"};
-function sfxInit(){if(SFX.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
-  const c=SFX.ctx=new C();SFX.m=c.createGain();SFX.m.gain.value=.8;const comp=c.createDynamicsCompressor();SFX.m.connect(comp);comp.connect(c.destination);
-  const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFX.nb=b}
+/* ---- רעשי רקע לתרגול – נוצרים בטלפון (Web Audio), בלי קבצים ובלי אינטרנט.
+   כל צליל עובר דרך "מרחב" (הד של שטח פתוח) ומרחק אקראי – זה מה שנותן תחושה אמיתית ---- */
+const SFX={on:false,lv:1,L:{shot:1,mg:1,boom:1,heli:0,radio:1,car:0,apc:0},loops:{},ctx:null,m:null,nb:null,tm:null,heli:null,rv:null,hs:0};
+const SFXN={shot:"ירי בודד",mg:"צרורות ומקלעים",boom:"פיצוצים",heli:"מסוק",radio:"קשר",car:"נסיעה ברכב",apc:"נסיעה ברק״ם"};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function sfxNoise(t,dur,f,q,type,g0,dec,pan){const c=SFX.ctx,s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+dec);
-  const p=c.createStereoPanner?c.createStereoPanner():null;s.connect(fl);fl.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(SFX.m)}else g.connect(SFX.m);s.start(t,Math.random());s.stop(t+dur);return fl}
-function sfxShot(t,dist,pan){const v=1-dist*.75;sfxNoise(t,.35,1800-dist*1300,.7,"bandpass",.9*v,.12+dist*.25,pan);sfxNoise(t,.5,220,.8,"lowpass",.7*v,.18+dist*.3,pan)}
-function sfxBoom(t){const c=SFX.ctx,dist=Math.random(),pan=rnd(-.8,.8),f=sfxNoise(t,3.2,500,.5,"lowpass",1.3-dist*.6,2.4+dist,pan);f.frequency.setValueAtTime(900-dist*500,t);f.frequency.exponentialRampToValueAtTime(70,t+2);
-  const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(28,t+1.2);g.gain.setValueAtTime(.9-dist*.5,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g);g.connect(SFX.m);o.start(t);o.stop(t+1.5)}
-function sfxRadio(t){const dur=rnd(.6,1.8);sfxNoise(t,dur,2200,1.2,"bandpass",.45,dur,rnd(-.3,.3));const c=SFX.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=1150;g.gain.setValueAtTime(0,t+dur);g.gain.linearRampToValueAtTime(.2,t+dur+.01);g.gain.linearRampToValueAtTime(0,t+dur+.09);o.connect(g);g.connect(SFX.m);o.start(t+dur);o.stop(t+dur+.1)}
-function sfxHeli(on){const c=SFX.ctx;if(on&&!SFX.heli){const s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=420;const g=c.createGain();g.gain.value=1.4;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=17;lg.gain.value=1.2;lfo.connect(lg);lg.connect(g.gain);
-    const v=c.createGain();v.gain.setValueAtTime(0,c.currentTime);v.gain.linearRampToValueAtTime(.9,c.currentTime+4);s.connect(f);f.connect(g);g.connect(v);v.connect(SFX.m);s.start();lfo.start();SFX.heli={s,lfo,v}}
-  else if(!on&&SFX.heli){const h=SFX.heli;SFX.heli=null;h.v.gain.linearRampToValueAtTime(0,c.currentTime+2);setTimeout(()=>{try{h.s.stop();h.lfo.stop()}catch(e){}},2200)}}
+function sfxInit(){if(SFX.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  const c=SFX.ctx=new C();SFX.m=c.createGain();SFX.m.gain.value=.9;const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;SFX.m.connect(comp);comp.connect(c.destination);
+  const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFX.nb=b;
+  /* הד שטח פתוח: זנב דועך + החזרים מקירות/גבעות */
+  const L=c.sampleRate*3.2,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const x=ir.getChannelData(ch);for(let i=0;i<L;i++){const t=i/L;x[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<300?i/300:1)*.6}
+    [[.11,.5],[.23,.35],[.41,.25],[.67,.18]].forEach(([s,g])=>{const o=Math.floor(s*c.sampleRate*(ch?1.07:1));for(let k=0;k<900;k++)x[o+k]+=(Math.random()*2-1)*g*Math.pow(1-k/900,2)})}
+  SFX.rv=c.createConvolver();SFX.rv.buffer=ir;const wg=c.createGain();wg.gain.value=.55;SFX.rv.connect(wg);wg.connect(SFX.m)}
+/* ערוץ לצליל: מרחק (0 קרוב – 1 רחוק) קובע עמעום גבוהים, עוצמה ויחס הד */
+function sfxBus(dist,pan){const c=SFX.ctx,lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=14000-dist*11500;const dry=c.createGain();dry.gain.value=(1-dist*.8)*(1-dist*.35);const wet=c.createGain();wet.gain.value=.25+dist*.7;
+  let out=lp;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;lp.connect(p);out=p}out.connect(dry);dry.connect(SFX.m);out.connect(wet);wet.connect(SFX.rv);return lp}
+function nz(dest,t,dur,type,f,q,g0,dec,att){const c=SFX.ctx,s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+(att||.0015));g.gain.exponentialRampToValueAtTime(.0005,t+dec);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t,Math.random()*1.5);s.stop(t+dur);return {fl,g}}
+function tone(dest,t,f0,f1,dur,g0,type){const c=SFX.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(g0,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur*1.2);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur*1.3)}
+/* ירייה: נקישה חדה + גוף + מכה נמוכה, ואז ההד */
+function sfxShot(t,dist,pan,heavy){const b=sfxBus(dist,pan),k=heavy?1.25:1;nz(b,t,.05,"highpass",2600,.7,.9*k,.025);nz(b,t,.3,"bandpass",heavy?650:950,.9,1.3*k,.11+dist*.06);tone(b,t,heavy?110:150,42,.13,.9*k)}
+function sfxBoom(t){const dist=rnd(.15,.95),pan=rnd(-.8,.8),b=sfxBus(dist,pan);nz(b,t,.08,"highpass",1400,.6,1,.06);
+  const r=nz(b,t,4,"lowpass",2200,.4,1.6,2.6+dist,.01);r.fl.frequency.setValueAtTime(2200-dist*1200,t);r.fl.frequency.exponentialRampToValueAtTime(90,t+1.8);tone(b,t,65,24,1.4,1.2);
+  const n=Math.floor(rnd(8,18));for(let i=0;i<n;i++)nz(b,t+rnd(.4,2.6),.06,"bandpass",rnd(1500,4500),2,rnd(.05,.18),.04)}
+/* קשר: דיבור לא ברור דרך פילטר קשר, ובסוף רעש סקוולץ׳ וצפצוף */
+function sfxRadio(t){const c=SFX.ctx,dur=rnd(1.2,2.8),hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=350;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2800;const sh=c.createWaveShaper(),cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*3)}sh.curve=cv;
+  const g=c.createGain();g.gain.value=.5;hp.connect(lp);lp.connect(sh);sh.connect(g);let out=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=rnd(-.4,.4);g.connect(p);out=p}out.connect(SFX.m);
+  nz(hp,t,.12,"bandpass",2000,.5,.35,.1);
+  const s=c.createBufferSource();s.buffer=SFX.nb;s.loop=true;const f1=c.createBiquadFilter();f1.type="bandpass";f1.Q.value=4;const f2=c.createBiquadFilter();f2.type="bandpass";f2.Q.value=5;const vg=c.createGain();vg.gain.value=0;s.connect(f1);s.connect(f2);f1.connect(vg);f2.connect(vg);vg.connect(hp);
+  let tt=t+.12;while(tt<t+dur){const sy=rnd(.07,.2);f1.frequency.setValueAtTime(rnd(400,900),tt);f2.frequency.setValueAtTime(rnd(1200,2600),tt);vg.gain.setValueAtTime(0,tt);vg.gain.linearRampToValueAtTime(rnd(.5,1.1),tt+sy*.3);vg.gain.linearRampToValueAtTime(0,tt+sy);tt+=sy+(Math.random()<.2?rnd(.1,.25):rnd(0,.04))}
+  s.start(t);s.stop(t+dur+.1);nz(hp,t+dur,.3,"bandpass",2500,.4,.5,.25);tone(SFX.m,t+dur+.25,1300,1300,.08,.06,"square")}
+/* מסוק: חבטות להבים קצובות (לא רעש רציף) + טורבינה + מעבר קרוב/רחוק איטי */
+function sfxHeli(on){const c=SFX.ctx;if(on&&!SFX.heli){const v=c.createGain();v.gain.setValueAtTime(0,c.currentTime);v.gain.linearRampToValueAtTime(1,c.currentTime+2.5);const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1200;v.connect(lp);
+    let out=lp;if(c.createStereoPanner){const p=c.createStereoPanner(),pl=c.createOscillator(),pg=c.createGain();pl.frequency.value=.035;pg.gain.value=.7;pl.connect(pg);pg.connect(p.pan);pl.start();lp.connect(p);out=p;v._pl=pl}out.connect(SFX.m);const w=c.createGain();w.gain.value=.3;out.connect(w);w.connect(SFX.rv);
+    const tb=c.createOscillator(),tg=c.createGain();tb.frequency.value=3400;tg.gain.value=.012;tb.connect(tg);tg.connect(v);tb.start();
+    const r=c.createBufferSource();r.buffer=SFX.nb;r.loop=true;const rf=c.createBiquadFilter();rf.type="lowpass";rf.frequency.value=180;const rg=c.createGain();rg.gain.value=.35;r.connect(rf);rf.connect(rg);rg.connect(v);r.start();
+    SFX.heli={v,tb,r};SFX.hs=c.currentTime+.1}
+  else if(!on&&SFX.heli){const h=SFX.heli;SFX.heli=null;h.v.gain.linearRampToValueAtTime(0,c.currentTime+2.5);setTimeout(()=>{try{h.tb.stop();h.r.stop();h.v._pl&&h.v._pl.stop()}catch(e){}},2700)}}
+function heliSlaps(until){const h=SFX.heli;if(!h)return;while(SFX.hs<until){const t=SFX.hs;nz(h.v,t,.12,"bandpass",rnd(90,130),.6,3.2,.07,.004);nz(h.v,t,.06,"bandpass",500,.8,.9,.035);SFX.hs+=1/10.5+rnd(-.003,.003)}}
 /* נסיעה: מנוע (גל שן נמוך) + רעש כביש; ברק״ם גם מנוע דיזל כבד ונקישות זחלים */
 function sfxDrive(k,on){const c=SFX.ctx,cur=SFX.loops[k];if(on&&!cur){const t=c.currentTime,v=c.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+3);v.connect(SFX.m);const stop=[],apc=k==="apc";
     const eng=c.createOscillator();eng.type="sawtooth";eng.frequency.value=apc?32:48;const wob=c.createOscillator(),wg=c.createGain();wob.frequency.value=apc?.25:.4;wg.gain.value=apc?3:6;wob.connect(wg);wg.connect(eng.frequency);
@@ -584,19 +606,17 @@ function sfxDrive(k,on){const c=SFX.ctx,cur=SFX.loops[k];if(on&&!cur){const t=c.
     if(apc){const tr=c.createBufferSource();tr.buffer=SFX.nb;tr.loop=true;const tf=c.createBiquadFilter();tf.type="bandpass";tf.frequency.value=900;tf.Q.value=2;const tg=c.createGain();tg.gain.value=0;const cl=c.createOscillator(),cg=c.createGain();cl.type="square";cl.frequency.value=7;cg.gain.value=.16;cl.connect(cg);cg.connect(tg.gain);tr.connect(tf);tf.connect(tg);tg.connect(v);tr.start();cl.start();stop.push(tr,cl)}
     SFX.loops[k]={v,stop}}
   else if(!on&&cur){delete SFX.loops[k];cur.v.gain.linearRampToValueAtTime(0,c.currentTime+2);setTimeout(()=>cur.stop.forEach(o=>{try{o.stop()}catch(e){}}),2200)}}
-function sfxSiren(on){const c=SFX.ctx;if(on&&!SFX.sir){const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type="sawtooth";o.frequency.value=850;l.frequency.value=.12;lg.gain.value=300;l.connect(lg);lg.connect(o.frequency);const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=1500;g.gain.value=.05;o.connect(f);f.connect(g);g.connect(SFX.m);o.start();l.start();SFX.sir={o,l}}
-  else if(!on&&SFX.sir){try{SFX.sir.o.stop();SFX.sir.l.stop()}catch(e){}SFX.sir=null}}
 function sfxTick(){if(!SFX.on)return;const c=SFX.ctx,t=c.currentTime+.05,k=[.45,1,1.9][SFX.lv],L=SFX.L;
-  if(L.shot&&Math.random()<.22*k){const d=Math.random(),pan=rnd(-1,1),n=Math.random()<.4?2:1;for(let i=0;i<n;i++)sfxShot(t+i*rnd(.25,.7),d,pan)}
-  if(L.mg&&Math.random()<.1*k){const d=Math.random(),pan=rnd(-1,1),n=Math.floor(rnd(4,14)),gap=rnd(.07,.11);for(let i=0;i<n;i++)sfxShot(t+i*gap+rnd(0,.01),d,pan)}
+  if(L.shot&&Math.random()<.2*k){const d=rnd(.1,.95),pan=rnd(-1,1),n=Math.random()<.35?Math.floor(rnd(2,4)):1;let tt=t;for(let i=0;i<n;i++){sfxShot(tt,d,pan);tt+=rnd(.18,.6)}}
+  if(L.mg&&Math.random()<.09*k){const d=rnd(.2,.95),pan=rnd(-1,1),heavy=Math.random()<.4,n=Math.floor(rnd(5,16)),gap=heavy?rnd(.1,.12):rnd(.07,.09);for(let i=0;i<n;i++)sfxShot(t+i*gap+rnd(0,.008),d,pan,heavy)}
   if(L.boom&&Math.random()<.035*k)sfxBoom(t+rnd(0,.4));
-  if(L.radio&&Math.random()<.07*k)sfxRadio(t);
-  sfxHeli(!!L.heli);sfxSiren(!!L.siren);sfxDrive("car",!!L.car);sfxDrive("apc",!!L.apc)}
+  if(L.radio&&Math.random()<.06*k)sfxRadio(t);
+  sfxHeli(!!L.heli);heliSlaps(c.currentTime+.65);sfxDrive("car",!!L.car);sfxDrive("apc",!!L.apc)}
 /* באייפון: מתג השקט משתיק Web Audio – מנגנים במקביל קובץ שקט כדי שהטלפון יעבור למצב "ניגון מדיה" */
 function sfxUnlock(){try{if(!SFX.el){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);b.fill(128,44);
   const a=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));a.loop=true;a.setAttribute("playsinline","");SFX.el=a}SFX.el.play().catch(()=>{})}catch(e){}
   try{const c=SFX.ctx,o=c.createOscillator(),g=c.createGain();g.gain.value=0;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.05)}catch(e){}}
-function sfxSet(on){sfxInit();if(!SFX.ctx)return;SFX.on=on;if(on){sfxUnlock();SFX.ctx.resume();clearInterval(SFX.tm);SFX.tm=setInterval(sfxTick,500);sfxTick()}else{clearInterval(SFX.tm);sfxHeli(false);sfxSiren(false);sfxDrive("car",false);sfxDrive("apc",false);try{SFX.el&&SFX.el.pause()}catch(e){}}sfxFab()}
+function sfxSet(on){sfxInit();if(!SFX.ctx)return;SFX.on=on;if(on){sfxUnlock();SFX.ctx.resume();clearInterval(SFX.tm);SFX.tm=setInterval(sfxTick,500);sfxTick()}else{clearInterval(SFX.tm);sfxHeli(false);sfxDrive("car",false);sfxDrive("apc",false);try{SFX.el&&SFX.el.pause()}catch(e){}}sfxFab()}
 function sfxFab(){let f=$("#sndfab");if(SFX.on&&!f){f=document.createElement("button");f.id="sndfab";f.type="button";f.setAttribute("aria-label","רעשי רקע");f.textContent="🔊";document.body.appendChild(f)}else if(!SFX.on&&f)f.remove()}
 function sfxSheet(){let el=$("#sndsheet");if(el)el.remove();el=document.createElement("div");el.id="sndsheet";el.className="psheet";
   const draw=()=>{el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh">🔊 רעשי רקע לתרגול</b><small>מפעילים ומשאירים ברקע – ממשיך גם בזמן התרגול</small>
