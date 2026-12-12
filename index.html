@@ -559,7 +559,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 17:35";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 20:14";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -652,6 +652,7 @@ function apcTracks(until){const L=SFX.loops.apc;if(!L)return;let t=SFX.loops.apc
   if(Math.random()<.08){const c=SFX.ctx,o=c.createOscillator(),g=c.createGain(),vb=c.createOscillator(),vg=c.createGain(),t0=c.currentTime+.05,d=rnd(.3,.9);o.frequency.value=rnd(2600,3600);vb.frequency.value=rnd(6,12);vg.gain.value=60;vb.connect(vg);vg.connect(o.frequency);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+.05);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g);g.connect(L.v);o.start(t0);vb.start(t0);o.stop(t0+d+.05);vb.stop(t0+d+.05)}}
 /* הקלטות אמיתיות (pixabay – חופשי לשימוש). נטענות רק כשמפעילים סאונד; אם אין – חוזרים לצלילים המסונתזים */
 const SNDF={apc:"snd/apc.mp3",mg:"snd/m249.mp3",boom:"snd/boom.mp3",art:"snd/artillery.mp3",heli:"snd/heli.mp3",car:"snd/car.mp3",radio:"snd/radio.mp3",yell:"snd/yell.mp3"},SB={};let SBL=null;
+const RADSEG=[[0,2.63],[3.23,2.49],[6.32,3.42],[10.34,2.38],[13.33,3.47],[17.4,3.56],[21.55,2.55],[24.7,3.09],[28.39,3.24],[32.24,2.62]];
 const MGSEG=[[0,2.95],[3.65,8],[9.15,11.25],[11.4,12.15]];
 function sfxLoad(){if(SBL)return SBL;const c=SFX.ctx;SBL=Promise.all(Object.entries(SNDF).map(([k,u])=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{SB[k]=b}).catch(()=>{})));return SBL}
 function sPlay(buf,t,dest,off,dur,rate,g,fade){const c=SFX.ctx,s=c.createBufferSource();s.buffer=buf;s.playbackRate.value=rate||1;const gg=c.createGain();gg.gain.setValueAtTime(g,t);if(fade){gg.gain.setValueAtTime(g,t+dur-fade);gg.gain.linearRampToValueAtTime(0,t+dur)}s.connect(gg);gg.connect(dest);s.start(t,off||0,dur);return s}
@@ -663,7 +664,7 @@ function sfxTick(){if(!SFX.on)return;const c=SFX.ctx,t0=c.currentTime+.05,k=.25+
   for(let r=rep(.09*k);r>0;r--)if(L.mg){t=t0+rnd(0,.45);const d=rnd(.15,.9),pan=rnd(-1,1);if(SB.mg){const sg=MGSEG[Math.floor(Math.random()*MGSEG.length)],len=Math.min(sg[1]-sg[0],rnd(.8,3));sPlay(SB.mg,t,sfxBus(d,pan),sg[0],len,rnd(.96,1.04),1,.25)}else{const heavy=Math.random()<.4,n=Math.floor(rnd(5,16)),gap=heavy?rnd(.1,.12):rnd(.07,.09);for(let i=0;i<n;i++)sfxShot(t+i*gap+rnd(0,.008),d,pan,heavy)}}
   t=t0;if(L.yell&&SB.yell&&Math.random()<Math.min(.9,.12*k)&&!(SFX.yt>c.currentTime)){const b=SB.yell,len=rnd(3,7),off=rnd(0,Math.max(0,b.duration-len)),d=rnd(0,.3),dst=sfxBus(d,rnd(-.8,.8)),g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.25);g.connect(dst);sPlay(b,t,g,off,len,rnd(.97,1.03),1.9,.7);SFX.yt=t+len+Math.max(.3,2.5-k*.4)}
   for(let r=rep(.035*k);r>0;r--)if(L.boom){const tt=t0+rnd(0,.45),b=Math.random()<.5?SB.boom:SB.art;if(b)sPlay(b,tt,sfxBus(rnd(0,.6),rnd(-.7,.7)),0,b.duration,rnd(.85,1.05),1.3,.4);else sfxBoom(tt)}
-  t=t0;if(L.radio&&Math.random()<Math.min(.5,.07*k)){if(SB.radio){const pn=c.createStereoPanner?c.createStereoPanner():null,dst=pn||SFX.m;if(pn){pn.pan.value=rnd(-.4,.4);pn.connect(SFX.m)}sPlay(SB.radio,t,dst,0,SB.radio.duration,rnd(.97,1.03),.9)}else sfxRadio(t)}
+  t=t0;if(L.radio&&Math.random()<Math.min(.5,.07*k)){if(SB.radio){const pn=c.createStereoPanner?c.createStereoPanner():null,dst=pn||SFX.m;if(pn){pn.pan.value=rnd(-.4,.4);pn.connect(SFX.m)}{const sg=RADSEG[Math.floor(Math.random()*RADSEG.length)];sPlay(SB.radio,t,dst,sg[0],sg[1],rnd(.97,1.03),.75,.05);if(Math.random()<.35){const s2=RADSEG[Math.floor(Math.random()*RADSEG.length)];sPlay(SB.radio,t+sg[1]+rnd(.4,1.2),dst,s2[0],s2[1],rnd(.97,1.03),.75,.05)}}}else sfxRadio(t)}
   if(sLoop("heli",!!L.heli,.9))sfxHeli(false);else{sfxHeli(!!L.heli);heliSlaps(c.currentTime+.65)}
   if(sLoop("car",!!L.car,.8))sfxDrive("car",false);else sfxDrive("car",!!L.car);
   if(sLoop("apc",!!L.apc,1))sfxDrive("apc",false);else{sfxDrive("apc",!!L.apc);apcTracks(c.currentTime+.65)}}
