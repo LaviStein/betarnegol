@@ -43,7 +43,15 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-s
 main{padding-block:20px 130px}
 .scr{animation:in .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.dfc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:0 0 18px}
+.dfh b{display:block;font:800 17px Heebo}.dfh span{display:block;color:var(--mut,#888);font-size:13px;line-height:1.35;margin:2px 0 10px}
+.dfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.df{--c:#f0a020;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:Heebo;transition:border-color .15s,background .15s,transform .1s}
+.df:active{transform:scale(.97)}.df-easy{--c:#1fa463}.df-hard{--c:#e2001a}
+.df strong{font:800 16px Heebo}.df small{font-size:11px;color:var(--mut,#888);line-height:1.2;text-align:center}
+.dbar{display:flex;gap:3px;align-items:flex-end;height:16px;margin-bottom:2px}.dbar b{width:6px;border-radius:2px;background:var(--line)}.dbar b:nth-child(1){height:7px}.dbar b:nth-child(2){height:11px}.dbar b:nth-child(3){height:16px}
+.df.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}.df.on .dbar b.f{background:var(--c)}.df.on strong{color:var(--c)}
+.wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .wfx i{position:absolute;bottom:-30px;width:calc(16px*var(--z));height:calc(16px*var(--z));opacity:0;animation:wfl var(--d) linear var(--dl) infinite;background:linear-gradient(#fff,#fff) center/100% 32% no-repeat,linear-gradient(#fff,#fff) center/32% 100% no-repeat}
 @keyframes wfl{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-330px) rotate(90deg);opacity:0}}
 .wecg{position:absolute;left:0;right:0;top:80px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 34h70l8-10 8 10h14l6 -26 8 46 7-30 5 10h114' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0/240px 60px;opacity:.22;animation:wecg 3.2s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
@@ -559,7 +567,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 20:46";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 20:49";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -931,6 +939,8 @@ function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySele
 /* ---- מסך התרגול ---- */
 let SCALE=0.4;            // זמני פינוי בתרגול = 40% מהזמן האמיתי, כדי שתרגול לא ייקח חצי שעה
 let WORSE_AT=120;         // פצוע דחוף שלא קיבל את הטיפול הראשון שלו – מחמיר אחרי 2 דקות תרגול
+const DSH={easy:"החמרה איטית · פינוי מהיר",mid:"קצב רגיל",hard:"החמרה מהירה · פינוי ארוך"};
+const diffHTML=x=>{const cur=x.diff||"mid";return `<div class="dfc"><div class="dfh"><b>רמת קושי</b><span>משנה את קצב ההחמרה, כמות האירועים וזמן הפינוי</span></div><div class="dfs">${Object.entries(DIFF).map(([k,v],i)=>`<button class="df df-${k}${cur===k?" on":""}" data-diff="${k}"><i class="dbar">${[0,1,2].map(j=>`<b class="${j<=i?"f":""}"></b>`).join("")}</i><strong>${v.n}</strong><small>${DSH[k]}</small></button>`).join("")}</div></div>`};
 const DIFF={easy:{n:"קל",w:180,s:.3,m:2,g:[150,240],d:"החמרה איטית, מעט אירועים, פינוי מהיר"},mid:{n:"בינוני",w:120,s:.4,m:4,g:[110,180],d:"כמו עד עכשיו"},hard:{n:"קשה",w:75,s:.55,m:6,g:[70,120],d:"החמרה מהירה, הרבה אירועים, פינוי ארוך"}};
 function setDiff(x){const d=DIFF[(x&&x.diff)||"mid"]||DIFF.mid;WORSE_AT=d.w;SCALE=d.s;EVMAX=d.m;EVG=d.g}
 const trainMin=m=>Math.max(3,Math.round(m*SCALE));
@@ -1526,13 +1536,12 @@ const VIEW={
    const list=inL.filter(x=>cat==="one"?x[5]==="1":x[1]===cat);
    return `<button class="scback" data-cat="all">→ חזרה לכל הקטגוריות</button><p class="lab" style="margin-top:6px">${cat==="one"?"פצוע בודד":esc(CATS[cat])}</p>
    <div class="srows">${list.map(x=>`<button class="srow2 ${draft.scen===x[0]?"on":""}" data-scen="${x[0]}"><span class="rd"></span><b>${esc(x[2])}</b><em>${x[5]==="1"?"פצוע בודד":x[5]+" פצועים"}</em>${draft.scen===x[0]?`<p>${esc(x[3])}</p>`:""}</button>`).join("")}</div>`})():""}`},
- cas(){const x=draft;return `<p class="lab">מי ממשב?</p><div class="segs two"><button class="seg ${x.fb==="rp"?"on":""}" data-fb="rp">הנפגעים המדומים</button><button class="seg ${x.fb==="tr"?"on":""}" data-fb="tr">המדריך</button></div>
+ cas(){const x=draft;return `${diffHTML(x)}<p class="lab">מי ממשב?</p><div class="segs two"><button class="seg ${x.fb==="rp"?"on":""}" data-fb="rp">הנפגעים המדומים</button><button class="seg ${x.fb==="tr"?"on":""}" data-fb="tr">המדריך</button></div>
   ${x.fb!=="rp"&&x.cas.length>1?`<label class="spl"><input type="checkbox" id="split" ${x.split?"checked":""}><span><b>חלוקת המישוב בין כמה ממשבים</b><small>כל ממשב מקבל קישור לתרגול עם פצוע אחד בטלפון שלו</small></span></label>${x.split&&!FB_CONFIG?`<label class="spl st"><span><b>שעת התחלה משותפת</b><small>השעון של כולם יתחיל בדיוק בשעה הזו</small></span><input type="time" id="stime" value="${(()=>{const d=new Date(x.startAt||Date.now());return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")})()}"></label>`:""}`:""}
   <p class="note" style="margin:6px 0 16px">${x.fb==="rp"?"כל נפגע מקבל קישור לכרטיס שלו, מסמן מה בוצע ושולח משוב בסוף.":"המדריך מסמן ומשב בעצמו – אין צורך לשלוח כרטיסים."}</p>
   <div class="role"><b>כמה פצועים</b><div class="stp"><button data-cn="1" ${x.cas.length>=15?"disabled":""} aria-label="יותר">+</button><output>${x.cas.length}</output><button data-cn="-1" ${x.cas.length<=1?"disabled":""} aria-label="פחות">−</button></div><small>טיפוסי לתרחיש: ${scRange(x.scen).join("–")} · <button class="lnk" id="regen">הגרלה מחדש של כולם</button></small></div>
   ${x.cas.map((c,i)=>casCard(c,i,x,EDIT===i)).join("")}
-  ${procsHTML(x)}
-  <p class="lab" style="margin-top:16px">רמת קושי</p><div class="segs">${Object.entries(DIFF).map(([k,v])=>`<button class="seg ${(x.diff||"mid")===k?"on":""}" data-diff="${k}">${v.n}</button>`).join("")}</div><p class="note" style="margin:6px 2px 8px">${esc((DIFF[x.diff||"mid"]).d)}</p>`},
+  ${procsHTML(x)}`},
  rp(){return ''},
  run(){return runView()},
  ready(){const w=WHO[draft.who],L=LEVEL[draft.who];return `<label class="nm"><span>שם התרגול</span><input type="text" id="tname" maxlength="60" value="${esc(draft.name||"")}" placeholder="הקלידו שם לתרגול (לא חובה)"><small>אם משאירים ריק השם יהיה: ${esc(autoName(draft))}</small></label>
