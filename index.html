@@ -550,7 +550,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 15:48";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 15:50";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -918,7 +918,7 @@ const trainMin=m=>Math.max(3,Math.round(m*SCALE));
 // בלוקים לפי הסכמה האחודה X-CARE. דרג: med לכולם, mtb רק עם מט״ב, mh רק חובש מחלקה, nm לא בחובש מחלקה
 const XB=[
  {l:"X",n:"חילוץ ובטיחות",it:[["וידוא שהזירה מאובטחת לפני הגישה לפצוע","med"],["עצירת דימום פורץ – CAT בראש הגפה","med","cat"],["דיווח ראשוני: פנייה, הזדהות, מה קרה, מיקום, מספר פצועים ודחיפות","med"]]},
- {l:"C",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","mtb","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
+ {l:"X",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","mtb","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
  {l:"C",n:"הערכה קלינית",t:60,it:[["בדיקת הכרה לפי AVPU","med"],["בדיקת נשימה – נושם / לא נושם","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["דופק קרוטידי – כשהרדיאלי לא נמוש","med","carot"],["פאלס אצבע – חוסר מדידה = סימן להלם","med"],["מדידת לחץ דם","nm"]]},
  {l:"C",n:"החלטה על הלם",it:[["וריד פריפרי – עד 2 ניסיונות למטפל","med"],["הלם עמוק – הנחיית הצוות לגישה ולהכנת מוצרי דם","mtb","dshock"],["החזר נפח – יעד SBP 90, הערכה חוזרת אחרי כל מנה","mtb","dshock"],["TXA 1 גרם – פציעה חודרת בגו או באזור מעבר","mtb","txa"]]},
  {l:"A",n:"נתיב אוויר – דרדור אמצעים",t:30,it:[["הערכת נתיב אוויר ומצוקה נשימתית","med"],["הושבה ורכינה קדימה – או שכיבה על הצד","med","sit"],["פתיחת פה וסילוק הפרשות","med","mouth"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["JT והחדרת AW – בהיעדר תגובה לכאב","med","unc"],["הנשמה באמבו – בהיעדר נשימה או סטורציה 88 ומטה אחרי הפעולות השמרניות","med","vent"],["אינטובציה – פגיעת נתיב אוויר משמעותית שלא נשלטת בפעולות שמרניות","mtb","intub"]]},
@@ -1406,7 +1406,7 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
   const det=[...trs.map(t=>["טריאז׳",t]),...tbs.map(t=>["נתיב אוויר",t]),...acc.map(t=>["גישה",t]),...pg.map(t=>["כאב",t])];
   const gd=top4.slice(0,3),bd=top3.length?top3:[];
   return `<div class="shero ${pass?"ok":"bad"}"><div class="ring" style="--p:${pct}"><b>${pct}%</b><small>חובה</small></div><div class="shi"><b>${pass?"עבר ✓":"לא עבר"}</b><span>${pass?"80% ומעלה מפעולות החובה":"נדרש 80% מפעולות החובה"}</span>
-    <div class="schips"><span>⏱ ${fmtT(dur)}</span><span class="${perr.length?"e":""}">⚠ ${perr.length} טעויות</span><span>★ בונוס ${bD}/${bA}</span>${x.cas.length>=2?`<span>🏷 טריאז׳ ${trsOk}/${x.cas.length}</span>`:""}</div></div></div><div class="gbsp"></div><div class="gb"><div class="gbc ok"><b>👍 מה היה טוב</b>${gd.length?`<ul>${gd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>עוד אין – בפעם הבאה 🙂</p>`}</div><div class="gbc bad"><b>👎 מה לשפר</b>${bd.length?`<ul>${bd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>כל החובה בוצעה בלי טעויות</p>`}</div></div>
+    <div class="schips"><span>⏱ ${fmtT(dur)}</span><span class="${perr.length?"e":""}">⚠ ${perr.length} טעויות</span><span>★ בונוס ${bD}/${bA}</span>${x.cas.length>=2?`<span>🏷 טריאז׳ ${trsOk}/${x.cas.length}</span>`:""}</div></div></div><div class="gbsp"></div><div class="gb"><div class="gbc ok"><b>מה היה טוב</b>${gd.length?`<ul>${gd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>עוד אין – בפעם הבאה 🙂</p>`}</div><div class="gbc bad"><b>מה לשפר</b>${bd.length?`<ul>${bd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>כל החובה בוצעה בלי טעויות</p>`}</div></div>
    ${perr.length?`<h3 class="sh">⚠ טעויות בטיפול</h3><ul class="bl">${perr.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}
    <h3 class="sh">${missB.length?"מה חסר לפי שלבים":"כל השלבים בוצעו"}</h3>${stg}
    ${extra.length||fcLate.length?`<ul class="bl" style="margin-top:8px">${[...extra,...fcLate].map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}
