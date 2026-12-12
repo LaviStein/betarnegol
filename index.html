@@ -378,6 +378,7 @@ html.tfade *{transition:background-color .4s,color .4s,border-color .4s!importan
 #ctls .pch button.on{background:var(--ink);color:var(--card)}#ctls .pin{max-height:85vh;overflow:auto}
 .spl.st{align-items:center;justify-content:space-between}.spl.st input{width:auto;height:auto;font:700 16px Heebo;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .pta{width:100%;font:15px Heebo;border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0;background:var(--card);color:var(--ink)}
+.pdfm #sumcopy,.pdfm #pdf,.pdfm .row2,.pdfm .nfab,.pdfm .a2t{display:none!important}.pdfm .scr,.pdfm .scr *{animation:none!important}
 @media print{.top,.foot,.nfab,.nbar,#sumcopy,#pdf,.row2,details,#evm{display:none!important}body{background:#fff!important;color:#000!important}.sum{border:0!important;box-shadow:none!important}main{padding:0!important}}
 .stt .pch button.on{background:var(--ink);color:var(--card)}.spk{width:100%;height:auto;margin-top:10px}.spk polyline{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}.spk circle{fill:var(--red)}.spk .g80{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
 .live .lvr{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:7px 0 2px;margin-top:7px;font-size:14px}.live .lvr span{color:var(--mut);font-weight:700}.live .lvr span.ok{color:var(--ok)}
@@ -558,7 +559,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 17:21";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 17:34";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -798,7 +799,7 @@ function genCas(n){const tags=scTags(draft.scen),out=[];
   out.forEach((c,i)=>c.n=i+1);return out}
 const shockish=c=>{const m=/^(\d+)/.exec(c.bp||"");return c.rad!=="חזק"&&(!m||+m[1]<90)};
 function vitHTML(c,who){const finger=c.spo2==="—"||shockish(c)?"לא נמדד":c.spo2;
-  const v=[["דופק",c.hr],["רדיאלי",c.rad],["נשימות",c.rr],["ל״ד",who==="mahlaka"?"אין מד":c.bp],["סטורציה",who==="taagad"&&finger==="לא נמדד"&&c.spo2!=="—"?`נונין ${c.spo2}`:finger],["הכרה",c.avpu]];
+  const v=[["דופק",c.hr],["רדיאלי",c.rad],["נשימות",c.rr],["ל״ד",who==="mahlaka"?"אין מד":c.bp],["סטורציה",who==="taagad"&&finger==="לא נמדד"&&c.spo2!=="—"?`נונין ${c.spo2}`:finger],["הכרה",AVT[c.avpu]||c.avpu]];
   const K=["hr","rad","rr","bp","sp","av"];return `<div class="vit mon">${v.map(([l,x],i)=>`<div class="v-${K[i]}"><b>${esc(x)}</b><span>${l}</span></div>`).join("")}</div>`}
 function txFor(c,who){const inj=INJS.find(x=>x.id===c.src);if(!inj)return[];return inj.tx.filter(([,l])=>l==="med"||(l==="mtb"&&who!=="mahlaka")||(l==="tg"&&who==="taagad")).map(([t])=>t)}
 
@@ -1051,6 +1052,22 @@ const ROWV=[[/דופק קרוטידי/,"carot"],[/AVPU/,"av"],[/ספירת נש�
 const SEC0={g7:"דם והפרשות בפה",g4:"דם בפה, נפיחות בצוואר",e4:"פיח בפה",j1:"דם מצטבר בפה – שבר בלסת"};
 const fndOf=c=>{const L=[c.src,...(c.alt||[])].map(q=>FND[q]||[]);return [0,1,2].map(k=>L.map(f=>f[k]).filter(Boolean).join(" · "))};
 const isS=(c,l)=>l.includes(c.src)||(c.alt||[]).some(q=>l.includes(q));
+
+const ldJS=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`)&&ldJS[u])return ok();const s=document.createElement("script");s.src=u;s.onload=()=>{ldJS[u]=1;ok()};s.onerror=no;document.head.appendChild(s)});
+async function mkPDF(b){if(b.dataset.busy)return;b.dataset.busy=1;const t0=b.textContent;b.textContent="מכין PDF…";
+ const el=document.querySelector("#app .scr");document.body.classList.add("pdfm");el.querySelectorAll("details").forEach(d=>{d.dataset.wo=d.open?1:"";d.open=true});
+ try{await ldJS("https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js");await ldJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const bg=getComputedStyle(document.body).backgroundColor||"#fff";
+  const cv=await html2canvas(el,{scale:2,backgroundColor:bg,useCORS:true,windowWidth:Math.max(420,el.scrollWidth)});
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4"}),W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),m=18,iw=W-2*m,ph=Math.floor(cv.width*(H-2*m)/iw);
+  for(let y=0,k=0;y<cv.height;y+=ph,k++){const h=Math.min(ph,cv.height-y),pc=document.createElement("canvas");pc.width=cv.width;pc.height=h;const g=pc.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,pc.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(k){pdf.addPage()}pdf.setFillColor(bg.startsWith("rgb(")?bg:"#ffffff");pdf.rect(0,0,W,H,"F");pdf.addImage(pc.toDataURL("image/jpeg",.92),"JPEG",m,m,iw,h*iw/cv.width)}
+  const d=new Date(),nm=`betarnegol-${d.getDate()}-${d.getMonth()+1}.pdf`,blob=pdf.output("blob"),f=new File([blob],nm,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:"סיכום תרגול"})}catch(e){}}
+  else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  window.dbgPDF={pages:pdf.getNumberOfPages(),size:blob.size}
+ }catch(e){window.dbgPDF={err:String(e)};try{window.print()}catch(_){}}
+ finally{document.body.classList.remove("pdfm");el.querySelectorAll("details").forEach(d=>d.open=!!d.dataset.wo);b.textContent=t0;delete b.dataset.busy}}
+const AVT={A:"בהכרה מלאה",V:"מגיב לקול",P:"מגיב לכאב",U:"מחוסר הכרה"};
 const isUnc=c=>c.avpu==="P"||c.avpu==="U";
 /* הלם עמוק לפי הספר: SBP<90, או ל״ד לא נמדד + אין דופק רדיאלי / שינוי בהכרה. חובש מחלקה (בלי ל״ד): אין רדיאלי או פאלס לא קורא */
 function deepShock(c,who){const m=/^(\d+)/.exec(c.bp||"");if(m&&who!=="mahlaka")return +m[1]<90;return c.rad==="לא נמוש"||c.spo2==="—"||!!c.px}
@@ -1059,7 +1076,7 @@ function awTxt(c){const rr=parseInt(c.rr,10),sp=parseInt(c.spo2,10),unc=isUnc(c)
   if(c.tube)return c.cric?"מונשם דרך קוניוטומיה · ETCO2 38 (יעד 35–45), התפשטות שווה":"מונשם דרך טובוס · ETCO2 38 (יעד 35–45), התפשטות שווה";const a=p.length?p.join(" · "):(c.adj?"נתיב אוויר פתוח עם AW":"נתיב אוויר תקין");
   return a+(rr>=28||sp<92||c.spo2==="—"&&rr>=24?` · מצוקה נשימתית, ${rr} נשימות`:" · ללא מצוקה נשימתית")}
 function vitVal(c,k,who){const finger=c.spo2==="—"||shockish(c)||c.px?"לא נמדד":c.spo2;
-  if(k==="av")return {t:c.avpu,c:"av"};if(k==="pulse")return {t:c.hr==="0"?"אין דופק":c.rad==="לא נמוש"?"לא נמוש – למדוד קרוטידי":`${c.rad} · ${c.hr}`,c:"hr"};if(k==="carot")return {t:c.hr==="0"?"אין דופק":`קרוטידי ${c.hr}`,c:"hr"};
+  if(k==="av")return {t:AVT[c.avpu]||c.avpu,c:"av"};if(k==="pulse")return {t:c.hr==="0"?"אין דופק":c.rad==="לא נמוש"?"לא נמוש – למדוד קרוטידי":`${c.rad} · ${c.hr}`,c:"hr"};if(k==="carot")return {t:c.hr==="0"?"אין דופק":`קרוטידי ${c.hr}`,c:"hr"};
   if(k==="sp")return {t:who==="taagad"&&finger==="לא נמדד"&&c.spo2!=="—"?`אצבע: לא נמדד · נונין ${c.spo2}`:finger,c:"sp"};
   if(k==="pup")return {t:c.gz?"סטיית מבט לימין · "+(["g7","b9"].includes(c.src)?"ימין מורחב":"אישונים שווים"):["g7","b9"].includes(c.src)?"לא שווים – ימין מורחב ולא מגיב לאור":isUnc(c)?"שווים, מגיבים לאור באיטיות":"שווים ומגיבים לאור",c:"av"};if(k==="bp")return {t:c.bp,c:"bp"};if(k==="br")return {t:parseInt(c.rr,10)>0?"נושם":"לא נושם",c:"rr"};if(k==="aw")return {t:awTxt(c),c:"rr"};if(k==="rr")return {t:`${c.rr} נשימות`,c:"rr"};return null}
 
@@ -1560,7 +1577,7 @@ const BIND={
  rp(){drawRP()},
  run(){runBind()},
  ready(){$("#next").disabled=false;$("#next").textContent="לתדריך הפתיחה";document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{draft.diff=b.dataset.diff;const t=$("#tname");if(t)draft.name=t.value;render()});const t=$("#tname");if(t)t.oninput=()=>{draft.name=t.value}},
- view(){{const gx=getX();if(gx&&gx.status==="done"){if($("#ttl"))$("#ttl").textContent="סיכום התרגול";if(!gx.part)setTimeout(a2hsTip,1400)}}const sr=$("#startrun");if(sr)sr.onclick=()=>startRun();const pf=$("#pdf");if(pf)pf.onclick=()=>{try{window.print()}catch(e){}};
+ view(){{const gx=getX();if(gx&&gx.status==="done"){if($("#ttl"))$("#ttl").textContent="סיכום התרגול";if(!gx.part)setTimeout(a2hsTip,1400)}}const sr=$("#startrun");if(sr)sr.onclick=()=>startRun();const pf=$("#pdf");if(pf)pf.onclick=()=>mkPDF(pf);
    const pa=$("#partsadd");if(pa)pa.onclick=()=>{const t=$("#parts").value,l=load(),i=l.findIndex(q=>q.id===openId);if(i<0)return;let n=0;l[i].parts=l[i].parts||{};
      for(const m of t.matchAll(/קוד סיכום:\s*([0-9a-f]+)/gi)){try{const q=JSON.parse(unhex(m[1]));if(q&&q.n!=null){l[i].parts[q.n]=q;n++}}catch(e){}}save(l);pa.textContent=n?`צורפו ${n}`:"לא נמצא קוד סיכום";if(n)setTimeout(render,500)};const sc=$("#sumcopy");if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(SUMTXT);sc.textContent="הסיכום הועתק"}catch(e){sc.textContent="ההעתקה נחסמה בדפדפן"}};const a=$("#again");if(a)a.onclick=()=>{const x=load().find(i=>i.id===openId);draft={who:x.who,team:{...x.team},loc:x.loc,scen:x.scen,evac:x.evac,cas:x.cas,casFor:x.scen,fb:x.fb};go("team")};
    const d=$("#del");if(d)d.onclick=()=>{if(!confirmDel){confirmDel=true;render();return}save(load().filter(i=>i.id!==openId));go("hist")}}};
