@@ -559,7 +559,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 17:34";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 17:35";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1062,7 +1062,9 @@ async function mkPDF(b){if(b.dataset.busy)return;b.dataset.busy=1;const t0=b.tex
   const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4"}),W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),m=18,iw=W-2*m,ph=Math.floor(cv.width*(H-2*m)/iw);
   for(let y=0,k=0;y<cv.height;y+=ph,k++){const h=Math.min(ph,cv.height-y),pc=document.createElement("canvas");pc.width=cv.width;pc.height=h;const g=pc.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,pc.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(k){pdf.addPage()}pdf.setFillColor(bg.startsWith("rgb(")?bg:"#ffffff");pdf.rect(0,0,W,H,"F");pdf.addImage(pc.toDataURL("image/jpeg",.92),"JPEG",m,m,iw,h*iw/cv.width)}
   const d=new Date(),nm=`betarnegol-${d.getDate()}-${d.getMonth()+1}.pdf`,blob=pdf.output("blob"),f=new File([blob],nm,{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:"סיכום תרגול"})}catch(e){}}
+  const cdl=window.claude&&window.claude.use?await window.claude.use("downloads").catch(()=>null):null;
+  if(cdl){try{await cdl.save({filename:nm,data:blob})}catch(e){}}
+  else if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[f],title:"סיכום תרגול"})}catch(e){}}
   else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
   window.dbgPDF={pages:pdf.getNumberOfPages(),size:blob.size}
  }catch(e){window.dbgPDF={err:String(e)};try{window.print()}catch(_){}}
