@@ -44,10 +44,10 @@ main{padding-block:20px 130px}
 .scr{animation:in .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.dfc{margin:0 0 14px}
-.cnt{padding:10px 14px;margin:14px 0 0;border-radius:16px}.cnt b{font-size:16px}.cnt small{font-size:12.5px}.cnt .stp button,.cnt .stp output{width:40px;height:40px;font-size:19px}
-.cc{padding:11px 13px;margin-top:10px}.cc .see{margin:6px 0;font-size:14.5px;line-height:1.35}.cc .dyn{margin:6px 0;font-size:13.5px}.cc .mon{padding:7px 3px;gap:2px;grid-template-columns:1fr 1fr 1fr 1.25fr 1.1fr 1.55fr!important}.cc .mon b{font-size:14.5px}.cc .mon .v-rad b,.cc .mon .v-av b,.cc .mon b{overflow:visible;text-overflow:clip}.cc .mon b.t{font-size:12px;line-height:1.3;white-space:normal;word-break:keep-all;min-height:2.6em;display:flex;align-items:center;justify-content:center}.cc .mon span{font-size:10.5px}
+.cnt{padding:10px 14px;margin:14px 0 0;border-radius:16px}.cnt b{font-size:16px}.cnt small{font-size:12.5px}.cnt .stp button,.cnt .stp output{width:42px;height:42px;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+.cc{padding:11px 13px;margin-top:10px}.cc .see{margin:6px 0;font-size:14.5px;line-height:1.35}.cc .dyn{margin:6px 0;font-size:13.5px}.cc .mon{padding:7px 3px;gap:2px;grid-template-columns:1fr 1fr 1fr 1.25fr 1.1fr 1.55fr!important}.cc .mon b{font-size:14.5px}.cc .mon .v-rad b,.cc .mon .v-av b,.cc .mon>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.cc .mon b{overflow:visible;text-overflow:clip;height:34px;display:flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}.cc .mon b.t{font-size:12px;white-space:normal;word-break:keep-all}.cc .mon span{line-height:1.2}.cc .mon span{font-size:10.5px}
 .cch{gap:8px}.cch b{font-size:16px}.cch .no{width:30px;height:30px;font-size:15px;border-radius:9px}
-.ib{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:15px;display:grid;place-items:center;cursor:pointer;padding:0}
+.ib{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.ib svg{width:17px;height:17px;display:block}
 .spl{padding:9px 12px;margin-top:8px}.spl small{font-size:12.5px}
 
 .dfh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 7px}.dfh b{font:800 15px Heebo}.dfh span{color:var(--mut,#888);font-size:12.5px}
@@ -573,7 +573,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="12.12 20:57";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="13.12 10:14";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -845,7 +845,7 @@ function casCard(c,i,x,edit){const tx=txFor(c,x.who);
    <label class="fl">הכרה<select id="e_avpu">${["A","V","P","U"].map(v=>`<option ${c.avpu===v?"selected":""}>${v}</option>`).join("")}</select></label></div>
    <label class="fl">אם לא מטפלים<textarea id="e_dyn" rows="2">${esc(c.dyn)}</textarea></label>
    <div class="cca"><button class="mini pri" data-save="${i}">שמירה</button><button class="mini" data-cancel="1">ביטול</button></div></div>`;
-  return `<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span><button class="ib" data-swap="${i}" aria-label="החלפת פצוע" title="החלפת פצוע">🔄</button><button class="ib" data-edit="${i}" aria-label="עריכה" title="עריכה">✎</button></div>
+  return `<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span><button class="ib" data-swap="${i}" aria-label="החלפת פצוע" title="החלפת פצוע"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button><button class="ib" data-edit="${i}" aria-label="עריכה" title="עריכה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
    ${c.proc?`<p class="pnote">🎯 לתרגול: ${esc(c.proc.join(", "))}${c.pnote?` · ${esc(c.pnote)}`:""}</p>`:""}<p class="see">${esc(c.see)}</p>${vitHTML(c,x.who)}
    ${c.dyn&&c.dyn!=="—"?`<p class="dyn">אם לא מטפלים: ${esc(c.dyn)}</p>`:""}
    ${tx.length?`<details class="tx"><summary>טיפול צפוי (${WHO[x.who].name})</summary><ul>${tx.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
