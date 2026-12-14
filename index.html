@@ -615,7 +615,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:23";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:31";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -632,10 +632,10 @@ function feedHTML(){if(!FEEDD||!FEEDD.length)return"";FDI=FDI%Math.min(5,FEEDD.l
 const fmtSum=t=>esc(t).split("\n").map(l=>!l.trim()?'<div class="fsp"></div>':`<div class="fsl ${/^[❌⚠🔸]/.test(l)?"b":/^[✅]/.test(l)?"g":""}">${l.replace(/\*([^*]+)\*/g,"<b>$1</b>")}</div>`).join("");
 let FDV=null;
 function fdBody(){const L=(FEEDD||[]).slice(0,10),u=myUnit();
-  if(FDV!=null&&L[FDV]&&L[FDV].s){const q=L[FDV];return `<button type="button" class="lnk fdbk" data-fdb="1">› חזרה לרשימה</button><b class="lvh">${esc(q.sc)}</b><small>${esc([q.u,q.w,q.l,ago(q.t)].filter(Boolean).join(" · "))}</small><div class="fsum">${fmtSum(q.s)}</div>`}
-  return `<b class="lvh">תורגל לאחרונה אצל כולם</b><small>מתעדכן בזמן אמת · בלי שמות · לחיצה על תרגול מציגה את הסיכום</small>
+  if(FDV!=null&&L[FDV]){const q=L[FDV];return `<button type="button" class="lnk fdbk" data-fdb="1">› חזרה לרשימה</button><b class="lvh">${esc(q.sc)}</b><small>${esc([q.u,q.w,q.l,ago(q.t)].filter(Boolean).join(" · "))}</small>${q.s?`<div class="fsum">${fmtSum(q.s)}</div>`:`<div class="fsum"><div class="fsl">${esc(q.w||"")}${q.n?` · ${q.n===1?"פצוע אחד":q.n+" פצועים"}`:""}${q.p!=null?` · ציון <b>${q.p}%</b>`:""}</div><p class="note" style="margin-top:10px">לתרגול הזה אין סיכום מפורט – הוא הסתיים לפני שהוספנו את האפשרות. תרגולים שמסתיימים מעכשיו יופיעו עם סיכום מלא.</p></div>`}`}
+  return `<b class="lvh">תורגל לאחרונה אצל כולם</b><small>מתעדכן בזמן אמת · בלי שמות · לחיצה על תרגול פותחת אותו</small>
    <div class="fdme">${u?`<span>היחידה שלך: <b>${esc(u)}</b></span><button type="button" class="lnk" data-fdu="1">שינוי</button>`:`<button type="button" class="lnk" data-fdu="1">+ מאיזו יחידה אתם? (לא חובה)</button>`}</div>
-   <div class="fdl">${L.map((q,i)=>q.s?`<button type="button" class="fdr fdc" data-fdi="${i}">${fdLine(q)}<span class="fdg">‹</span></button>`:`<div class="fdr">${fdLine(q)}</div>`).join("")}</div>`}
+   <div class="fdl">${L.map((q,i)=>`<button type="button" class="fdr fdc" data-fdi="${i}">${fdLine(q)}<span class="fdg">‹</span></button>`).join("")}</div>`}
 function feedSheet(){let el=$("#fdsheet");if(el)el.remove();FDV=null;el=document.createElement("div");el.id="fdsheet";el.className="psheet";el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><div id="fdb">${fdBody()}</div></div>`;document.body.appendChild(el);
   const draw=()=>{const b=$("#fdb");if(b)b.innerHTML=fdBody()};
   el.onclick=e=>{if(e.target===el||e.target.closest(".lvx")){el.remove();return}
