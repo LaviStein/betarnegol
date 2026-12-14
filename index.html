@@ -44,6 +44,11 @@ main{padding-block:20px 130px}
 .scr{animation:in .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.dfc{margin:0 0 14px}
+.fdu{font-style:normal;font-weight:800;color:var(--ink);background:var(--soft);border-radius:6px;padding:0 6px;margin-inline-end:6px;font-size:.92em}
+.fdc{width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:start;cursor:pointer}.fdg{color:var(--mut);font-weight:800}
+.fdme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px;font-size:13.5px;color:var(--mut)}.fdme input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Heebo}
+.fdbk{margin-bottom:6px}.fsum{margin-top:10px;font-size:14.5px;line-height:1.55}.fsl.b{color:var(--red)}.fsl.g{color:var(--ok)}.fsp{height:8px}
+
 .eqb{margin:0 0 14px}.eqs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .eqt{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 15px Heebo;cursor:pointer}.eqt span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--soft);font:900 14px Heebo}.eqt.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}.eqt.on span{background:var(--ok);color:#fff}
 
@@ -608,20 +613,34 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 13:14";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:20";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
   FBP=add("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js").then(()=>add("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js")).then(()=>{firebase.initializeApp(FB_CONFIG);FBDB=firebase.database();return FBDB}).catch(()=>null);return FBP}
 /* יומן משותף: כל תרגול שהסתיים (בלי שמות) – מוצג במסך הבית אצל כולם */
-const FEED="s/feed0betarnegol/i";let FEEDD=null,FEEDW=0;
-function feedPush(x){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30)return;const sc=scOf(x)||[];fbReady().then(db=>{if(!db)return;try{db.ref(FEED).push({t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&x.fb!=="rp"?x.score.pct:null}).catch(()=>{})}catch(e){}})}catch(e){}}
+const FEED="s/feed0betarnegol/i";
+const myUnit=()=>{try{return (localStorage.getItem("drills_unit")||"").trim().slice(0,30)}catch(e){return ""}};let FEEDD=null,FEEDW=0;
+function feedPush(x){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30)return;const sc=scOf(x)||[];fbReady().then(db=>{if(!db)return;try{db.ref(FEED).push({t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&x.fb!=="rp"?x.score.pct:null,u:myUnit()||null,s:(SUMTXT||"").replace(/\n+\*הערות[:*][\s\S]*$/,"").slice(0,3500)||null}).catch(()=>{})}catch(e){}})}catch(e){}}
 function feedWatch(){if(!FB_CONFIG||FEEDW)return;FEEDW=1;fbReady().then(db=>{if(!db)return;try{db.ref(FEED).limitToLast(12).on("value",sn=>{FEEDD=Object.values(sn.val()||{}).filter(q=>q&&q.t).sort((a,b)=>b.t-a.t);const el=$("#feed");if(el)el.innerHTML=feedHTML()})}catch(e){}})}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"עכשיו":m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.round(m/60)} שע׳`:(Math.round(m/1440)===1?"אתמול":`לפני ${Math.round(m/1440)} ימים`)};
-let FDI=0,FDT=null;const fdLine=q=>`<span class="fdt"><b>${esc(q.sc)}</b> · ${esc([q.w,q.l].filter(Boolean).join(" · "))}</span>${q.p!=null?`<em class="${q.p>=80?"ok":"bad"}">${q.p}%</em>`:""}<small>${ago(q.t)}</small>`;
+let FDI=0,FDT=null;const fdLine=q=>`<span class="fdt">${q.u?`<i class="fdu">${esc(q.u)}</i>`:""}<b>${esc(q.sc)}</b> · ${esc([q.w,q.l].filter(Boolean).join(" · "))}</span>${q.p!=null?`<em class="${q.p>=80?"ok":"bad"}">${q.p}%</em>`:""}<small>${ago(q.t)}</small>`;
 function feedHTML(){if(!FEEDD||!FEEDD.length)return"";FDI=FDI%Math.min(5,FEEDD.length);if(!FDT)FDT=setInterval(()=>{const el=$("#fdrot");if(!el||!FEEDD||FEEDD.length<2)return;FDI=(FDI+1)%Math.min(5,FEEDD.length);el.classList.remove("in");void el.offsetWidth;el.innerHTML=fdLine(FEEDD[FDI]);el.classList.add("in")},4500);
   return `<button type="button" class="tick" id="fdopen"><span class="fdot"></span><span class="fdk">תורגל לאחרונה</span><span class="fdrot in" id="fdrot">${fdLine(FEEDD[FDI])}</span></button>`}
-function feedSheet(){let el=$("#fdsheet");if(el)el.remove();el=document.createElement("div");el.id="fdsheet";el.className="psheet";el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh">תורגל לאחרונה אצל כולם</b><small>מתעדכן בזמן אמת · בלי שמות</small><div class="fdl">${(FEEDD||[]).slice(0,10).map(q=>`<div class="fdr">${fdLine(q)}</div>`).join("")}</div></div>`;document.body.appendChild(el);el.onclick=e=>{if(e.target===el||e.target.closest(".lvx"))el.remove()}}
+const fmtSum=t=>esc(t).split("\n").map(l=>!l.trim()?'<div class="fsp"></div>':`<div class="fsl ${/^[❌⚠🔸]/.test(l)?"b":/^[✅]/.test(l)?"g":""}">${l.replace(/\*([^*]+)\*/g,"<b>$1</b>")}</div>`).join("");
+let FDV=null;
+function fdBody(){const L=(FEEDD||[]).slice(0,10),u=myUnit();
+  if(FDV!=null&&L[FDV]&&L[FDV].s){const q=L[FDV];return `<button type="button" class="lnk fdbk" data-fdb="1">› חזרה לרשימה</button><b class="lvh">${esc(q.sc)}</b><small>${esc([q.u,q.w,q.l,ago(q.t)].filter(Boolean).join(" · "))}</small><div class="fsum">${fmtSum(q.s)}</div>`}
+  return `<b class="lvh">תורגל לאחרונה אצל כולם</b><small>מתעדכן בזמן אמת · בלי שמות · לחיצה על תרגול מציגה את הסיכום</small>
+   <div class="fdme">${u?`<span>היחידה שלך: <b>${esc(u)}</b></span><button type="button" class="lnk" data-fdu="1">שינוי</button>`:`<button type="button" class="lnk" data-fdu="1">+ מאיזו יחידה אתם? (לא חובה)</button>`}</div>
+   <div class="fdl">${L.map((q,i)=>q.s?`<button type="button" class="fdr fdc" data-fdi="${i}">${fdLine(q)}<span class="fdg">‹</span></button>`:`<div class="fdr">${fdLine(q)}</div>`).join("")}</div>`}
+function feedSheet(){let el=$("#fdsheet");if(el)el.remove();FDV=null;el=document.createElement("div");el.id="fdsheet";el.className="psheet";el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><div id="fdb">${fdBody()}</div></div>`;document.body.appendChild(el);
+  const draw=()=>{const b=$("#fdb");if(b)b.innerHTML=fdBody()};
+  el.onclick=e=>{if(e.target===el||e.target.closest(".lvx")){el.remove();return}
+    const c=e.target.closest("[data-fdi]");if(c){FDV=+c.dataset.fdi;draw();el.querySelector(".pin").scrollTop=0;return}
+    if(e.target.closest("[data-fdb]")){FDV=null;draw();return}
+    if(e.target.closest("[data-fdu]")){const m=$("#fdb .fdme");m.innerHTML=`<input id="fdui" maxlength="30" placeholder="למשל: גבעתי, 101" value="${esc(myUnit())}"><button type="button" class="mini pri" id="fdus">שמירה</button>`;const i=$("#fdui");i.focus();
+      const sv=()=>{try{localStorage.setItem("drills_unit",i.value.trim().slice(0,30))}catch(_){}draw()};$("#fdus").onclick=sv;i.onkeydown=k=>{if(k.key==="Enter")sv()}}}}
 document.addEventListener("click",e=>{if(e.target.closest("#fdopen"))feedSheet()});
 const fbSet=(p,v)=>fbReady().then(db=>{if(db)db.ref(p).set(JSON.parse(JSON.stringify(v))).catch(()=>{})});
 function fbWatch(sid){if(!FB_CONFIG||!sid||(FBSUB&&FBSUB.sid===sid))return;if(FBSUB)FBSUB.off();FBSUB={sid,off:()=>{}};
