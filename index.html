@@ -44,6 +44,8 @@ main{padding-block:20px 130px}
 .scr{animation:in .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.dfc{margin:0 0 14px}
+.unin{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 16px Heebo;text-align:center}
+
 .fdu{font-style:normal;font-weight:800;color:var(--ink);background:var(--soft);border-radius:6px;padding:0 6px;margin-inline-end:6px;font-size:.92em}
 .fdc{width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:start;cursor:pointer}.fdg{color:var(--mut);font-weight:800}
 .fdme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px;font-size:13.5px;color:var(--mut)}.fdme input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Heebo}
@@ -613,7 +615,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:20";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:23";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -768,6 +770,14 @@ function sfxSheet(){let el=$("#sndsheet");if(el)el.remove();el=document.createEl
 document.addEventListener("click",e=>{if(e.target.closest("#sndopen,#sndfab"))sfxSheet()});
 /* טיפ חד־פעמי אחרי התרגול הראשון: איך לשמור את האתר במסך הבית */
 let A2E=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();A2E=e});
+function unitAsk(){try{if(!FB_CONFIG||scr!=="home"||myUnit()||localStorage.getItem("drills_unit_ask")||/^#[a-z]-/.test(location.hash))return}catch(e){return}
+  if($(".psheet"))return;const el=document.createElement("div");el.id="unsheet";el.className="psheet";
+  el.innerHTML=`<div class="pin a2pin"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh" style="padding:0;text-align:center">מאיזו יחידה אתם?</b><p class="note" style="text-align:center;margin:6px 0 12px">יופיע ליד התרגולים שלכם ב״תורגל לאחרונה״. נשמר בטלפון – שואלים רק פעם אחת.</p>
+   <input id="unin" class="unin" maxlength="30" placeholder="למשל: גבעתי, 101, תאג״ד צבר"><button type="button" class="btn" id="unok" style="margin-top:10px">שמירה</button><button type="button" class="btn ghost" id="unno" style="margin-top:8px">דילוג</button></div>`;
+  const done=()=>{try{localStorage.setItem("drills_unit_ask","1")}catch(e){}el.remove();const f=$("#feed");if(f&&typeof feedHTML==="function")f.innerHTML=feedHTML()};
+  document.body.appendChild(el);const i=$("#unin");
+  const ok=()=>{const v=i.value.trim().slice(0,30);if(!v){i.focus();return}try{localStorage.setItem("drills_unit",v)}catch(e){}done()};
+  $("#unok").onclick=ok;i.onkeydown=k=>{if(k.key==="Enter")ok()};el.onclick=e=>{if(e.target===el||e.target.closest(".lvx,#unno"))done()}}
 function a2hsTip(){try{if(!FB_CONFIG||localStorage.getItem("drills_a2hs"))return;if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){localStorage.setItem("drills_a2hs","1");return}localStorage.setItem("drills_a2hs","1")}catch(e){return}
   if($("#a2sheet")||$(".psheet"))return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),el=document.createElement("div");el.id="a2sheet";el.className="psheet";
   const sh='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -1729,6 +1739,7 @@ const VIEW={
    ${dn?"":`${x.part&&!x.run&&FB_CONFIG?`<p class="pzn" style="margin-top:14px">⏳ מחכים שהמדריך יתחיל – התרגול ייפתח אצלך אוטומטית</p>`:""}<button class="btn ${x.part&&!x.run&&FB_CONFIG?"ghost":""}" id="startrun" style="margin-top:${x.part&&!x.run&&FB_CONFIG?8:14}px">${x.run?"המשך התרגול":x.part&&FB_CONFIG?"התחלה בלי לחכות":"התחלת תרגול"}</button>`}
    ${x.status==="done"||pre?"":lvlHTML(L)+evacHTML(x)}${`<div class="row2"><button class="btn ghost" id="again">תרגול חדש עם אותו צוות</button><button class="btn danger" id="del">${confirmDel?"ללחוץ שוב למחיקה":"מחיקה"}</button></div>`}`}};
 const BIND={
+ home(){setTimeout(unitAsk,1400)},
  hist(){document.querySelectorAll("[data-stw]").forEach(b=>b.onclick=()=>{STW=b.dataset.stw;render()})},
  who(){document.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{const k=b.dataset.who;if(draft.who!==k){draft.who=k;draft.team=Object.fromEntries(Object.entries(WHO[k].roles).map(([r,[d]])=>[r,d]))}render()});
    $("#next").disabled=!draft.who;$("#next").textContent=draft.quick?"לתרגול המהיר":"המשך"},
