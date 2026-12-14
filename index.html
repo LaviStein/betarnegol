@@ -608,7 +608,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 11:40";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 13:12";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -914,7 +914,7 @@ let RP=null,rpT=null;
 /* צ׳קליסט הנפגע המדומה = אותן שורות בדיוק כמו אצל המתרגל, במילים פשוטות. [מה רואים, מה אומרים, השורה המקורית] */
 const RPLAY=[[/^וידוא שהזירה/,"בדקו שהשטח בטוח לפני שהגיעו אליך"],[/^עצירת דימום פורץ – CAT/,"שמו לך חסם עורקים (CAT) גבוה על היד או הרגל"],[/^דיווח ראשוני/,"דיווחו בקשר מה קרה ואיפה"],
  [/^וידוא שהדימום הפורץ נעצר/,"בדקו שהדימום נעצר"],[/^הפיכה והפשטה/,"חיפשו פצעים בכל הגוף – הפכו והפשיטו אותך","hid"],[/^פאקינג/,"מילאו את הפצע בתחבושת ולחצו חזק"],[/^פולי/,"הכניסו לפצע צינור עם בלון (פולי)"],[/^חבישת FC/,"חבשו את הפצע בתחבושת לחץ מעל"],
- [/AVPU/,"פנו אליך ובדקו אם אתה מגיב","avpu"],[/^בדיקת נשימה/,"בדקו אם אתה נושם","br"],[/^דופק רדיאלי/,"בדקו לך דופק ביד","rad"],[/^דופק קרוטידי/,"בדקו לך דופק בצוואר","carot"],[/^פאלס/,"שמו לך פאלס על האצבע","spo2"],[/^מדידת לחץ דם/,"מדדו לך לחץ דם","bp"],
+ [/AVPU/,"פנו אליך ובדקו אם אתה מגיב","avpu"],[/^בדיקת נשימה/,"בדקו אם אתה נושם","br"],[/^דופק רדיאלי/,"בדקו לך דופק ביד","rad"],[/^בדיקת עור/,"נגעו לך בעור ובדקו צבע וחום","skin"],[/^דופק קרוטידי/,"בדקו לך דופק בצוואר","carot"],[/^פאלס/,"שמו לך פאלס על האצבע","spo2"],[/^מדידת לחץ דם/,"מדדו לך לחץ דם","bp"],
  [/^וריד פריפרי/,"פתחו לך וריד ביד"],[/^הלם עמוק – הנחיית/,"ביקשו מהצוות להכין מנות דם או פלזמה"],[/^החזר נפח/,"נתנו לך מנת פלזמה או דם"],[/^TXA/,"נתנו לך תרופה לעצירת דימום (TXA)"],
  [/^הערכת נתיב אוויר/,"הסתכלו לך בפה ושאלו אם קשה לנשום","aw"],[/^הושבה/,"הושיבו אותך או השכיבו אותך על הצד"],[/^פתיחת פה/,"פתחו לך את הפה וניקו אותו"],[/^העשרה בחמצן/,"נתנו לך חמצן במסכה"],[/^JT/,"הרימו לך את הלסת והכניסו צינור לפה"],[/^הנשמה באמבו/,"הנשימו אותך עם בלון ומסכה (אמבו)"],[/^אינטובציה/,"הכניסו לך צינור הנשמה לקנה (אינטובציה)"],
  [/^ספירת נשימות/,"ספרו לך נשימות","rr"],[/עמש״צ/,"קיבעו לך את הראש והצוואר"],[/^חשיפת בית החזה/,"חשפו לך את החזה והסתכלו עליו","chest"],[/ל-3 צדדים/,"שמו לך מדבקה על הפצע בחזה"],[/^נקז חזה/,"עשו לך דקירה או נקז בחזה"],
@@ -938,6 +938,7 @@ function rpCas(){const c=RP.c,o={...(rpWorse()?worseVit(c):c)};o.sec=SEC0[c.src]
 const layAw=o=>{const rr=parseInt(o.rr,10);if(!rr)return "אין נשימה";const p=[];if(o.sec)p.push(/קיא/.test(o.sec)?"קיא בפה":/דם/.test(o.sec)?"דם בפה":/(^|\s)פיח/.test(o.sec)?"פיח בפה":"הפרשות בפה");if(/נפיחות בצוואר/.test(o.sec))p.push("צוואר נפוח");
   if(isUnc(o)&&!o.adj)p.push("נחירות");if(o.ed)p.push("קול צרוד");if(rr>=24||parseInt(o.spo2,10)<92)p.push("קשה לנשום");return p.length?p.join(" · "):"הפה נקי, אין קושי בנשימה"};
 function sayVal(k){const c=RP.c,o=rpCas(),rr=parseInt(o.rr,10);
+  if(k==="skin")return "העור שלך: "+skinOf(o);
   if(k==="avpu")return {A:"תענה כרגיל",V:"תענה רק כשצועקים עליך",P:"תגיב רק לכאב",U:"אל תגיב בכלל"}[o.avpu]||"תענה כרגיל";
   if(k==="hr")return o.hr==="0"?"אין דופק":`דופק ${o.hr}, ${o.rad}`;
   if(k==="rad")return o.hr==="0"||o.rad==="לא נמוש"?"אין דופק ביד":`דופק ${o.hr}, ${o.rad}`;if(k==="carot")return o.hr==="0"?"אין דופק":`דופק בצוואר ${o.hr}`;
@@ -1012,7 +1013,7 @@ const trainMin=m=>Math.max(3,Math.round(m*SCALE));
 const XB=[
  {l:"X",n:"חילוץ ובטיחות",it:[["וידוא שהזירה מאובטחת לפני הגישה לפצוע","med"],["עצירת דימום פורץ – CAT בראש הגפה","med","cat"],["דיווח ראשוני: פנייה, הזדהות, מה קרה, מיקום, מספר פצועים ודחיפות","med"]]},
  {l:"X",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","mtb","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
- {l:"C",n:"הערכה קלינית",t:60,it:[["בדיקת הכרה לפי AVPU","med"],["בדיקת נשימה – נושם / לא נושם","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["דופק קרוטידי – כשהרדיאלי לא נמוש","med","carot"],["פאלס אצבע – חוסר מדידה = סימן להלם","med"],["מדידת לחץ דם","nm"]]},
+ {l:"C",n:"הערכה קלינית",t:60,it:[["בדיקת הכרה לפי AVPU","med"],["בדיקת נשימה – נושם / לא נושם","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["דופק קרוטידי – כשהרדיאלי לא נמוש","med","carot"],["בדיקת עור – צבע, חום והזעה","med"],["פאלס אצבע – חוסר מדידה = סימן להלם","med"],["מדידת לחץ דם","nm"]]},
  {l:"C",n:"החלטה על הלם",it:[["וריד פריפרי – עד 2 ניסיונות למטפל","med"],["הלם עמוק – הנחיית הצוות לגישה ולהכנת מוצרי דם","mtb","dshock"],["החזר נפח – יעד SBP 90, הערכה חוזרת אחרי כל מנה","mtb","dshock"],["TXA 1 גרם – פציעה חודרת בגו או באזור מעבר","mtb","txa"]]},
  {l:"A",n:"נתיב אוויר – דרדור אמצעים",t:30,it:[["הערכת נתיב אוויר ומצוקה נשימתית","med"],["הושבה ורכינה קדימה – או שכיבה על הצד","med","sit"],["פתיחת פה וסילוק הפרשות","med","mouth"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["JT והחדרת AW – בהיעדר תגובה לכאב","med","unc"],["הנשמה באמבו – בהיעדר נשימה או סטורציה 88 ומטה אחרי הפעולות השמרניות","med","vent"],["אינטובציה – פגיעת נתיב אוויר משמעותית שלא נשלטת בפעולות שמרניות","mtb","intub"]]},
  {l:"R",n:"נשימה",it:[["ספירת נשימות – 30 שניות","med"],["בחשד – שמירה על עמש״צ","med","spine"],["חשיפת בית החזה והתרשמות מסימני חבלה","med"],["חבישה ל-3 צדדים על פצע חזה פתוח","nm","chestw"],["נקז חזה – רק לפי התוויה","mtb","chestw"]]},
@@ -1158,7 +1159,7 @@ function evPick(x){const now=rNow(),used=RUN.evs||[],c=[];
     if(e.g){if(!used.some(u=>u.id===e.id)){const w=e.g(x);if(w)c.push([w,e,-1])}return}
     x.cas.forEach((k,i)=>{if(used.some(u=>u.id===e.id&&u.ci===i))return;if(e.id==="cold"&&hasAct(x,RUN,i,["warm"]))return;const w=e.w(k);if(w)c.push([w,e,i])})});
   if(!c.length)return null;let s=c.reduce((a,q)=>a+q[0],0)*Math.random();for(const q of c){s-=q[0];if(s<=0)return q}return c[c.length-1]}
-const ROWV=[[/דופק קרוטידי/,"carot"],[/AVPU/,"av"],[/ספירת נשימות/,"rr"],[/אישונים/,"pup"],[/בהיעדר נשימה|בדיקת נשימה/,"br"],[/דופק רדיאלי/,"pulse"],[/פאלס/,"sp"],[/לחץ דם/,"bp"],[/הערכת נתיב אוויר/,"aw"]];
+const ROWV=[[/דופק קרוטידי/,"carot"],[/בדיקת עור/,"skin"],[/AVPU/,"av"],[/ספירת נשימות/,"rr"],[/אישונים/,"pup"],[/בהיעדר נשימה|בדיקת נשימה/,"br"],[/דופק רדיאלי/,"pulse"],[/פאלס/,"sp"],[/לחץ דם/,"bp"],[/הערכת נתיב אוויר/,"aw"]];
 const SEC0={g7:"דם והפרשות בפה",g4:"דם בפה, נפיחות בצוואר",e4:"פיח בפה",j1:"דם מצטבר בפה – שבר בלסת"};
 const fndOf=c=>{const L=[c.src,...(c.alt||[])].map(q=>FND[q]||[]);return [0,1,2].map(k=>L.map(f=>f[k]).filter(Boolean).join(" · "))};
 const isS=(c,l)=>l.includes(c.src)||(c.alt||[]).some(q=>l.includes(q));
@@ -1187,7 +1188,11 @@ function awTxt(c){const rr=parseInt(c.rr,10),sp=parseInt(c.spo2,10),unc=isUnc(c)
   const p=[];if(c.sec)p.push(c.sec);if(unc&&!c.adj)p.push("נחירות – לשון חוסמת");if(c.ed)p.push("צרידות – חשד לבצקת");
   if(c.tube)return c.cric?"מונשם דרך קוניוטומיה · ETCO2 38 (יעד 35–45), התפשטות שווה":"מונשם דרך טובוס · ETCO2 38 (יעד 35–45), התפשטות שווה";const a=p.length?p.join(" · "):(c.adj?"נתיב אוויר פתוח עם AW":"נתיב אוויר תקין");
   return a+(rr>=28||sp<92||c.spo2==="—"&&rr>=24?` · מצוקה נשימתית, ${rr} נשימות`:" · ללא מצוקה נשימתית")}
-function vitVal(c,k,who){const finger=c.spo2==="—"||shockish(c)||c.px?"לא נמדד":c.spo2;
+function skinOf(o){const m=/^(\d+)/.exec(o.bp||""),sbp=m?+m[1]:null,hr=parseInt(o.hr,10),sp=parseInt(o.spo2,10);
+  if(o.hr==="0")return "אפרפר, קר ולא מגיב";let t;
+  if(o.rad==="לא נמוש"||(sbp!=null&&sbp<80))t="חיוור מאוד, קר ומזיע";else if(o.rad==="חלש"||(sbp!=null&&sbp<90)||hr>=120)t="חיוור, קר ומזיע";else if(hr>=110)t="מעט חיוור, חם";else t="ורוד וחם";
+  if(!isNaN(sp)&&sp<90)t+=" · כחלחל סביב השפתיים";return t}
+function vitVal(c,k,who){if(k==="skin")return {t:skinOf(c),c:"av"};const finger=c.spo2==="—"||shockish(c)||c.px?"לא נמדד":c.spo2;
   if(k==="av")return {t:AVT[c.avpu]||c.avpu,c:"av"};if(k==="pulse")return {t:c.hr==="0"?"אין דופק":c.rad==="לא נמוש"?"לא נמוש – למדוד קרוטידי":`${c.rad} · ${c.hr}`,c:"hr"};if(k==="carot")return {t:c.hr==="0"?"אין דופק":`קרוטידי ${c.hr}`,c:"hr"};
   if(k==="sp")return {t:who==="taagad"&&finger==="לא נמדד"&&c.spo2!=="—"?`אצבע: לא נמדד · נונין ${c.spo2}`:finger,c:"sp"};
   if(k==="pup")return {t:c.gz?"סטיית מבט לימין · "+(["g7","b9"].includes(c.src)?"ימין מורחב":"אישונים שווים"):["g7","b9"].includes(c.src)?"לא שווים – ימין מורחב ולא מגיב לאור":isUnc(c)?"שווים, מגיבים לאור באיטיות":"שווים ומגיבים לאור",c:"av"};if(k==="bp")return {t:c.bp,c:"bp"};if(k==="br")return {t:parseInt(c.rr,10)>0?"נושם":"לא נושם",c:"rr"};if(k==="aw")return {t:awTxt(c),c:"rr"};if(k==="rr")return {t:`${c.rr} נשימות`,c:"rr"};return null}
