@@ -81,6 +81,7 @@ main{padding-block:20px 130px}
 .gch{width:34px;height:34px;border-radius:10px;border:0;background:var(--tc,#555);color:#fff;font:900 15px Heebo;cursor:pointer}.gch.tri-u{--tc:light-dark(#b4232a,#d9545b)}.gch.tri-n{--tc:light-dark(#a68511,#c9a634)}.gch.tri-w{--tc:#666}.gch.tri-d{--tc:#333}
 .gpa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.evch.me{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 
+#app{overflow-x:clip}#swp{touch-action:pan-y;will-change:transform}
 .swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
 .tb2{flex:none;position:relative;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font:700 14px Heebo;cursor:pointer;max-width:190px}
@@ -636,7 +637,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:00";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:20";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1124,7 +1125,7 @@ const blocksFor=x=>{if(x.scope==="cas"&&mceOf(x))return mceCasBlocks(x);let b=XB
   if(x.scope==="scene")b=[];if(x.scope==="scene"&&x.mcl&&!sceneMgr(x))return b;
   if(x.who==="taagad"&&x.cas&&x.cas.length>=3)b.unshift({l:"אר״ן",n:"ניהול אירוע רב נפגעים",it:MCE});return b};
 let RUN=null,runT=null,TAB="ck";
-/* טאבים: כשהמדריך ממשב כמה פצועים – טאב "זירה" (משותף) וטאב לכל פצוע עם צ׳קליסט משלו */
+/* טאבים: כשהמדריך ממשב כמה פצועים – טאב "ניהול אירוע" (משותף) וטאב לכל פצוע עם צ׳קליסט משלו */
 let TABI=null,RUNM=null;const TSCR={};
 const RSH=new Set(["t0","pa","pz","end","notes","tri","evn","evOn"]);
 const tabsOK=x=>!!x&&x.fb!=="rp"&&(x.cas.length>1||!!x.mcl);
@@ -1135,7 +1136,7 @@ const rawX=()=>baseX();
 function inTab(i,fn){const s0=TABI,r0=RUN;TABI=i;RUN=i<0?RUNM:subRun(RUNM,i);try{return fn(getX())}finally{TABI=s0;RUN=r0}}
 let SW0=null;
 function swList(){return [...document.querySelectorAll("#tabs2 [data-tabi]")]}
-function swGo(d,fromX){const bs=swList();if(bs.length<2)return false;const k=bs.findIndex(b=>+b.dataset.tabi===TABI),n=k+d;if(k<0||n<0||n>=bs.length)return false;bs[n].click();const w=$("#swp");if(w&&w.animate)w.animate([{transform:`translateX(${fromX!=null?fromX:-d*innerWidth*.35}px)`,opacity:.25},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.25,1)"});const on=$("#tabs2 .tb2.on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});try{localStorage.setItem("drills_swh","1")}catch(e){}return true}
+function swGo(d,fromX){const bs=swList();if(bs.length<2)return false;const k=bs.findIndex(b=>+b.dataset.tabi===TABI),n=k+d;if(k<0||n<0||n>=bs.length)return false;const i=+bs[n].dataset.tabi,tb0=$("#tabs2"),y0=tb0?tb0.getBoundingClientRect().top+scrollY-8:0,keep=tb0?tb0.scrollLeft:0;const y=Math.min(scrollY,Math.max(0,y0));setTab(i);QUIET=true;render();scrollTo(0,y);const tb=$("#tabs2"),on=$("#tabs2 .tb2.on");if(tb){tb.scrollLeft=keep;if(on){const r=on.getBoundingClientRect(),q=tb.getBoundingClientRect();tb.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:"smooth"})}}const w=$("#swp");if(w&&w.animate)w.animate([{transform:`translateX(${fromX!=null?fromX:-d*innerWidth*.35}px)`,opacity:.25},{transform:"none",opacity:1}],{duration:240,easing:"cubic-bezier(.2,.8,.25,1)"});try{localStorage.setItem("drills_swh","1")}catch(e){}return true}
 document.addEventListener("touchstart",e=>{SW0=null;if(scr!=="run"||!$("#tabs2")||e.touches.length>1)return;const t=e.target;if(t.closest&&(t.closest(".tabs2,input,textarea,select,.sheet,#lvsheet,.modal")||!t.closest("#swp")))return;SW0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),m:0}},{passive:true});
 document.addEventListener("touchmove",e=>{const a=SW0;if(!a)return;const p=e.touches[0],dx=p.clientX-a.x,dy=p.clientY-a.y;if(!a.m){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)){SW0=null;return}a.m=1;const bs=swList(),k=bs.findIndex(b=>+b.dataset.tabi===TABI);a.can=d=>k>=0&&k+d>=0&&k+d<bs.length}const d=dx>0?1:-1,w=$("#swp");if(!w)return;const v=a.can(d)?dx:dx*.25;w.style.transition="none";w.style.transform=`translateX(${v}px)`;w.style.opacity=String(1-Math.min(.5,Math.abs(v)/innerWidth));if(e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener("touchend",e=>{const a=SW0;SW0=null;if(!a||!a.m)return;const w=$("#swp"),p=e.changedTouches[0],dx=p.clientX-a.x,dt=Date.now()-a.t,d=dx>0?1:-1,go=a.can(d)&&(Math.abs(dx)>innerWidth*.28||(Math.abs(dx)>40&&Math.abs(dx)/dt>.45));
@@ -1170,7 +1171,7 @@ function tabProg(x){const B=blocksFor(x),RSP=anyResp(x,RUN);let d=0,t=0;
 const evOpenN=(x,R)=>(R.evs||[]).filter((_,n)=>{const q=evDone(x,R,n);return q.d<q.m}).length;
 function tabBar(){const raw=rawX();if(!raw||!raw.tabs||!RUNM)return"";const cur=TABI;
   const one=i=>inTab(i,x=>{const [d,t]=tabProg(x),al=i>=0?(casWorse(x.cas[0],0)||evOpenN(x,RUN)>0):evOpenN(x,RUN)>0;const c=i>=0?raw.cas[i]:null;
-    return `<button type="button" class="tb2 ${cur===i?"on":""} ${c?"tri-"+c.tri:"tsc"}" data-tabi="${i}">${al?'<i class="tal"></i>':""}<span class="tn">${c?c.n:"⚑"}</span><span class="tt">${c?(ccpOf(raw,c.n)?`נאפ״ל ${esc(ccpOf(raw,c.n))} · `:"")+esc(c.t.split(" – ")[0]):mceOf(raw)?"ניהול אירוע":"זירה"}</span><small>${d}/${t}</small></button>`});
+    return `<button type="button" class="tb2 ${cur===i?"on":""} ${c?"tri-"+c.tri:"tsc"}" data-tabi="${i}">${al?'<i class="tal"></i>':""}<span class="tn">${c?c.n:"⚑"}</span><span class="tt">${c?(ccpOf(raw,c.n)?`נאפ״ל ${esc(ccpOf(raw,c.n))} · `:"")+esc(c.t.split(" – ")[0]):"ניהול אירוע"}</span><small>${d}/${t}</small></button>`});
   const mine=raw.mcl?myCl(raw):null,idx=raw.cas.map((_,i)=>i).filter(i=>!mine||mine.has(raw.cas[i].n));if(raw.mcl&&!idx.length)return "";
   let hint=false;try{hint=!localStorage.getItem("drills_swh")}catch(e){}return `<div class="tabs2" id="tabs2">${[-1,...idx].map(one).join("")}</div>${hint?`<p class="swh">👆 החליקו ימינה/שמאלה כדי לעבור בין הפצועים</p>`:""}`}
 const TRO={u:0,n:1,w:2,d:3};const RM=()=>RUNM||(RUN&&RUN.__main)||RUN;
@@ -1224,7 +1225,7 @@ function runView(){{const rx=rawX();if(rx&&rx.tabs&&RUN&&!(rx.run&&rx.run.end)){
      ${w?`<p class="dyn bad">מחמיר: ${esc(c0.dyn)}</p>`:c0.tri==="u"&&!firstTx(getX(),RUN,i)?`<p class="note">יחמיר בעוד ${fmtT(Math.max(0,WORSE_AT-rNow()))} אם הטיפול המציל חיים לא יבוצע</p>`:""}
      <p class="see">${esc(c.see)}</p>
      <p class="cxn">${(()=>{const a=critActs(c0),f=firstTx(x,RUN,i);return c0.tri!=="u"?"פצוע לא דחוף – מטופל לפי הסכמה":f?`הטיפול המציל חיים בוצע ב-${fmtT(f)}`:a?"מחכה לטיפול המציל חיים בצ׳קליסט":"מטופל לפי הסכמה"})()}</p></div>`}).join("")}
-  if(x.scope==="scene"&&body.trim())body=`<h3 class="sh">${x.mcl||mceOf(x)?"ניהול האירוע":"משימות הזירה – משותף לכל הפצועים"}</h3>`+body;
+  if(x.scope==="scene"&&body.trim())body=`<h3 class="sh">${x.mcl||mceOf(x)?"ניהול האירוע":"ניהול האירוע – משותף לכל הפצועים"}</h3>`+body;
   return top+(casB?`<h3 class="sh">${x.scope==="cas"?"פצוע "+x.cas[0].n+" – מידע למדריך":x.cas.length>1?"הפצועים – מידע למדריך":"הפצוע – מידע למדריך"}</h3>${casB}<h3 class="sh">צ׳קליסט X-CARE${x.scope==="cas"?" – פצוע "+x.cas[0].n:""}</h3>`:"")+body+MS+`</div><div style="height:90px"></div>`}
 function runBind(){const x=getX();evBind();
   {const rx=rawX();if(rx&&(rx.mcl||mceOf(rx))){const upd=f=>{const l=load(),k=l.findIndex(q=>q.id===openId);if(k<0)return;f(l[k]);save(l)};
@@ -1660,7 +1661,7 @@ let TSPARTS=[];function tabSummary(x){const M=x.run,dur=elapsed(M),T=M.tri||{};
   const pct=mA?Math.round(mD/mA*100):0,pass=pct>=80,trOk=x.cas.filter((c,i)=>T[i]&&T[i][0]===c.tri).length;
   SCORE={pct,bD,bA,mA,mD,mi:res.flatMap(q=>q.S.mi||[]),er,part:null};
   const lab=q=>q.c?`פצוע ${q.c.n} – ${q.c.t}`:"זירה וטריאז׳";
-  const rr=(f,n)=>{const shd=new Set();const L=res.map(q=>(q.S[f]||[]).map(t=>{const sh=[...SCENE_T].some(z=>z.slice(0,12)===t.slice(0,12));if(sh){if(shd.has(t))return null;shd.add(t);return "כל הפצועים: "+t}return (q.c?"פצוע "+q.c.n:"זירה")+": "+t}).filter(Boolean)),o=[];for(let j=0;o.length<n&&L.some(a=>a[j]);j++)L.forEach(a=>{if(a[j]&&o.length<n)o.push(a[j])});return o};
+  const rr=(f,n)=>{const shd=new Set();const L=res.map(q=>(q.S[f]||[]).map(t=>{const sh=[...SCENE_T].some(z=>z.slice(0,12)===t.slice(0,12));if(sh){if(shd.has(t))return null;shd.add(t);return "כל הפצועים: "+t}return (q.c?"פצוע "+q.c.n:"ניהול אירוע")+": "+t}).filter(Boolean)),o=[];for(let j=0;o.length<n&&L.some(a=>a[j]);j++)L.forEach(a=>{if(a[j]&&o.length<n)o.push(a[j])});return o};
   const GD=rr("gd",4),BD=rr("bd",5);
   SUMTXT=[`*${nameOf(x)}*`,`${WHO[x.who].name} · ${(scOf(x)||[])[2]||""}${x.loc&&LOC[x.loc]?" · "+LOC[x.loc].n:""}`,`⏱ ${fmtT(dur)} · ציון כללי ${pct}% (${mD}/${mA}) · בונוס +${bD}/${bA} · טריאז׳ ${trOk}/${x.cas.length}`,...(GD.length?["","*מה היה טוב:*",...GD.map(t=>"✅ "+t)]:[]),...(BD.length?["","*מה לשפר:*",...BD.map(t=>"🔸 "+t)]:[]),
     ...(EV.lines.length||EV.rep.length?["","*פינויים ודיווחים:*",...EV.lines.map(t=>"🚁 "+t),`📻 דיווחים: ${EV.rep.length?EV.rep.map(fmtT).join(", "):"לא סומן"}`,...EV.bad.map(t=>"🔸 "+t)]:[]),
@@ -1668,7 +1669,7 @@ let TSPARTS=[];function tabSummary(x){const M=x.run,dur=elapsed(M),T=M.tri||{};
     ...res.flatMap(q=>["",`*${lab(q)}*: ${q.S.pct}%`,...(q.S.erl||[]).map(e=>"⚠️ "+e),...(q.S.mi||[]).slice(0,8).map(m=>"❌ "+m),...((q.S.mi||[]).length>8?[`…ועוד ${(q.S.mi||[]).length-8}`]:[])]),
     ...(M.notes.length?["","*הערות:*",...M.notes.map(n=>`${fmtT(n.el)} – ${n.t}`)]:[])].join("\n");
   const card=q=>{const S=q.S,lvl=S.pct>=80?"ok":S.pct>=50?"mid":"bad",mi=S.mi||[],el=S.erl||[];
-    return `<div class="rpsc ${q.c?"tri-"+q.c.tri:"tsc"}"><div class="rpsh"><span class="no">${q.c?q.c.n:"⚑"}</span><div class="rpst2"><b>${q.c?esc(q.c.t):"זירה וטריאז׳"}</b><small>${q.c?TRI[q.c.tri]:"משותף לכל הפצועים"}</small></div><em class="${lvl}">${S.pct}%</em></div>
+    return `<div class="rpsc ${q.c?"tri-"+q.c.tri:"tsc"}"><div class="rpsh"><span class="no">${q.c?q.c.n:"⚑"}</span><div class="rpst2"><b>${q.c?esc(q.c.t):"ניהול אירוע וטריאז׳"}</b><small>${q.c?TRI[q.c.tri]:"משותף לכל הפצועים"}</small></div><em class="${lvl}">${S.pct}%</em></div>
     <div class="rpbar2 ${lvl}"><i style="width:${S.pct}%"></i></div><p class="rpcount">חובה ${S.mD}/${S.mA}${S.bA?` · בונוס ${S.bD}/${S.bA}`:""}${el.length?` · <b style="color:var(--red)">${el.length} טעויות</b>`:""}</p>
     ${(S.gd||[]).length||(S.bd||[]).length?`<div class="tgb">${(S.gd||[]).length?`<div class="tg ok"><b>טוב</b><ul>${S.gd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}${(S.bd||[]).length?`<div class="tg bad"><b>לשפר</b><ul>${S.bd.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>`:""}
     ${mi.length?`<details class="rpms"><summary><b>חובה שלא בוצע (${mi.length})</b><em>הצגה</em></summary><ul>${mi.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></details>`:`<p class="rpall">✓ כל החובה בוצעה</p>`}
