@@ -104,7 +104,8 @@ main{padding-block:20px 130px}
 .serq{display:grid;gap:6px}.serqi{display:flex;gap:6px}.serqi input{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px Heebo}.serqi button{flex:none;width:38px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--mut);cursor:pointer}.serq .unch{margin-top:2px}.serq .unc{font-size:12.5px;padding:4px 10px}.secas{background:var(--bg)}.fg.fg2{grid-template-columns:1fr 1fr}
 .wnl{display:grid;gap:8px;margin-top:12px}.wni{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.wnic{font-size:22px;flex:none}.wnt{flex:1;min-width:0;text-align:start}.wnt b{display:block;font:800 14.5px Heebo}.wnt small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
 .tipb{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#f59e0b 14%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 45%,transparent);font:600 13.5px Heebo;animation:pop .3s}.tipb span{flex:1}.tipb button{flex:none;border:0;background:var(--ink);color:var(--bg);border-radius:9px;padding:6px 10px;font:700 12.5px Heebo;cursor:pointer}
-.dyk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px 14px;border-radius:14px;border:1px dashed var(--line);background:var(--card);font-size:13.5px;text-align:start}.dykh{font-weight:800}.dykt{flex:1;min-width:60%;color:var(--mut)}
+.dyk{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:14px 0 0;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.04)}div.dyk{cursor:default}.dyki{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,#f59e0b 16%,transparent);color:#d97706}.dykb{flex:1;min-width:0}.dykb small{display:block;font:800 11px Heebo;letter-spacing:.04em;color:#d97706;margin-bottom:1px}.dykb span{display:block;font:600 14px/1.4 Heebo}.dyka{flex:none;font:700 22px Heebo;color:var(--mut);line-height:1}
+#sndfab.off{background:var(--card);color:var(--ink);border:1px solid var(--line);animation:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}.lvvh{margin:10px 0 4px;font:800 13px Heebo;color:var(--mut)}
 .swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2 .tb2{transition:background-color .2s,color .2s,border-color .2s}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
@@ -690,7 +691,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 17:25";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 17:45";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -788,9 +789,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rpt]");if(
 let LVK=null;
 function lvBody(){const x=getX();if(!x||!LVK)return"";const d=LIVE[x.sid]||{},n=+LVK.slice(1),c=(x.allCas||x.cas).find(q=>q.n===n)||{t:""};
   if(LVK[0]==="r"){if(!c.n)return `<p class="note">אין עדיין נתונים</p>`;const f=rpEff(x,c);
-    return `<b class="lvh">פצוע ${n} · ${esc(c.t)}</b><small>${f.self?"המדריך ממשב":f.on?"נפגע מדומה מחובר":"הנפגע עוד לא פתח את הכרטיס"} · ${f.dn}/${f.tot} בוצעו</small><p class="note" style="margin:6px 0 4px">לוחצים על פעולה כדי לסמן או לבטל – מתעדכן גם אצל הנפגע.</p><div class="rpt2">${f.items.map((q,i)=>{const on=f.done[i]!=null;return `<button type="button" class="rti ${on?"y":""}" data-rpt="${n}:${i}"><span class="rck">${on?"✓":""}</span><span class="rtx">${esc(q)}</span>${on?`<i>${fmtT(f.done[i])}</i>`:""}</button>`}).join("")}</div>`}
-  const p=(d.parts||{})[n],lv=(d.live||{})[n]||{},L=lv.L||[];
-  return `<b class="lvh">פצוע ${n} · ${esc(c.t)}</b><small>ממשב · ${p?`הסתיים · ציון חובה ${p.pct}% · בונוס +${p.bD}`:`${lv.d||0} סימונים · ${fmtT(lv.t||0)}`}</small>
+    const ks=Object.keys(f.done).map(Number).sort((a,b)=>f.done[a]-f.done[b]),cn=casNow(x,c,ks.map(k=>f.items[k]));
+    return `<b class="lvh">${esc(pN(c))} · ${esc(c.t)}</b><small>${f.self?"המדריך ממשב":f.on?"נפגע מדומה מחובר":"הנפגע עוד לא פתח את הכרטיס"} · ${f.dn}/${f.tot} בוצעו</small><p class="lvvh">מדדים ${ks.length?"עכשיו – לפי מה שבוצע":"בהגעה"}</p>${vitHTML(cn,x.who,x.eq)}<p class="note" style="margin:6px 0 4px">לוחצים על פעולה כדי לסמן או לבטל – מתעדכן גם אצל הנפגע.</p><div class="rpt2">${f.items.map((q,i)=>{const on=f.done[i]!=null;return `<button type="button" class="rti ${on?"y":""}" data-rpt="${n}:${i}"><span class="rck">${on?"✓":""}</span><span class="rtx">${esc(q)}</span>${on?`<i>${fmtT(f.done[i])}</i>`:""}</button>`}).join("")}</div>`}
+  const p=(d.parts||{})[n],lv=(d.live||{})[n]||{},L=lv.L||[],cn=c.n?casNow(x,c,L.map(r=>r[0])):null;
+  return `<b class="lvh">${c.n?esc(pN(c)):"פצוע "+n} · ${esc(c.t)}</b><small>ממשב · ${p?`הסתיים · ציון חובה ${p.pct}% · בונוס +${p.bD}`:`${lv.d||0} סימונים · ${fmtT(lv.t||0)}`}</small>${cn?`<p class="lvvh">מדדים ${L.length?"עכשיו – לפי מה שסומן":"בהגעה"}</p>${vitHTML(cn,x.who,x.eq)}${c.see?`<p class="note" style="margin:6px 0 0">${esc(c.see)}</p>`:""}`:""}
    ${p&&p.er&&p.er.length?`<h4 class="lvt bad">טעויות</h4><ul class="lvl2">${p.er.map(q=>`<li class="n"><span>⚠</span>${esc(q)}</li>`).join("")}</ul>`:""}
    ${p&&p.mi&&p.mi.length?`<h4 class="lvt">חובה שלא בוצע</h4><ul class="lvl2">${p.mi.map(q=>`<li class="n"><span>–</span>${esc(q)}</li>`).join("")}</ul>`:""}
    <h4 class="lvt">מה סומן</h4>${L.length?`<ul class="lvl2">${L.map(([t,at,w])=>`<li class="y"><span>✓</span>${esc(t)}<i>${fmtT(at)}</i>${w?`<em>${esc(w)}</em>`:""}</li>`).join("")}</ul>`:`<p class="note">עוד לא סומן כלום</p>`}`}
@@ -890,7 +892,7 @@ function sfxUnlock(){try{if(!SFX.el){const n=8000,b=new Uint8Array(44+n),v=new D
   const a=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));a.loop=true;a.setAttribute("playsinline","");SFX.el=a}SFX.el.play().catch(()=>{})}catch(e){}
   try{const c=SFX.ctx,o=c.createOscillator(),g=c.createGain();g.gain.value=0;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.05)}catch(e){}}
 function sfxSet(on){if(on)markUsed("snd");sfxInit();if(!SFX.ctx)return;SFX.on=on;if(on)sfxLoad().then(()=>{if(SFX.on)sfxTick()});if(on){sfxUnlock();SFX.ctx.resume();clearInterval(SFX.tm);SFX.tm=setInterval(sfxTick,500);sfxTick()}else{clearInterval(SFX.tm);sfxHeli(false);sfxDrive("car",false);sfxDrive("apc",false);["heli","car","apc"].forEach(k=>sLoop(k,false));try{SFX.el&&SFX.el.pause()}catch(e){}}sfxFab()}
-function sfxFab(){const hb=$("#sndopen");if(hb){hb.classList.toggle("on",SFX.on);const st=hb.querySelector(".sndst");if(st)st.innerHTML=SFX.on?"<i></i><i></i><i></i>פועל":"כבוי"}let f=$("#sndfab");if(SFX.on&&!f){f=document.createElement("button");f.id="sndfab";f.type="button";f.setAttribute("aria-label","רעשי רקע");f.textContent="🔊";document.body.appendChild(f)}else if(!SFX.on&&f)f.remove()}
+function sfxFab(){const hb=$("#sndopen");if(hb){hb.classList.toggle("on",SFX.on);const st=hb.querySelector(".sndst");if(st)st.innerHTML=SFX.on?"<i></i><i></i><i></i>פועל":"כבוי"}let f=$("#sndfab");const want=SFX.on||scr==="run";if(want&&!f){f=document.createElement("button");f.id="sndfab";f.type="button";f.setAttribute("aria-label","רעשי רקע");document.body.appendChild(f)}else if(!want&&f){f.remove();f=null}if(f){f.textContent=SFX.on?"🔊":"🔇";f.classList.toggle("off",!SFX.on)}}
 const ivTxt=()=>SFX.iv<20?"שקט יחסי":SFX.iv<45?"מגע קל":SFX.iv<70?"קרב":SFX.iv<90?"קרב כבד":"קרב עצים";
 function sfxSheet(){let el=$("#sndsheet");if(el)el.remove();el=document.createElement("div");el.id="sndsheet";el.className="psheet";
   let drawn=0;const draw=()=>{el.innerHTML=`<div class="pin qrpin${drawn++?" noan":""}"><button type="button" class="lvx" aria-label="סגירה">✕</button><b class="lvh">🔊 רעשי רקע לתרגול</b><small>מפעילים ומשאירים ברקע – ממשיך גם בזמן התרגול</small>
@@ -1313,6 +1315,7 @@ function hoParts(x,R){const rows=ckRows(x,R).filter(r=>r.at!=null),A=new Set(row
   const o=effCas(x,R,0),m=/^(\d+)/.exec(o.bp||""),sbp=m?+m[1]:null,sp=parseInt(o.spo2,10),st=[];
   if(o.hr==="0")st.push("ללא דופק");else if(o.rad==="לא נמוש"||o.rad==="חלש"||(sbp!=null&&sbp<90))st.push("בהלם");if(o.avpu&&o.avpu!=="A")st.push(AVT[o.avpu]||"");if(!isNaN(sp)&&sp<90)st.push("סטורציה "+sp);
   return {p,g,s:st.filter(Boolean).join(", ")||"יציב"}}
+function casNow(x,c,texts){const o={...c};texts.map(t=>actOf(String(t||"").replace(RND,""))).filter(Boolean).forEach(a=>{try{actFx(o,a,{cas:[c],who:x.who,eq:x.eq},0)}catch(e){}});return o}
 function hoPartsRP(x,c){const f=rpEff(x,c),ks=Object.keys(f.done).map(Number).sort((a,b)=>f.done[a]-f.done[b]),A=ks.map(k=>actOf(String(f.items[k]||"").replace(RND,""))).filter(Boolean),S=new Set(A);
   const p=Object.keys(HOP).filter(k=>S.has(k)).map(k=>HOP[k]),g=[];if(S.has("vol")||S.has("plasma"))g.push("החזר נפח");if(S.has("txa"))g.push("1 גרם TXA");if(S.has("painx")||S.has("anal")||S.has("actiq"))g.push("טיפול בכאב");if(S.has("abx"))g.push("אנטיביוטיקה");
   const o={...c};A.forEach(a=>{try{actFx(o,a,{cas:[c],who:x.who,eq:x.eq},0)}catch(e){}});const m=/^(\d+)/.exec(o.bp||""),sbp=m?+m[1]:null,sp=parseInt(o.spo2,10),st=[];
@@ -1968,7 +1971,7 @@ const DYK=[["snd","רעשי רקע של קרב – ירי, מסוק, קשר וס
  ["pdf","אחרי תרגול אפשר להוריד סיכום PDF או לשלוח בוואטסאפ","",()=>used("pdf")],
  ["nm","אפשר לתת שמות לפצועים – הם יופיעו בטאבים ובהעברת מקל","new",()=>load().some(q=>(q.cas||[]).some(c=>c.nm))]];
 function dykHTML(){const L=DYK.filter(q=>!q[3]()&&!(q[0]==="feed"&&!FB_CONFIG));if(!L.length)return"";const i=(+LSg("drills_dyk","0"))%L.length;LSs("drills_dyk",String(i+1));const q=L[i];
-  return `<div class="dyk"><span class="dykh">💡 ידעתם?</span><span class="dykt">${esc(q[1])}</span>${q[2]?`<button type="button" class="lnk" data-dyk="${q[2]}">לנסות ›</button>`:""}</div>`}
+  return `<${q[2]?`button type="button" data-dyk="${q[2]}"`:"div"} class="dyk"><span class="dyki"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span class="dykb"><small>ידעתם?</small><span>${esc(q[1])}</span></span>${q[2]?`<span class="dyka">‹</span>`:""}</${q[2]?"button":"div"}>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dyk]");if(!b)return;const a=b.dataset.dyk;if(a==="quick"){const q=$("#quick");if(q)q.click()}else wnAct(a)});
 let SE=null;
 const VITF=["hr","rad","rr","bp","spo2","avpu","dyn","see"];
@@ -2088,7 +2091,7 @@ try{const t=localStorage.getItem("drills_theme");if(t)document.documentElement.d
 $("#thm").innerHTML=isDark()?SUN:MOON;
 $("#thm").onclick=()=>{const b=$("#thm");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");document.documentElement.classList.add("tfade");setTheme(isDark()?"light":"dark");setTimeout(()=>document.documentElement.classList.remove("tfade"),450)};
 let QUIET=false;
-function render(){if(scr==="run"&&(SWB||(SW0&&SW0.m))){SWPEND=true;return}SWPEND=false;const S=SCREENS[scr];$("#ttl").textContent=S.t;
+function render(){if(scr==="run"&&(SWB||(SW0&&SW0.m))){SWPEND=true;return}setTimeout(sfxFab,0);SWPEND=false;const S=SCREENS[scr];$("#ttl").textContent=S.t;
   $("#sub").textContent=scr==="view"&&getX()?nameOf(getX()):scr==="cas"?`${(SCN.find(x=>x[0]===draft.scen)||[])[2]||""} · ${draft.cas.length} פצועים`:scr==="scen"?"בחרו גזרה ותרחיש – הפינוי משתנה לפי הגזרה":scr==="team"?`${WHO[draft.who].name} · בחרו כמה יש מכל תפקיד`:scr==="ready"?WHO[draft.who].name:S.s;
   $("#bk").hidden=scr==="home"||scr==="rp"||scr==="run";$("#brand").hidden=!(scr==="home"||scr==="rp"||scr==="run");document.body.classList.toggle("ishome",scr==="home");$("#nbar").hidden=scr!=="run";if(scr==="run")$("#sub").textContent=`${WHO[getX().who].name} · ${(scOf(getX())||[])[2]||""}`;
   $("#dots").innerHTML=S.dot?[1,2,3].map(i=>`<i class="${i<=S.dot?"on":""}"></i>`).join(""):"";
