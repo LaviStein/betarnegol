@@ -94,7 +94,7 @@ main{padding-block:20px 130px}
 .szseg{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:10px;padding:3px;border-radius:12px;background:var(--soft)}.szseg button{border:0;background:transparent;color:var(--mut);font:700 12.5px Heebo;padding:7px 2px;border-radius:9px;cursor:pointer;white-space:nowrap}.szseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .srow2.sr3{grid-template-columns:18px minmax(0,1fr);align-items:start;padding:14px 14px 14px 16px;transition:background-color .15s}.srow2.sr3 .rd{margin-top:3px;align-self:start}.srt{display:block;min-width:0}.srt b{display:block;font:700 15.5px Heebo;line-height:1.35}.srt small{display:block;margin-top:2px;font:700 11.5px Heebo;color:var(--mut);letter-spacing:.01em}.srt p{margin:4px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}.srt .scdone{font-style:normal;color:var(--ok)}
 .srow2.sr3.on{background:transparent;box-shadow:inset -3px 0 0 var(--red)}.sr3.on b{color:var(--red)}
-#scbody~* .scpick,.scpick{border-width:1px}
+.scpick{border-width:1px;margin:10px 0 0!important}.scq{align-items:stretch}.scq input,.scrnd{min-height:46px;-webkit-appearance:none;appearance:none}#scbody{margin-top:4px}
 .swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2 .tb2{transition:background-color .2s,color .2s,border-color .2s}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
@@ -680,7 +680,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 15:11";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 15:13";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
