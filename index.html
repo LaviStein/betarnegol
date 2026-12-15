@@ -81,7 +81,7 @@ main{padding-block:20px 130px}
 .gch{width:34px;height:34px;border-radius:10px;border:0;background:var(--tc,#555);color:#fff;font:900 15px Heebo;cursor:pointer}.gch.tri-u{--tc:light-dark(#b4232a,#d9545b)}.gch.tri-n{--tc:light-dark(#a68511,#c9a634)}.gch.tri-w{--tc:#666}.gch.tri-d{--tc:#333}
 .gpa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.evch.me{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 
-#app{overflow-x:clip}#swp{touch-action:pan-y;position:relative}.swn{position:absolute;width:100%;pointer-events:none}
+body.isrun #app{overflow-x:clip}#swp{touch-action:pan-y;position:relative}.swn{position:absolute;width:100%;pointer-events:none}
 .nmi{width:100%;margin:6px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--fg);font:500 15px Heebo}.nmi:focus{outline:none;border-style:solid;border-color:var(--fg)}
 .cnm{color:var(--acc,#c0392b)}
 .rbar{box-shadow:0 0 0 9px var(--bg),0 -40px 0 9px var(--bg),0 4px 18px rgba(0,0,0,.06)!important}.tabs2{box-shadow:0 -14px 0 var(--bg)}
@@ -695,7 +695,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 18:00";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 18:11";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -2095,7 +2095,7 @@ try{const t=localStorage.getItem("drills_theme");if(t)document.documentElement.d
 $("#thm").innerHTML=isDark()?SUN:MOON;
 $("#thm").onclick=()=>{const b=$("#thm");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");document.documentElement.classList.add("tfade");setTheme(isDark()?"light":"dark");setTimeout(()=>document.documentElement.classList.remove("tfade"),450)};
 let QUIET=false;
-function render(){if(scr==="run"&&(SWB||(SW0&&SW0.m))){SWPEND=true;return}setTimeout(sfxFab,0);SWPEND=false;const S=SCREENS[scr];$("#ttl").textContent=S.t;
+function render(){if(scr==="run"&&(SWB||(SW0&&SW0.m))){SWPEND=true;return}setTimeout(sfxFab,0);document.body.classList.toggle("isrun",scr==="run");SWPEND=false;const S=SCREENS[scr];$("#ttl").textContent=S.t;
   $("#sub").textContent=scr==="view"&&getX()?nameOf(getX()):scr==="cas"?`${(SCN.find(x=>x[0]===draft.scen)||[])[2]||""} · ${draft.cas.length} פצועים`:scr==="scen"?"בחרו גזרה ותרחיש – הפינוי משתנה לפי הגזרה":scr==="team"?`${WHO[draft.who].name} · בחרו כמה יש מכל תפקיד`:scr==="ready"?WHO[draft.who].name:S.s;
   $("#bk").hidden=scr==="home"||scr==="rp"||scr==="run";$("#brand").hidden=!(scr==="home"||scr==="rp"||scr==="run");document.body.classList.toggle("ishome",scr==="home");$("#nbar").hidden=scr!=="run";if(scr==="run")$("#sub").textContent=`${WHO[getX().who].name} · ${(scOf(getX())||[])[2]||""}`;
   $("#dots").innerHTML=S.dot?[1,2,3].map(i=>`<i class="${i<=S.dot?"on":""}"></i>`).join(""):"";
@@ -2155,7 +2155,7 @@ const BIND={
  team(){document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r,[,mn,mx]=WHO[draft.who].roles[r];draft.team[r]=Math.max(mn,Math.min(mx,draft.team[r]+ +b.dataset.d));render()});
    $("#next").disabled=false;$("#next").textContent=draft.quick?"התחלת תרגול מהיר":"המשך"},
  scen(){uscWatch();setTimeout(()=>{if(scr!=="scen")return;tipAt("scw","#scbody","חסר לכם תרחיש? בתחתית הרשימה – ״כתיבת תרחיש משלכם״","before")},300);document.querySelectorAll("[data-loc]").forEach(b=>b.onclick=()=>{draft.loc=b.dataset.loc;const c=scOf(draft);if(c&&!c[4].split(" ").includes(draft.loc))draft.scen=null;render()});
-   const body=$("#scbody"),redraw=()=>{if(body)body.innerHTML=scBody()};
+   const body=$("#scbody"),redraw=()=>{if(!body)return;const sl=[...body.querySelectorAll(".szs")].map(e=>e.scrollLeft);body.innerHTML=scBody();body.querySelectorAll(".szs").forEach((e,i)=>{if(sl[i]!=null)e.scrollLeft=sl[i];const on=e.querySelector(".szc.on");if(on){const r=on.getBoundingClientRect(),q=e.getBoundingClientRect();if(r.left<q.left+8||r.right>q.right-8)e.scrollBy({left:(r.left+r.width/2)-(q.left+q.width/2),behavior:"smooth"})}})};
    const qi=$("#scq");if(qi){qi.oninput=()=>{draft.q=qi.value;if(qi.value.trim())draft.cat=null;redraw()};qi.onkeydown=e=>{if(e.key==="Enter")qi.blur()}}
    if(body)body.onclick=e=>{const c=e.target.closest("[data-cat]");if(c){draft.cat=c.dataset.cat==="all"?null:c.dataset.cat;redraw();return}const z=e.target.closest("[data-sz]");if(z){draft.sz=z.dataset.sz;redraw();return}
      const dl=e.target.closest("[data-scdel]");if(dl){e.stopPropagation();if(dl.dataset.sure){uscDel(dl.dataset.scdel);draft.scen=null;draft.cas=null;const y=scrollY;QUIET=true;render();scrollTo(0,y)}else{dl.dataset.sure=1;dl.textContent="ללחוץ שוב למחיקה"}return}
