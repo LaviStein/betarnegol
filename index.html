@@ -640,7 +640,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:31";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:38";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1139,11 +1139,13 @@ function subRun(M,i,o){M.sub=M.sub||[];if(!M.sub[i])M.sub[i]={ck:{},tx:{},rs:{},
 const tabX=(x,i)=>i<0?{...x,scope:"scene"}:{...x,scope:"cas",cas:[x.cas[i]],fullCas:x.cas,tci:i,fev:(x.fev||[]).filter(f=>f.ci===i).map(f=>({...f,ci:0}))};
 const rawX=()=>baseX();
 function inTab(i,fn){const s0=TABI,r0=RUN;TABI=i;RUN=i<0?RUNM:subRun(RUNM,i);try{return fn(getX())}finally{TABI=s0;RUN=r0}}
-let SW0=null,SWB=false,TBSL=null;
+let SW0=null,SWB=false,TBSL=null,SWPEND=false,SWC={},SWCT=null;
 document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.id==="tabs2")TBSL=t.scrollLeft},true);
 function tbCenter(sm){const tb=$("#tabs2"),on=$("#tabs2 .tb2.on");if(!tb||!on)return;const r=on.getBoundingClientRect(),q=tb.getBoundingClientRect(),dl=(r.left+r.width/2)-(q.left+q.width/2);if(Math.abs(dl)>2)tb.scrollBy({left:dl,behavior:sm?"smooth":"auto"})}
 function swList(){return [...document.querySelectorAll("#tabs2 [data-tabi]")]}
-function swSnap(i){const rt=RT;let h="";try{h=inTab(i,()=>runView())}catch(e){h=""}finally{RT=rt}const t=document.createElement("div");t.innerHTML=h;const q=t.querySelector("#swp");return q?q.innerHTML:""}
+function swPre(){SWC={};clearTimeout(SWCT);if(scr!=="run")return;SWCT=setTimeout(()=>{if(SW0||SWB||scr!=="run")return;const {bs,k}=swCtx();[1,-1].forEach(d=>{const n=k+d;if(k>=0&&n>=0&&n<bs.length){const i=+bs[n].dataset.tabi;if(SWC[i]==null)SWC[i]=swSnap0(i)}})},350)}
+function swSnap(i){return SWC[i]!=null?SWC[i]:(SWC[i]=swSnap0(i))}
+function swSnap0(i){const rt=RT;let h="";try{h=inTab(i,()=>runView())}catch(e){h=""}finally{RT=rt}const t=document.createElement("div");t.innerHTML=h;const q=t.querySelector("#swp");return q?q.innerHTML:""}
 function swCtx(){const bs=swList(),k=bs.findIndex(b=>+b.dataset.tabi===TABI);return {bs,k}}
 function swMark(i){document.querySelectorAll("#tabs2 .tb2").forEach(b=>b.classList.toggle("on",+b.dataset.tabi===i));tbCenter(true)}
 function swCommit(i,deep){const sb=deep;setTab(i);QUIET=true;render();if(sb!=null){const w=$("#swp"),tb=$("#tabs2");if(w&&tb)scrollBy(0,w.getBoundingClientRect().top-tb.getBoundingClientRect().bottom-sb)}tbCenter(true);try{localStorage.setItem("drills_swh","1")}catch(e){}}
@@ -1151,16 +1153,16 @@ function swGo(d){if(SWB)return false;const {bs,k}=swCtx(),n=k+d;if(k<0||n<0||n>=
   const off=tb.getBoundingClientRect().bottom-w.getBoundingClientRect().top,deep=off>0?-0:null;const p=document.createElement("div");p.className="swn";p.style.top=Math.max(0,off)+"px";p.style[d>0?"right":"left"]="calc(100% + 20px)";p.innerHTML=swSnap(i);w.appendChild(p);
   SWB=true;swMark(i);w.style.transition="transform .26s cubic-bezier(.25,.85,.3,1)";w.style.transform=`translateX(${d*(w.offsetWidth+20)}px)`;setTimeout(()=>{SWB=false;swCommit(i,off>0?0:null)},270);return true}
 function swClean(w){if(!w)return;w.querySelectorAll(":scope>.swn").forEach(e=>e.remove());w.style.transition="";w.style.transform=""}
-document.addEventListener("touchstart",e=>{SW0=null;if(SWB||scr!=="run"||!$("#tabs2")||e.touches.length>1)return;const t=e.target;if(t.closest&&(t.closest(".tabs2,input,textarea,select,.sheet,#lvsheet,.modal")||!t.closest("#swp")))return;SW0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),m:0,lx:e.touches[0].clientX,lt:Date.now(),v:0}},{passive:true});
+document.addEventListener("touchstart",e=>{SW0=null;if(SWB||scr!=="run"||!$("#tabs2")||e.touches.length>1)return;const t=e.target;if(t.closest&&(t.closest(".tabs2,input,textarea,select,.sheet,#lvsheet,.modal")||!t.closest("#swp")))return;{const X=e.touches[0].clientX;if(X<18||X>innerWidth-18)return;for(let el=t;el&&el.id!=="swp";el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return}}}SW0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),m:0,lx:e.touches[0].clientX,lt:Date.now(),v:0}},{passive:true});
 document.addEventListener("touchmove",e=>{const a=SW0;if(!a)return;const p=e.touches[0],dx=p.clientX-a.x,dy=p.clientY-a.y;
   if(!a.m){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>=Math.abs(dx)*.8){SW0=null;return}a.m=1;const w=$("#swp"),tb=$("#tabs2"),{bs,k}=swCtx();a.w=w;a.k=k;a.bs=bs;a.off=tb&&w?tb.getBoundingClientRect().bottom-w.getBoundingClientRect().top:0;a.x=p.clientX;a.panes={};
     [1,-1].forEach(d=>{const n=k+d;if(k<0||n<0||n>=bs.length)return;const q=document.createElement("div");q.className="swn";q.style.top=Math.max(0,a.off)+"px";q.style[d>0?"right":"left"]="calc(100% + 20px)";q.innerHTML=swSnap(+bs[n].dataset.tabi);w.appendChild(q);a.panes[d]=+bs[n].dataset.tabi});
     w.style.transition="none";return}
   const now=Date.now();if(now>a.lt){a.v=a.v*.4+.6*(p.clientX-a.lx)/(now-a.lt);a.lx=p.clientX;a.lt=now}
   const ddx=p.clientX-a.x,d=ddx>0?1:-1,v=a.panes[d]!=null?ddx:ddx/(1+Math.abs(ddx)/90)*.6;a.w.style.transform=`translate3d(${v}px,0,0)`;if(e.cancelable)e.preventDefault()},{passive:false});
-function swEnd(e){const a=SW0;SW0=null;if(!a||!a.m)return;const w=a.w,p=e.changedTouches[0],dx=p.clientX-a.x,d=dx>0?1:-1,W=w.offsetWidth+20,fl=Math.abs(a.v)>.35&&Math.sign(a.v)===d,go=a.panes[d]!=null&&(Math.abs(dx)>W*.25||fl);
+function swEnd(e){const a=SW0;SW0=null;if(!a||!a.m)return;const w=a.w,p=e.changedTouches[0],dx=p.clientX-a.x,d=dx>0?1:-1,W=w.offsetWidth+20,vv=Date.now()-a.lt>110?0:a.v,fl=Math.abs(vv)>.35&&Math.sign(vv)===d,go=a.panes[d]!=null&&(Math.abs(dx)>W*.25||fl);
   if(go){SWB=true;swMark(a.panes[d]);const rem=Math.max(.12,Math.min(.3,(W-Math.abs(dx))/Math.max(1.2,Math.abs(a.v))/1000));w.style.transition=`transform ${rem}s cubic-bezier(.2,.7,.3,1)`;w.style.transform=`translate3d(${d*W}px,0,0)`;setTimeout(()=>{SWB=false;swCommit(a.panes[d],a.off>0?0:null)},rem*1000+10)}
-  else{w.style.transition="transform .3s cubic-bezier(.2,.9,.3,1.15)";w.style.transform="";setTimeout(()=>swClean(w),320)}}
+  else{SWB=true;w.style.transition="transform .3s cubic-bezier(.2,.9,.3,1.15)";w.style.transform="";setTimeout(()=>{SWB=false;swClean(w);if(SWPEND){const y=scrollY;QUIET=true;render();scrollTo(0,y)}},320)}}
 document.addEventListener("touchend",swEnd,{passive:true});document.addEventListener("touchcancel",swEnd,{passive:true});
 function setTab(i){if(TABI!=null)TSCR[TABI]=scrollY;TABI=i;RUN=i<0?RUNM:subRun(RUNM,i)}
 /* חלוקה לממשבים: ga[i] = מספר הממשב של פצוע i (0 = המדריך) */
@@ -1247,7 +1249,7 @@ function runView(){{const rx=rawX();if(rx&&rx.tabs&&RUN&&!(rx.run&&rx.run.end)){
      <p class="cxn">${(()=>{const a=critActs(c0),f=firstTx(x,RUN,i);return c0.tri!=="u"?"פצוע לא דחוף – מטופל לפי הסכמה":f?`הטיפול המציל חיים בוצע ב-${fmtT(f)}`:a?"מחכה לטיפול המציל חיים בצ׳קליסט":"מטופל לפי הסכמה"})()}</p></div>`}).join("")}
   if(x.scope==="scene"&&body.trim())body=`<h3 class="sh">${x.mcl||mceOf(x)?"ניהול האירוע":"ניהול האירוע – משותף לכל הפצועים"}</h3>`+body;
   return top+(casB?`<h3 class="sh">${x.scope==="cas"?pN(x.cas[0])+" – מידע למדריך":x.cas.length>1?"הפצועים – מידע למדריך":"הפצוע – מידע למדריך"}</h3>${casB}<h3 class="sh">צ׳קליסט X-CARE${x.scope==="cas"?" – פצוע "+x.cas[0].n:""}</h3>`:"")+body+MS+`</div><div style="height:90px"></div>`}
-function runBind(){const x=getX();evBind();{const tb=$("#tabs2");if(tb&&TBSL!=null)tb.scrollLeft=TBSL}
+function runBind(){const x=getX();evBind();swPre();{const tb=$("#tabs2");if(tb&&TBSL!=null)tb.scrollLeft=TBSL}
   {const rx=rawX();if(rx&&(rx.mcl||mceOf(rx))){const upd=f=>{const l=load(),k=l.findIndex(q=>q.id===openId);if(k<0)return;f(l[k]);save(l)};
     document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const i=+b.dataset.claim,c=rx.cas[i],cl=clOf(rx);if(cl[c.n]&&cl[c.n].d!==DEV){QUIET=true;render();return}const v={d:DEV,at:Date.now()};upd(q=>{q.cl={...(q.cl||{}),[c.n]:v}});if(FB_CONFIG&&rx.sid)fbSet(`s/${rx.sid}/cl/${c.n}`,v);setTab(i);QUIET=true;render();const tb=$("#tabs2");scrollTo(0,tb?tb.getBoundingClientRect().top+scrollY-8:0)});
     document.querySelectorAll("[data-unclaim]").forEach(b=>b.onclick=()=>{const i=+b.dataset.unclaim,c=rx.cas[i];upd(q=>{if(q.cl)delete q.cl[c.n]});if(FB_CONFIG&&rx.sid)fbSet(`s/${rx.sid}/cl/${c.n}`,null);if(TABI===i)setTab(-1);const y=scrollY;QUIET=true;render();scrollTo(0,y)});
@@ -1842,7 +1844,7 @@ try{const t=localStorage.getItem("drills_theme");if(t)document.documentElement.d
 $("#thm").innerHTML=isDark()?SUN:MOON;
 $("#thm").onclick=()=>{const b=$("#thm");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");document.documentElement.classList.add("tfade");setTheme(isDark()?"light":"dark");setTimeout(()=>document.documentElement.classList.remove("tfade"),450)};
 let QUIET=false;
-function render(){const S=SCREENS[scr];$("#ttl").textContent=S.t;
+function render(){if(scr==="run"&&(SWB||(SW0&&SW0.m))){SWPEND=true;return}SWPEND=false;const S=SCREENS[scr];$("#ttl").textContent=S.t;
   $("#sub").textContent=scr==="view"&&getX()?nameOf(getX()):scr==="cas"?`${(SCN.find(x=>x[0]===draft.scen)||[])[2]||""} · ${draft.cas.length} פצועים`:scr==="scen"?"בחרו גזרה ותרחיש – הפינוי משתנה לפי הגזרה":scr==="team"?`${WHO[draft.who].name} · בחרו כמה יש מכל תפקיד`:scr==="ready"?WHO[draft.who].name:S.s;
   $("#bk").hidden=scr==="home"||scr==="rp"||scr==="run";$("#brand").hidden=!(scr==="home"||scr==="rp"||scr==="run");document.body.classList.toggle("ishome",scr==="home");$("#nbar").hidden=scr!=="run";if(scr==="run")$("#sub").textContent=`${WHO[getX().who].name} · ${(scOf(getX())||[])[2]||""}`;
   $("#dots").innerHTML=S.dot?[1,2,3].map(i=>`<i class="${i<=S.dot?"on":""}"></i>`).join(""):"";
