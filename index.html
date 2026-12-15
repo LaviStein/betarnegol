@@ -44,6 +44,15 @@ main{padding-block:20px 130px}
 .scr{animation:in .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:.25;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scr{animation:none}}html{-webkit-tap-highlight-color:transparent}.dfc{margin:0 0 14px}
+.fdpin{display:flex;flex-direction:column;padding:0!important;max-height:min(82vh,82dvh)!important;overflow:hidden!important}
+.fdhd{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.fdhd b{flex:1;font:800 16px Heebo}
+.fdx,.fdhb{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:700 17px Heebo;cursor:pointer;display:grid;place-items:center}.fdhb{font-size:22px}
+.fdsc2{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 16px 16px}.fdft{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.fdft .btn{margin:0}
+.fdcard b{display:block;font:800 18px/1.3 Heebo}.fdchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.fdchips span{font:600 12px Heebo;color:var(--mut);background:var(--soft);border-radius:99px;padding:3px 9px}.fdchips .u{color:var(--ink);font-weight:800}
+.fdsc{display:flex;align-items:baseline;gap:8px;margin-top:10px}.fdsc em{font:900 28px Heebo;font-style:normal}.fdsc.ok em{color:var(--ok)}.fdsc.bad em{color:var(--red)}.fdsc span{font-size:13px;color:var(--mut)}
+.fsum{margin-top:6px}.fsh{margin:16px 0 6px;font:800 14px Heebo;color:var(--ink)}.fsr{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;padding:3px 0}.fsr i{flex:none;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font:900 11px Heebo;font-style:normal;margin-top:2px}
+.fsr.g i{background:var(--ok);color:#fff}.fsr.b i{background:var(--red);color:#fff}.fsr.m i{background:var(--soft);color:var(--mut)}.fsr.m{color:var(--mut)}.fsr span{flex:1;min-width:0}.fsr em{display:block;font-style:normal;color:var(--mut);font-size:13px;padding-inline-start:8px;border-inline-start:2px solid var(--line);margin-top:2px}
+
 .unin{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 16px Heebo;text-align:center}
 
 .fdu{font-style:normal;font-weight:800;color:var(--ink);background:var(--soft);border-radius:6px;padding:0 6px;margin-inline-end:6px;font-size:.92em}
@@ -615,7 +624,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="14.12 14:31";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 08:00";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -623,24 +632,42 @@ function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
 /* יומן משותף: כל תרגול שהסתיים (בלי שמות) – מוצג במסך הבית אצל כולם */
 const FEED="s/feed0betarnegol/i";
 const myUnit=()=>{try{return (localStorage.getItem("drills_unit")||"").trim().slice(0,30)}catch(e){return ""}};let FEEDD=null,FEEDW=0;
-function feedPush(x){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30)return;const sc=scOf(x)||[];fbReady().then(db=>{if(!db)return;try{db.ref(FEED).push({t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&x.fb!=="rp"?x.score.pct:null,u:myUnit()||null,s:(SUMTXT||"").replace(/\n+\*הערות[:*][\s\S]*$/,"").slice(0,3500)||null}).catch(()=>{})}catch(e){}})}catch(e){}}
-function feedWatch(){if(!FB_CONFIG||FEEDW)return;FEEDW=1;fbReady().then(db=>{if(!db)return;try{db.ref(FEED).limitToLast(12).on("value",sn=>{FEEDD=Object.values(sn.val()||{}).filter(q=>q&&q.t).sort((a,b)=>b.t-a.t);const el=$("#feed");if(el)el.innerHTML=feedHTML()})}catch(e){}})}
+function feedPush(x){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30)return;const sc=scOf(x)||[];fbReady().then(db=>{if(!db)return;try{db.ref(FEED).push({t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&x.fb!=="rp"?x.score.pct:null,wk:x.who,sk:x.scen||null,lk:x.loc||null,d:x.diff||"mid",u:myUnit()||null,s:(SUMTXT||"").replace(/\n+\*הערות[:*][\s\S]*$/,"").slice(0,3500)||null}).catch(()=>{})}catch(e){}})}catch(e){}}
+function feedWatch(){if(!FB_CONFIG||FEEDW)return;FEEDW=1;fbReady().then(db=>{if(!db)return;try{db.ref(FEED).limitToLast(40).on("value",sn=>{FEEDD=Object.values(sn.val()||{}).filter(q=>q&&q.t).sort((a,b)=>b.t-a.t);const el=$("#feed");if(el)el.innerHTML=feedHTML()})}catch(e){}})}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"עכשיו":m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.round(m/60)} שע׳`:(Math.round(m/1440)===1?"אתמול":`לפני ${Math.round(m/1440)} ימים`)};
 let FDI=0,FDT=null;const fdLine=q=>`<span class="fdt">${q.u?`<i class="fdu">${esc(q.u)}</i>`:""}<b>${esc(q.sc)}</b> · ${esc([q.w,q.l].filter(Boolean).join(" · "))}</span>${q.p!=null?`<em class="${q.p>=80?"ok":"bad"}">${q.p}%</em>`:""}<small>${ago(q.t)}</small>`;
 function feedHTML(){if(!FEEDD||!FEEDD.length)return"";FDI=FDI%Math.min(5,FEEDD.length);if(!FDT)FDT=setInterval(()=>{const el=$("#fdrot");if(!el||!FEEDD||FEEDD.length<2)return;FDI=(FDI+1)%Math.min(5,FEEDD.length);el.classList.remove("in");void el.offsetWidth;el.innerHTML=fdLine(FEEDD[FDI]);el.classList.add("in")},4500);
   return `<button type="button" class="tick" id="fdopen"><span class="fdot"></span><span class="fdk">תורגל לאחרונה</span><span class="fdrot in" id="fdrot">${fdLine(FEEDD[FDI])}</span></button>`}
-const fmtSum=t=>esc(t).split("\n").map(l=>!l.trim()?'<div class="fsp"></div>':`<div class="fsl ${/^[❌⚠🔸]/.test(l)?"b":/^[✅]/.test(l)?"g":""}">${l.replace(/\*([^*]+)\*/g,"<b>$1</b>")}</div>`).join("");
+const fmtSum=t=>{const out=[];let sec=null;const L=String(t).split("\n");
+  L.forEach((l,k)=>{if(!l.trim())return;const m=/^\*([^*]+)\*:?\s*(.*)$/.exec(l);if(m&&k>0)sec=1;if(!sec&&!/^(זמן|⏱)/.test(l))return;
+    if(m&&k>0){out.push(`<h4 class="fsh">${esc(m[1].replace(/:$/,""))}</h4>`+(m[2]?`<div class="fsr">${esc(m[2])}</div>`:""));return}
+    if(k===0&&m){return}
+    const ic=/^(✅|❌|⚠️|🔸|▫️|⚡)/.exec(l),cls=!ic?"":ic[1]==="✅"?"g":ic[1]==="▫️"?"m":"b",body=ic?l.slice(ic[1].length).trim():l;
+    const parts=cls==="b"&&body.includes(" · ")?body.split(" · "):[body];
+    out.push(`<div class="fsr ${cls}">${ic?`<i>${cls==="g"?"✓":cls==="m"?"○":"✕"}</i>`:""}<span>${parts.map((x,n)=>n?`<em>${esc(x)}</em>`:esc(x).replace(/\*([^*]+)\*/g,"<b>$1</b>")).join("")}</span></div>`)});return out.join("")};
 let FDV=null;
-function fdBody(){const L=(FEEDD||[]).slice(0,10),u=myUnit();
-  if(FDV!=null&&L[FDV]){const q=L[FDV];return `<button type="button" class="lnk fdbk" data-fdb="1">› חזרה לרשימה</button><b class="lvh">${esc(q.sc)}</b><small>${esc([q.u,q.w,q.l,ago(q.t)].filter(Boolean).join(" · "))}</small>${q.s?`<div class="fsum">${fmtSum(q.s)}</div>`:`<div class="fsum"><div class="fsl">${esc(q.w||"")}${q.n?` · ${q.n===1?"פצוע אחד":q.n+" פצועים"}`:""}${q.p!=null?` · ציון <b>${q.p}%</b>`:""}</div><p class="note" style="margin-top:10px">לתרגול הזה אין סיכום מפורט – הוא הסתיים לפני שהוספנו את האפשרות. תרגולים שמסתיימים מעכשיו יופיעו עם סיכום מלא.</p></div>`}`}
-  return `<b class="lvh">תורגל לאחרונה אצל כולם</b><small>מתעדכן בזמן אמת · בלי שמות · לחיצה על תרגול פותחת אותו</small>
+const fdIds=q=>{const wk=q.wk||Object.keys(WHO).find(k=>WHO[k].name===q.w),lk=q.lk||Object.keys(LOC).find(k=>LOC[k].n===q.l),sk=q.sk||(SCN.find(z=>z[2]===q.sc)||[])[0];return wk&&lk&&sk&&LOC[lk]&&WHO[wk]&&SCN.some(z=>z[0]===sk)?{wk,lk,sk}:null};
+function fdRepeat(q){const ids=fdIds(q);if(!ids)return;const el=$("#fdsheet");if(el)el.remove();const w=ids.wk;
+  draft={...lastT(),who:w,team:Object.fromEntries(Object.entries(WHO[w].roles).map(([r,[d]])=>[r,d])),loc:ids.lk,scen:ids.sk,fb:"tr",diff:q.d||"mid"};
+  const r=scRange(ids.sk),n=q.n||r[0];const L=LOC[ids.lk];draft.evac={loc:ids.lk,heli:rint(L.heli),fly:L.fly?rint(L.fly):0,ground:L.ground?rint(L.ground):0,drive:L.drive?rint(L.drive):0};draft.cas=genCas(n);draft.casFor=ids.sk;go("cas");scrollTo(0,0)}
+function fdBody(){const L=(FEEDD||[]).slice(0,40),u=myUnit();
+  if(FDV!=null&&L[FDV]){const q=L[FDV],ok=!!fdIds(q);
+    return {h:`<button type="button" class="fdhb" data-fdb="1" aria-label="חזרה">›</button><b>סיכום תרגול</b>`,
+      b:`<div class="fdcard"><b>${esc(q.sc)}</b><div class="fdchips">${q.u?`<span class="u">${esc(q.u)}</span>`:""}${[q.w,q.l,q.n?(q.n===1?"פצוע אחד":q.n+" פצועים"):"",ago(q.t)].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("")}</div>${q.p!=null?`<div class="fdsc ${q.p>=80?"ok":"bad"}"><em>${q.p}%</em><span>${q.p>=80?"עבר":"לא עבר"} · נדרש 80%</span></div>`:""}</div>
+        ${q.s?`<div class="fsum">${fmtSum(q.s)}</div>`:`<p class="note" style="margin-top:12px">לתרגול הזה אין סיכום מפורט – הוא הסתיים לפני שהוספנו את האפשרות. תרגולים שמסתיימים מעכשיו יופיעו עם סיכום מלא.</p>`}`,
+      f:ok?`<button type="button" class="btn" data-fdre="${FDV}">תרגול באותו תרחיש</button>`:""}}
+  return {h:`<b>תורגל לאחרונה אצל כולם</b>`,
+    b:`<p class="note" style="margin:0 0 8px">מתעדכן בזמן אמת · בלי שמות · לחיצה על תרגול פותחת אותו</p>
    <div class="fdme">${u?`<span>היחידה שלך: <b>${esc(u)}</b></span><button type="button" class="lnk" data-fdu="1">שינוי</button>`:`<button type="button" class="lnk" data-fdu="1">+ מאיזו יחידה אתם? (לא חובה)</button>`}</div>
-   <div class="fdl">${L.map((q,i)=>`<button type="button" class="fdr fdc" data-fdi="${i}">${fdLine(q)}<span class="fdg">‹</span></button>`).join("")}</div>`}
-function feedSheet(){let el=$("#fdsheet");if(el)el.remove();FDV=null;el=document.createElement("div");el.id="fdsheet";el.className="psheet";el.innerHTML=`<div class="pin qrpin"><button type="button" class="lvx" aria-label="סגירה">✕</button><div id="fdb">${fdBody()}</div></div>`;document.body.appendChild(el);
-  const draw=()=>{const b=$("#fdb");if(b)b.innerHTML=fdBody()};
-  el.onclick=e=>{if(e.target===el||e.target.closest(".lvx")){el.remove();return}
-    const c=e.target.closest("[data-fdi]");if(c){FDV=+c.dataset.fdi;draw();el.querySelector(".pin").scrollTop=0;return}
+   <div class="fdl">${L.map((q,i)=>`<button type="button" class="fdr fdc" data-fdi="${i}">${fdLine(q)}<span class="fdg">‹</span></button>`).join("")}</div>`,f:""}}
+function feedSheet(){let el=$("#fdsheet");if(el)el.remove();FDV=null;el=document.createElement("div");el.id="fdsheet";el.className="psheet";
+  el.innerHTML=`<div class="pin fdpin"><div class="fdhd" id="fdh"></div><div class="fdsc2" id="fdb"></div><div class="fdft" id="fdf"></div></div>`;document.body.appendChild(el);
+  const draw=()=>{const o=fdBody();$("#fdh").innerHTML=o.h+`<button type="button" class="fdx" aria-label="סגירה">✕</button>`;$("#fdb").innerHTML=o.b;$("#fdf").innerHTML=o.f;$("#fdf").hidden=!o.f;$("#fdb").scrollTop=0};draw();
+  document.documentElement.style.overflow="hidden";const close=()=>{el.remove();document.documentElement.style.overflow=""};
+  el.onclick=e=>{if(e.target===el||e.target.closest(".fdx")){close();return}
+    const c=e.target.closest("[data-fdi]");if(c){FDV=+c.dataset.fdi;draw();return}
     if(e.target.closest("[data-fdb]")){FDV=null;draw();return}
+    const re=e.target.closest("[data-fdre]");if(re){const q=(FEEDD||[])[+re.dataset.fdre];document.documentElement.style.overflow="";if(q)fdRepeat(q);return}
     if(e.target.closest("[data-fdu]")){const m=$("#fdb .fdme");m.innerHTML=`<input id="fdui" maxlength="30" placeholder="למשל: גבעתי, 101" value="${esc(myUnit())}"><button type="button" class="mini pri" id="fdus">שמירה</button>`;const i=$("#fdui");i.focus();
       const sv=()=>{try{localStorage.setItem("drills_unit",i.value.trim().slice(0,30))}catch(_){}draw()};$("#fdus").onclick=sv;i.onkeydown=k=>{if(k.key==="Enter")sv()}}}}
 document.addEventListener("click",e=>{if(e.target.closest("#fdopen"))feedSheet()});
@@ -1617,8 +1644,8 @@ Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Obje
   const es=evSum(x,R);if(es.length){const g=es.filter(e=>e.ok).length;PP.push(g===es.length?`הצוות הגיב היטב ${es.length===1?"לאירוע":"לכל "+es.length+" האירועים"} שקפצו במהלך התרגול.`:`מתוך ${es.length} אירועים, ${g?g+" טופלו במלואם":"אף אחד לא טופל במלואו"}.`)}
   PP.push(pct>=90&&!perr.length?`בסך הכל ביצוע ${pick(["מצוין","חזק מאוד"])} – ${pct}% מהחובה.`:pct>=80?`בסך הכל ביצוע טוב – ${pct}% מהחובה${badB.length?", ובפעם הבאה כדאי לחדד את "+badB[0].n:""}.`:`בסך הכל ${pct}% מהחובה – מתחת לרף של 80%. ${badB.length?"מומלץ לחזור על התרגול ולהתמקד ב"+badB[0].n+".":""}`);
   const para=PP.join(" ");
-  const txt=[`*${nameOf(x)}*`,`${WHO[x.who].name}`,`${(scOf(x)||[])[2]||""} · ${x.loc&&LOC[x.loc]?LOC[x.loc].n:""} · ${x.cas.length} פצועים`,`זמן: ${fmtT(dur)} · ציון חובה ${pct}% (${mD}/${mA}) · בונוס +${bD}/${bA}`,...(top4.length?["","*מה היה טוב:*",...top4.map(t=>"✅ "+t)]:[]),...(top3.length?["","*נקודות לשיפור:*",...top3.map((t,i)=>`${i+1}. ${t}`)]:[]),
-    ...(good.length?["","*בזמן:*",...good.map(g=>"✅ "+g)]:[]),...(late.length?["","*מעבר ליעד:*",...late.map(g=>"🔸 "+g)]:[]),...(trs.length?["","*טריאז׳:* "+trs.join(" / ")]:[]),...(tbs.length?["","*נתיב אוויר מתקדם:* "+tbs.join(" / ")]:[]),...(acc.length?["","*גישה:* "+acc.join(" / ")]:[]),...(pg.length?["","*טיפול בכאב:* "+pg.join(" / ")]:[]),...(perr.length?["","*טעויות בטיפול:*",...perr.map(g=>"⚠️ "+g)]:[]),...(miss.length?["","*חובה שלא בוצע:*",...miss.map(g=>"❌ "+g)]:[]),...(bmiss.length?["","*בונוס שלא בוצע:*",...bmiss.map(g=>"▫️ "+g)]:[]),
+  const txt=[`*${nameOf(x)}*`,`${WHO[x.who].name}`,`${(scOf(x)||[])[2]||""} · ${x.loc&&LOC[x.loc]?LOC[x.loc].n:""} · ${x.cas.length===1?"פצוע אחד":x.cas.length+" פצועים"}`,`זמן: ${fmtT(dur)} · ציון חובה ${pct}% (${mD}/${mA}) · בונוס +${bD}/${bA}`,...(top4.length?["","*מה היה טוב:*",...top4.map(t=>"✅ "+t)]:[]),...(top3.length?["","*נקודות לשיפור:*",...top3.map((t,i)=>`${i+1}. ${t}`)]:[]),
+    ...(good.filter(g=>!top4.some(t=>t.includes(g.split(":")[0]))).length?["","*בזמן:*",...good.filter(g=>!top4.some(t=>t.includes(g.split(":")[0]))).map(g=>"✅ "+g)]:[]),...(late.length?["","*מעבר ליעד:*",...late.map(g=>"🔸 "+g)]:[]),...(trs.length?["","*טריאז׳:* "+trs.join(" / ")]:[]),...(tbs.length?["","*נתיב אוויר מתקדם:* "+tbs.join(" / ")]:[]),...(acc.length?["","*גישה:* "+acc.join(" / ")]:[]),...(pg.length?["","*טיפול בכאב:* "+pg.join(" / ")]:[]),...(perr.length?["","*טעויות בטיפול:*",...perr.map(g=>"⚠️ "+g)]:[]),...(miss.length?["","*חובה שלא בוצע:*",...miss.map(g=>"❌ "+g)]:[]),...(bmiss.length?["","*בונוס שלא בוצע:*",...bmiss.map(g=>"▫️ "+g)]:[]),
     ...((R.evs||[]).length?["","*אירועים:*",...evSum(x,R).map(e=>`${e.ok?"✅":"❌"} ${e.s} – ${e.h}`)]:[]),
     ...(R.notes.length?["","*הערות:*",...R.notes.map(n=>`${fmtT(n.el)} – ${n.t}`)]:[])].join("\n");
   const mi=miss.flatMap(g=>g.replace(/^[^:]*:\s*/,"").split(" · ")).filter(Boolean);SCORE={pct,bD,bA,mi,mA,mD,erl:perr.slice(),er:perr.length,part:(x.part||x.allCas)&&x.scope!=="scene"?{n:x.cas[0].n,t:x.cas[0].t,pct,bD,bA,mA,mD,mi:mi.slice(0,10),er:perr.slice(0,6)}:null};
