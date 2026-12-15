@@ -624,7 +624,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 08:00";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 11:20";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -886,6 +886,7 @@ const PROCS=[
  {id:"cric",n:"קוניוטומיה",lv:"mtb",inj:["j1"],ovr:{spo2:"84",rr:"34"},flag:"tubex",note:"שינוי צורה בפנים – אינטובציה לא תצליח"},
  {id:"drain",n:"נקז חזה",lv:"mtb",inj:["g5","s1"],ovr:{avpu:"U",rr:"6",spo2:"84"},ev:"ppv",note:"יונשם בלחץ חיובי ויתדרדר – זו ההתוויה לנקז"},
  {id:"vol",n:"החזר נפח",lv:"med",inj:["g6","b5","k6","g2"],ovr:{bp:"74/42",rad:"לא נמוש",hr:"142",rr:"28",avpu:"V"},note:"הלם עמוק מדימום – גישה, פלזמה או דם ו-TXA"},
+ {id:"pelv",n:"מקבע אגן",lv:"nm",inj:["k1","b1"],ovr:{bp:"82/50",rad:"חלש",hr:"134"},note:"שבר אגן לא יציב – מקבע אגן בלי לגלגל את הפצוע"},
  {id:"io",n:"EZ-IO",lv:"mtb",inj:["g6","g2","b2"],ovr:{bp:"78/45",rad:"לא נמוש",hr:"140"},flag:"ivx",note:"ורידים קרסו – ניסיונות הווריד ייכשלו"}];
 function applyProcs(){const P=PROCS.filter(p=>(draft.procs||[]).includes(p.id)&&lvOK(p.lv,draft.who));draft.tsince=0;draft.fev=[];
   draft.cas=draft.cas.map((c,i)=>c.alt?mkCas(INJS.find(q=>q.id===c.src),i):c);draft.cas.forEach(c=>{delete c.proc;delete c.pnote;delete c.ivx;delete c.tubex});if(!P.length)return;
@@ -1311,6 +1312,7 @@ function actFx(o,v,x,i){const N=k=>parseInt(o[k],10),S=(k,val)=>{o[k]=String(val
      case"vent":if(!isNaN(N("spo2")))S("spo2",satFail(x,i)?Math.max(70,N("spo2")-3):Math.min(99,N("spo2")+5));break;
      case"drain":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+10));if(N("rr")>20)S("rr",N("rr")-6);if(o.rad==="לא נמוש"){o.rad="חלש";o.bp="98/60";if(N("hr")>110)S("hr",N("hr")-15)}break;
      case"vol":case"plasma":{const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+12}/${+m[2]+8}`;if(N("hr")>100)S("hr",N("hr")-8);if(o.rad==="לא נמוש")o.rad="חלש";break}
+     case"pelv":{const c=(x&&x.cas&&x.cas[i])||{};if(S_PELV.includes(c.src)){const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+8}/${+m[2]+5}`;if(N("hr")>100)S("hr",N("hr")-6)}break}
      case"actiq":case"anal":case"painx":if(N("hr")>90)S("hr",N("hr")-6);break;
      case"cat":case"pack":case"foley":case"press":case"fx":if(N("hr")>100)S("hr",N("hr")-4);break}}
 function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
@@ -1526,7 +1528,7 @@ function triBlock(x){if(x.cas.length<2)return"";const T=RUN.tri||{},done=x.cas.e
   return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">T</b><span>טריאז׳ – סיווג כל הפצועים</span></div>${x.cas.map((c,i)=>{const v=T[i],ok=v&&v[0]===c.tri;
    return `<div class="trr"><span><b>${c.n}.</b> ${esc(c.t)}</span><span class="pch">${TRIO.map(([k,n])=>`<button type="button" class="${v&&v[0]===k?(ok?"on":"on err"):""}" data-tri="${i}" data-tv="${k}">${n}</button>`).join("")}</span>${v&&!ok?`<span class="rsp bad">⚠ סיווג שגוי – הנכון: ${TRI[c.tri]}</span>`:""}</div>`}).join("")}</div>`}
 function frBlock(x){const L=RUN.fr||[];if(!L.length)return"";return `<div class="blk evblk frblk"><div class="bh"><b class="lt">+</b><span>ממצאים מהסריקה – דורשים טיפול</span></div>${L.map((r,n)=>rowHTML(r.t+(x.cas.length>1?` (פצוע ${x.cas[r.ci].n})`:""),"F"+n,x,r.ci,"")).join("")}</div>`}
-let RT={};window.dbgRun=()=>RUN;window.dbgBlocks=()=>{const x=getX();return x?blocksFor(x).flatMap(b=>b.it.map((t,i)=>t+"|"+(b.ks[i]||""))):[]};window.dbgRP=()=>RP;window.dbgSFX=()=>SFX;window.dbgFeed=d=>{FEEDD=d;const el=$("#feed");if(el)el.innerHTML=feedHTML()};window.dbgDraft=()=>draft;
+let RT={};window.dbgRun=()=>RUN;window.dbgEff=i=>effCas(getX(),RUN,i||0);window.dbgBlocks=()=>{const x=getX();return x?blocksFor(x).flatMap(b=>b.it.map((t,i)=>t+"|"+(b.ks[i]||""))):[]};window.dbgRP=()=>RP;window.dbgSFX=()=>SFX;window.dbgFeed=d=>{FEEDD=d;const el=$("#feed");if(el)el.innerHTML=feedHTML()};window.dbgDraft=()=>draft;
 function rowHTML(t,k,x,ci,fw,who){RT[k]={t,ci,who};const v=RUN.ck[k],tr=x.fb!=="rp",vv=tr?rowVit(t,x,k,ci):"",rs=(RUN.rs&&RUN.rs[k])||[];
   const tag=(isBonus(t)?`<b class="bn">בונוס</b>`:"")+(x.scope==="cas"&&SCENE_T.has(t)?`<b class="shr">משותף לכל הפצועים</b>`:"")+(who&&who.length&&x.cas.length>1&&!isBonus(t)?`<b class="rw">${who.map(i=>"פצוע "+x.cas[i].n).join(", ")}</b>`:"");
   return `<label class="ri ${v?"ck":""}"><input type="checkbox" data-ck="${k}" ${v?"checked":""}><span><span class="rt0">${esc(t)}</span>${tag}${vv}${fw||""}${v&&tr&&rs.length?rs.map(q=>`<span class="rsp ${/⚠/.test(q)?"bad":""}">${esc(q)}</span>`).join(""):""}${v&&actOf(t)==="painx"?painUI(x,k):""}${v&&SUBM[actOf(t)]?`<span class="pch"><button type="button" class="${RUN.sm&&RUN.sm[k]?"on":""}" data-sm="${k}">${RUN.sm&&RUN.sm[k]?"✓ ":""}${esc(subLab(actOf(t)))}${actOf(t)==="cat"?` <b class="bn">בונוס</b>`:""}</button></span>`:""}${v&&actOf(t)==="vol"?volUI(x,k):""}${v&&DOSEA[actOf(t)]?doseUI(k,DOSEA[actOf(t)](x,ci)):""}${v&&IVROW.test(t)?ivUI(x,k):""}${v&&TUBEROW.test(t)?tubeUI(x,k):""}</span>${v?`<small>${fmtT(v)}</small>`:""}</label>`}
