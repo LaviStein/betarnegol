@@ -642,7 +642,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:55";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:56";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1185,7 +1185,7 @@ function startRun(t0){if(typeof t0!=="number")t0=0;const x=getX();setDiff(x);con
 const casWorse=(c,i)=>c.tri==="u"&&!firstTx(getX(),RUN,i)&&rNow()>WORSE_AT;
 function worseVit(c){const n=x=>parseInt(x,10),bp=/(\d+)\/(\d+)/.exec(c.bp||"");
   return {...c,hr:isNaN(n(c.hr))?c.hr:String(n(c.hr)+20),rr:isNaN(n(c.rr))?c.rr:String(n(c.rr)+6),bp:bp?`${+bp[1]-20}/${+bp[2]-15}`:c.bp,rad:c.rad==="חזק"?"חלש":"לא נמוש",spo2:"—",avpu:{A:"V",V:"P",P:"U",U:"U"}[c.avpu]||c.avpu}}
-function evClock(x){{const raw=rawX();if(raw&&raw.mev&&raw.mev.length&&mceOf(raw)){const now=Math.round(elapsed(RM())),M=raw.mev.slice().sort((p,q)=>hosAt(p)-hosAt(q));return `<div class="mevt">${M.map((m,j)=>{const l=mevAt(m)-now;return `<p class="r${Math.min(j,2)} ${l<=0?"ok":""}"><i></i><em>${esc(m.n)}</em><b>${l<=0?"הגיע":fmtT(l)}</b><small>${m.k==="tanatz"?"🚑":"🚁"}${txMin(m)}′</small></p>`}).join("")}</div>`}}if(!x.evac)return"";const e=x.evac,t=rNow(),out=[];
+function evClock(x){{const raw=rawX();if(raw&&raw.mev&&raw.mev.length&&mceOf(raw)){const now=Math.round(elapsed(RM())),M=raw.mev.slice().sort((p,q)=>hosAt(p)-hosAt(q));return `<div class="mevt">${M.map((m,j)=>{const l=mevAt(m)-now;return `<p class="r${Math.min(j,2)} ${l<=0?"ok":""}"><i></i><em>${esc(m.n)}</em><b>${l<=0?"הגיע":fmtT(l)}</b><small>לבי״ח ${txMin(m)}′</small></p>`}).join("")}</div>`}}if(!x.evac)return"";const e=x.evac,t=rNow(),out=[];
   const one=(lab,m)=>{const left=m*60-t;out.push(`<span class="${left<=0?"arr":""}"><i>${lab}</i>${left<=0?"הגיע":fmtT(left)}</span>`)};
   if(e.ground)one("טנ״צ",trainMin(e.ground));one("מסוק",trainMin(e.heli));return out.join("")}
 function shareCk(t,v){const me=TABI,raw=rawX();if(!raw)return;raw.cas.forEach((_,i)=>{if(i===me)return;inTab(i,q=>{blocksFor(q).forEach((b,bi)=>b.it.forEach((tt,ii)=>{if(tt!==t)return;const k=bi+"-"+ii;if(v)RUN.ck[k]=v;else{delete RUN.ck[k];if(RUN.rs)delete RUN.rs[k]}}))})})}
@@ -1205,7 +1205,7 @@ const genMev=()=>MEVT.map(([k,n,[a,b],cap,[c,d]])=>({k,n,eta:rndI(a,b),cap,tx:rn
 const mevTx=m=>m.tx||({tanatz:28,yanshuf:13,yasur:15}[m.k]||15);
 const txMin=m=>Math.max(.5,Math.round(mevTx(m)*SCALE*2)/2);
 const hosAt=m=>mevAt(m)+Math.round(txMin(m)*60);
-function mevCards(raw){const M=(raw.mev||[]).slice().sort((p,q)=>hosAt(p)-hosAt(q)),E=RM().evx||{},now=Math.round(elapsed(RM()));return M.map((m,j)=>{const used=raw.cas.filter(c=>E[c.n]&&E[c.n].k===m.k),left=mevAt(m)-now,hl=hosAt(m)-now;return `<div class="mevc mr${Math.min(j,2)}"><em class="mevn">🏥 ${["ראשון","שני","שלישי","רביעי","חמישי"][j]||j+1} לבי״ח</em><b>${esc(m.n)}</b><span class="${left<=0?"arr":""}">${left<=0?"הגיע":"מגיע "+fmtT(left)}</span><span class="hos"><small>${m.k==="tanatz"?"נסיעה":"טיסה"} לבי״ח</small>${txMin(m)} דק׳</span><small>${used.length}/${m.cap} פצועים</small><div class="mevl">${used.map(c=>`<i>${ccpOf(raw,c.n)?"נ"+esc(ccpOf(raw,c.n)):"#"+c.n}</i>`).join("")}</div></div>`}).join("")}
+function mevCards(raw){const M=(raw.mev||[]).slice().sort((p,q)=>hosAt(p)-hosAt(q)),E=RM().evx||{},now=Math.round(elapsed(RM()));return M.map((m,j)=>{const used=raw.cas.filter(c=>E[c.n]&&E[c.n].k===m.k),left=mevAt(m)-now,hl=hosAt(m)-now;return `<div class="mevc mr${Math.min(j,2)}"><em class="mevn">${["ראשון","שני","שלישי","רביעי","חמישי"][j]||j+1} לבי״ח</em><b>${esc(m.n)}</b><span class="${left<=0?"arr":""}">${left<=0?"הגיע":"מגיע "+fmtT(left)}</span><span class="hos"><small>${m.k==="tanatz"?"נסיעה":"טיסה"} לבי״ח</small>${txMin(m)} דק׳</span><small>${used.length}/${m.cap} פצועים</small><div class="mevl">${used.map(c=>`<i>${ccpOf(raw,c.n)?"נ"+esc(ccpOf(raw,c.n)):"#"+c.n}</i>`).join("")}</div></div>`}).join("")}
 const mevAt=m=>Math.round(m.eta*60*SCALE);
 const URG={u:"דחוף לפינוי",n:"לא דחוף",w:"ממתין",d:"חלל"};
 const joinHe=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ו"+(/^\d/.test(a[a.length-1])?"-":"")+a[a.length-1];
