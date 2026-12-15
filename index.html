@@ -81,6 +81,7 @@ main{padding-block:20px 130px}
 .gch{width:34px;height:34px;border-radius:10px;border:0;background:var(--tc,#555);color:#fff;font:900 15px Heebo;cursor:pointer}.gch.tri-u{--tc:light-dark(#b4232a,#d9545b)}.gch.tri-n{--tc:light-dark(#a68511,#c9a634)}.gch.tri-w{--tc:#666}.gch.tri-d{--tc:#333}
 .gpa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.evch.me{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 
+.swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
 .tb2{flex:none;position:relative;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font:700 14px Heebo;cursor:pointer;max-width:190px}
 .tb2 .tn,.tovr .tn{flex:none;width:23px;height:23px;border-radius:7px;background:var(--tc,#555);color:#fff;display:grid;place-items:center;font:900 13px Heebo}.tb2 .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb2 small{font:700 11.5px Heebo;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -635,7 +636,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 12:53";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 12:57";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1132,6 +1133,10 @@ function subRun(M,i,o){M.sub=M.sub||[];if(!M.sub[i])M.sub[i]={ck:{},tx:{},rs:{},
 const tabX=(x,i)=>i<0?{...x,scope:"scene"}:{...x,scope:"cas",cas:[x.cas[i]],fullCas:x.cas,tci:i,fev:(x.fev||[]).filter(f=>f.ci===i).map(f=>({...f,ci:0}))};
 const rawX=()=>baseX();
 function inTab(i,fn){const s0=TABI,r0=RUN;TABI=i;RUN=i<0?RUNM:subRun(RUNM,i);try{return fn(getX())}finally{TABI=s0;RUN=r0}}
+let SW0=null;
+function swGo(d){const bs=[...document.querySelectorAll("#tabs2 [data-tabi]")];if(bs.length<2)return false;const k=bs.findIndex(b=>+b.dataset.tabi===TABI),n=k+d;if(k<0||n<0||n>=bs.length)return false;bs[n].click();const a=$("#app");if(a&&a.animate)a.animate([{transform:`translateX(${d>0?-40:40}px)`,opacity:.4},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.8,.3,1)"});const on=$("#tabs2 .tb2.on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});try{localStorage.setItem("drills_swh","1")}catch(e){}return true}
+document.addEventListener("touchstart",e=>{SW0=null;if(scr!=="run"||!$("#tabs2")||e.touches.length>1)return;const t=e.target;if(t.closest&&t.closest(".tabs2,input,textarea,select,.sheet,#lvsheet,.modal"))return;SW0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchend",e=>{const a=SW0;SW0=null;if(!a||scr!=="run")return;const p=e.changedTouches[0],dx=p.clientX-a.x,dy=p.clientY-a.y;if(Math.abs(dx)<70||Math.abs(dx)<2.2*Math.abs(dy)||Date.now()-a.t>700)return;swGo(dx>0?1:-1)},{passive:true});
 function setTab(i){if(TABI!=null)TSCR[TABI]=scrollY;TABI=i;RUN=i<0?RUNM:subRun(RUNM,i)}
 /* חלוקה לממשבים: ga[i] = מספר הממשב של פצוע i (0 = המדריך) */
 function gaOf(x){const N=x.cas.length;if(!x.ga&&!x.ng){const m=Math.min(x.mine||0,N-1);let k=1;return x.cas.map((_,i)=>i===m?0:k++)}
@@ -1163,7 +1168,7 @@ function tabBar(){const raw=rawX();if(!raw||!raw.tabs||!RUNM)return"";const cur=
   const one=i=>inTab(i,x=>{const [d,t]=tabProg(x),al=i>=0?(casWorse(x.cas[0],0)||evOpenN(x,RUN)>0):evOpenN(x,RUN)>0;const c=i>=0?raw.cas[i]:null;
     return `<button type="button" class="tb2 ${cur===i?"on":""} ${c?"tri-"+c.tri:"tsc"}" data-tabi="${i}">${al?'<i class="tal"></i>':""}<span class="tn">${c?c.n:"⚑"}</span><span class="tt">${c?(ccpOf(raw,c.n)?`נאפ״ל ${esc(ccpOf(raw,c.n))} · `:"")+esc(c.t.split(" – ")[0]):"זירה"}</span><small>${d}/${t}</small></button>`});
   const mine=raw.mcl?myCl(raw):null,idx=raw.cas.map((_,i)=>i).filter(i=>!mine||mine.has(raw.cas[i].n));if(raw.mcl&&!idx.length)return "";
-  return `<div class="tabs2" id="tabs2">${[-1,...idx].map(one).join("")}</div>`}
+  let hint=false;try{hint=!localStorage.getItem("drills_swh")}catch(e){}return `<div class="tabs2" id="tabs2">${[-1,...idx].map(one).join("")}</div>${hint?`<p class="swh">👆 החליקו ימינה/שמאלה כדי לעבור בין הפצועים</p>`:""}`}
 const TRO={u:0,n:1,w:2,d:3};const RM=()=>RUNM||(RUN&&RUN.__main)||RUN;
 const MEVT=[["tanatz","טנ״צ",[8,12],2],["yanshuf","ינשוף",[10,15],2],["yasur","יסעור",[15,20],4]];
 const genMev=()=>MEVT.map(([k,n,[a,b],cap])=>({k,n,eta:a+Math.floor(Math.random()*(b-a+1)),cap}));
