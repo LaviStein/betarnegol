@@ -85,7 +85,7 @@ main{padding-block:20px 130px}
 .nmi{width:100%;margin:6px 0 2px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--fg);font:500 15px Heebo}.nmi:focus{outline:none;border-style:solid;border-color:var(--fg)}
 .cnm{color:var(--acc,#c0392b)}
 .rbar{box-shadow:0 0 0 9px var(--bg),0 -40px 0 9px var(--bg),0 4px 18px rgba(0,0,0,.06)!important}.tabs2{box-shadow:0 -14px 0 var(--bg)}
-.mevt{display:flex;flex-direction:column;gap:1px;line-height:1.15}.mevt p{margin:0;display:flex;align-items:center;gap:5px;font:700 12.5px Heebo;white-space:nowrap}.mevt i{width:9px;height:9px;border-radius:50%;flex:none;background:#94a3b8}.mevt .r0 i{background:#22c55e}.mevt .r1 i{background:#f59e0b}.mevt em{font-style:normal;min-width:38px}.mevt b{font-variant-numeric:tabular-nums;color:var(--red)}.mevt .ok b{color:var(--ok)}.rbm:has(.mevt){flex-wrap:nowrap;gap:8px}.rbm:has(.mevt) .rt{font-size:clamp(26px,8vw,40px)}.mevt p{font-size:12px;gap:4px}.mevt em{min-width:34px}.mevt small{font:600 11px Heebo;color:var(--mut);white-space:nowrap}
+.mevt{display:flex;flex-direction:column;gap:1px;line-height:1.15}.mevt p{margin:0;display:flex;align-items:center;gap:5px;font:700 12.5px Heebo;white-space:nowrap}.mevt i{width:9px;height:9px;border-radius:50%;flex:none;background:#94a3b8}.mevt .r0 i{background:#22c55e}.mevt .r1 i{background:#f59e0b}.mevt em{font-style:normal}.mevt b{font-variant-numeric:tabular-nums;color:var(--red)}.mevt .ok b{color:var(--ok)}.rbm:has(.mevt){flex-wrap:nowrap;gap:8px}.rbm:has(.mevt) .rt{font-size:clamp(26px,8vw,40px)}.mevt p{font-size:12px;gap:5px}.mevt small{font:600 11px Heebo;color:var(--mut);white-space:nowrap}
 .swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2 .tb2{transition:background-color .2s,color .2s,border-color .2s}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
@@ -642,7 +642,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:56";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 13:57";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
