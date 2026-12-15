@@ -88,6 +88,7 @@ main{padding-block:20px 130px}
 .mevt{display:flex;flex-direction:column;gap:1px;line-height:1.15}.mevt p{margin:0;display:flex;align-items:center;gap:5px;font:700 12.5px Heebo;white-space:nowrap}.mevt i{width:9px;height:9px;border-radius:50%;flex:none;background:#94a3b8}.mevt .r0 i{background:#22c55e}.mevt .r1 i{background:#f59e0b}.mevt em{font-style:normal}.mevt b{font-variant-numeric:tabular-nums;color:var(--red)}.mevt .ok b{color:var(--ok)}.rbm:has(.mevt){flex-wrap:nowrap;gap:8px}.rbm:has(.mevt) .rt{font-size:clamp(26px,8vw,40px)}.mevt p{font-size:12px;gap:5px}.mevt small{font:600 11px Heebo;color:var(--mut);white-space:nowrap}
 .unb{margin:4px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.unb>b{display:block;font:800 14.5px Heebo;margin-bottom:6px}.unr{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line)}.unr i{font-style:normal;font:800 13px Heebo;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.unr:nth-of-type(1) i{background:#22c55e;color:#fff}.unr span{flex:1;font-weight:700}.unr em{font-style:normal;font:800 14px Heebo;font-variant-numeric:tabular-nums}.unr.me span{color:var(--red)}.unch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.unc{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:5px 11px;font:700 13px Heebo;cursor:pointer}.uncard{margin:14px 0 4px;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}.uncard>b{font:800 16px Heebo}.uncb{display:flex;gap:8px;margin-top:10px}.uncard .unin{width:100%;box-sizing:border-box}
 #feed{width:100%;max-width:100%;min-width:0}
+.scq input{width:100%;box-sizing:border-box;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15.5px Heebo}.scq input:focus{outline:none;border-color:var(--ink)}.szs{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 12px;padding:0 16px;scrollbar-width:none}.szs::-webkit-scrollbar{display:none}.szc{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font:700 13.5px Heebo;cursor:pointer}.szc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.scct{font-style:normal;font-weight:700;color:var(--ink)}.scdone{font-style:normal;font-weight:800;color:var(--ok);white-space:nowrap}
 .swh{margin:2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
 .tabs2 .tb2{transition:background-color .2s,color .2s,border-color .2s}
 .tabs2{position:sticky;top:calc(var(--rbh,0px) + 2px);z-index:3;display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
@@ -640,11 +641,40 @@ const SCN=[
 ["e3","env","הרעלת פחמן חד-חמצני","תנור חימום במבנה סגור","leb syr ayosh","2–4"],
 ["e4","env","עשן ואבק במנהרה","לוחמים נחשפים לעשן בתוך מנהרה","gaza","2–4"],
 ["e5","env","שאיפת עשן משריפה במוצב","שריפה בחדר מגורים","leb syr","2–4"],
-["e6","env","הכשת נחש בשטח","הכשה ביד בזמן תצפית","syr ayosh","1"]];
+["e6","env","הכשת נחש בשטח","הכשה ביד בזמן תצפית","syr ayosh","1"],
+["s23","fire","לוחם נפגע מירי בצוואר בעמדה","ירי בודד מכיוון לא מזוהה, הלוחם נפל בתוך העמדה","gaza leb ayosh syr","1"],
+["s24","blast","רחפן נפץ על לוחם בתצפית","הרחפן התפוצץ מעל הלוחם בעמדת התצפית","leb gaza syr","1"],
+["s25","vehicle","לוחם נמחץ תחת זחל טנק","טנק נסוג בחניון ופגע בלוחם שעמד מאחוריו","gaza leb syr","1"],
+["s26","accident","לוחם נפל לבור בסריקת לילה","נפילה לבור לא מסומן בזמן תנועה בלי תאורה","gaza leb syr ayosh","1"],
+["f9","fire","ירי על כוח החילוץ","הכוח ניגש לחלץ פצוע ונתקל בירי נוסף","gaza leb syr","2–4"],
+["f10","fire","היתקלות בכניסה לכפר בלילה","מגע מטווח קצר בפאתי כפר, הכוח מתפצל","leb syr","1–4"],
+["f11","fire","ירי על כוח הנדסה בפריצת ציר","ירי לעבר דחפור וכוח האבטחה שלו","gaza leb","1–3"],
+["f12","fire","ירי מרכב חולף על מחסום","רכב חולף יורה צרור לעבר הלוחמים במחסום","ayosh","1–3"],
+["b12","blast","טיל נ״ט על עמדת מוצב","טיל פוגע בעמדה הקדמית של המוצב","leb syr","2–5"],
+["b13","blast","רחפן נפץ על טנק בחניה","רחפן מתפוצץ על טנק פתוח בזמן התארגנות","gaza leb","2–4"],
+["b14","blast","מטען על כוח רגלי בסמטה","מטען מופעל על כוח בתנועה בסמטה צרה","gaza ayosh","2–5"],
+["b15","blast","פיצוץ פיר ממולכד","הפיר מתפוצץ ומבנה סמוך קורס חלקית","gaza","2–6"],
+["t8","terror","פיגוע ירי על אוטובוס","מחבל יורה על אוטובוס בכביש, לוחמים ואזרחים פצועים","ayosh","3–8"],
+["t9","terror","פיגוע דריסה ודקירה","רכב פוגע בלוחמים והמחבל יוצא ודוקר","ayosh","2–4"],
+["t10","terror","פיגוע התאבדות בתחנה","מחבל מפעיל מטען בתחנת טרמפים","ayosh","4–10"],
+["t11","terror","חדירת מחבלים לעוטף","ירי ומטענים על יישוב וכוח כוננות","gaza","3–8"],
+["v7","vehicle","נמר עולה על מטען","פיצוץ מתחת לנמר בציר, הלוחמים בתא נפגעו","gaza leb syr","2–6"],
+["v8","vehicle","רכב צבאי נופל לוואדי","רכב מחליק מהציר ומתגלגל לערוץ","leb syr ayosh","2–5"],
+["v9","vehicle","טנק מתהפך לתעלה","טנק בנסיעת לילה נופל לתעלה","gaza leb syr","2–4"],
+["v10","vehicle","משאית לוחמים מתהפכת","משאית שמובילה לוחמים מתהפכת בפנייה","gaza leb ayosh syr","4–10"],
+["a11","accident","קריסת קיר בזמן סריקה","קיר פגוע קורס על לוחמים בתוך מבנה","gaza leb","1–4"],
+["a12","accident","פליטה בתוך רכב בנסיעה","כדור נפלט בתוך האמר בזמן נסיעה","gaza leb ayosh syr","1–2"],
+["a13","accident","פגיעת רסיס בתרגיל ירי","רסיס מירי חי פוגע בלוחם במטווח","ayosh syr","1–2"],
+["e7","env","שריפת קוצים סביב הכוח","אש מתפשטת לעבר כוח שממוקם בשטח פתוח","syr ayosh leb","2–4"],
+["e8","env","שאיפת עשן מרימון במבנה סגור","רימון עשן נזרק לחדר סגור עם לוחמים","gaza ayosh","2–4"],
+["e9","env","לוחם מתעלף בשמירה ביום חם","עמידה ממושכת בשמש בלי שתייה","gaza ayosh syr","1"],
+["m1","blast","פגיעת רקטה בחדר אוכל","רקטה פוגעת במבנה בזמן ארוחה, נפגעים רבים","leb gaza syr","5–10"],
+["m2","blast","מטח פצמ״רים על אזור כינוס","כמה נפילות ברצף על כוח בהתארגנות","gaza leb syr","5–10"],
+["m3","fire","מארב לשיירה","ירי ומטען על שיירת רכבים בציר","leb syr gaza","5–10"]];
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 14:18";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="15.12 14:59";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -907,7 +937,7 @@ const INJ=[
 const INJS=INJ.map(r=>({id:r[0],t:r[1],tags:r[2].split(" "),tri:r[3],see:r[4],hr:r[5],rad:r[6],rr:r[7],bp:r[8],spo2:r[9],avpu:r[10],dyn:r[11],tx:r[12]}));
 const TRI={u:"דחוף",n:"לא דחוף",w:"ממתין",d:"חלל"};
 const SC_TAGS={fire:["gsw"],blast:["blast"],terror:["gsw"],vehicle:["blunt","crush"],accident:["gsw"],env:["smoke"]};
-const SC_OVR={s10:["blast"],s12:["stab"],s14:["stonehead"],s15:["blunt"],s16:["legcrush"],s18:["fallback"],s19:["stab"],s20:["burn"],s21:["heat"],s22:["hypo"],t2:["blunt"],t3:["stab"],t5:["blunt"],t7:["crush","blunt"],a4:["blast"],a5:["blunt"],a6:["blunt"],a7:["blunt"],a8:["burn"],a9:["elec"],a10:["stab"],e1:["heat"],e2:["hypo"],e3:["co"],e4:["smoke"],e5:["smoke","burn"],e6:["snake"],b3:["blast","burn"]};
+const SC_OVR={s25:["crush","legcrush"],s26:["fallback","blunt"],b15:["blast","crush"],t9:["blunt","stab"],t10:["blast"],t11:["gsw","blast"],v7:["blast","blunt"],v8:["blunt","crush"],v9:["crush","blunt"],v10:["blunt","crush","fallback"],a11:["crush","blunt"],a13:["blast"],e7:["burn","smoke"],e8:["smoke","co"],e9:["heat"],m1:["blast","crush","blunt"],m2:["blast"],m3:["gsw","blast"],b12:["blast","burn"],b13:["blast","burn"],s10:["blast"],s12:["stab"],s14:["stonehead"],s15:["blunt"],s16:["legcrush"],s18:["fallback"],s19:["stab"],s20:["burn"],s21:["heat"],s22:["hypo"],t2:["blunt"],t3:["stab"],t5:["blunt"],t7:["crush","blunt"],a4:["blast"],a5:["blunt"],a6:["blunt"],a7:["blunt"],a8:["burn"],a9:["elec"],a10:["stab"],e1:["heat"],e2:["hypo"],e3:["co"],e4:["smoke"],e5:["smoke","burn"],e6:["snake"],b3:["blast","burn"]};
 const scTags=id=>{const s=SCN.find(x=>x[0]===id);return SC_OVR[id]||(s?SC_TAGS[s[1]]:["gsw"])};
 const scRange=id=>{const s=SCN.find(x=>x[0]===id);const m=(s?s[5]:"1").split("–").map(Number);return [m[0],m[1]||m[0]]};
 const mkCas=(inj,i)=>({n:i+1,src:inj.id,t:inj.t,tri:inj.tri,see:inj.see,hr:inj.hr,rad:inj.rad,rr:inj.rr,bp:inj.bp,spo2:inj.spo2,avpu:inj.avpu,dyn:inj.dyn});
@@ -945,7 +975,7 @@ function procsHTML(x){const L=PROCS.filter(p=>lvOK(p.lv,x.who)),sel=(x.procs||[]
 function genCas(n){const tags=scTags(draft.scen),out=[];
   for(let i=0;i<n;i++){let inj;
     if(n>=4&&i===n-1&&Math.random()<.5)inj=INJS.find(x=>x.id==="a1");
-    else if(n>=6&&i===n-2&&Math.random()<.5)inj=INJS.find(x=>x.id===(Math.random()<.5?"w1":"d1"));
+    else if(n>=6&&i===n-2&&Math.random()<.5){const wd=Math.random()<.5?"w1":"d1";inj=INJS.find(x=>x.id===wd)}
     else inj=pickInj(tags,out.map(c=>c.src),i<Math.max(1,Math.round(n*.4))?"u":"n");
     out.push(mkCas(inj,i))}
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
@@ -1665,7 +1695,7 @@ function triBlock(x){if(x.cas.length<2)return"";const T=RUN.tri||{},done=x.cas.e
   return `<div class="blk ${done?"done":""}"><div class="bh"><b class="lt">T</b><span>טריאז׳ – סיווג כל הפצועים</span></div>${x.cas.map((c,i)=>{const v=T[i],ok=v&&v[0]===c.tri;
    return `<div class="trr"><span><b>${c.n}.</b> ${esc(c.t)}</span><span class="pch">${TRIO.map(([k,n])=>`<button type="button" class="${v&&v[0]===k?(ok?"on":"on err"):""}" data-tri="${i}" data-tv="${k}">${n}</button>`).join("")}</span>${v&&!ok?`<span class="rsp bad">⚠ סיווג שגוי – הנכון: ${TRI[c.tri]}</span>`:""}</div>`}).join("")}</div>`}
 function frBlock(x){const L=RUN.fr||[];if(!L.length)return"";return `<div class="blk evblk frblk"><div class="bh"><b class="lt">+</b><span>ממצאים מהסריקה – דורשים טיפול</span></div>${L.map((r,n)=>rowHTML(r.t+(x.cas.length>1?` (פצוע ${x.cas[r.ci].n})`:""),"F"+n,x,r.ci,"")).join("")}</div>`}
-let RT={};window.dbgRun=()=>RUN;window.dbgEff=i=>effCas(getX(),RUN,i||0);window.dbgBlocks=()=>{const x=getX();return x?blocksFor(x).flatMap(b=>b.it.map((t,i)=>t+"|"+(b.ks[i]||""))):[]};window.dbgRP=()=>RP;window.dbgSFX=()=>SFX;window.dbgFeed=d=>{FEEDD=d;const el=$("#feed");if(el)el.innerHTML=feedHTML()};window.dbgDraft=()=>draft;
+let RT={};window.dbgRun=()=>RUN;window.dbgEff=i=>effCas(getX(),RUN,i||0);window.dbgBlocks=()=>{const x=getX();return x?blocksFor(x).flatMap(b=>b.it.map((t,i)=>t+"|"+(b.ks[i]||""))):[]};window.dbgRP=()=>RP;window.dbgSFX=()=>SFX;window.dbgFeed=d=>{FEEDD=d;const el=$("#feed");if(el)el.innerHTML=feedHTML()};window.dbgDraft=()=>draft;window.dbgScOne=(id,n)=>{draft.scen=id;try{genCas(n);return "ok"}catch(e){return e.stack.slice(0,600)}};window.dbgScAll=()=>{const bad=[],d0=draft.scen;for(const x of SCN){draft.scen=x[0];try{const c=genCas(scRange(x[0])[1]);if(!c.every(q=>q&&q.t))bad.push(x[0])}catch(e){bad.push(x[0]+":"+e.message)}}draft.scen=d0;return "bad:"+bad.join(",")+" total:"+SCN.length};
 function rowHTML(t,k,x,ci,fw,who){RT[k]={t,ci,who};const v=RUN.ck[k],tr=x.fb!=="rp",vv=tr?rowVit(t,x,k,ci):"",rs=(RUN.rs&&RUN.rs[k])||[];
   const tag=(isBonus(t)?`<b class="bn">בונוס</b>`:"")+(x.scope==="cas"&&SCENE_T.has(t)?`<b class="shr">משותף לכל הפצועים</b>`:"")+(who&&who.length&&x.cas.length>1&&!isBonus(t)?`<b class="rw">${who.map(i=>"פצוע "+x.cas[i].n).join(", ")}</b>`:"");
   return `<label class="ri ${v?"ck":""}"><input type="checkbox" data-ck="${k}" ${v?"checked":""}><span><span class="rt0">${esc(t)}</span>${tag}${vv}${fw||""}${v&&tr&&rs.length?rs.map(q=>`<span class="rsp ${/⚠/.test(q)?"bad":""}">${esc(q)}</span>`).join(""):""}${v&&actOf(t)==="painx"?painUI(x,k):""}${v&&SUBM[actOf(t)]?`<span class="pch"><button type="button" class="${RUN.sm&&RUN.sm[k]?"on":""}" data-sm="${k}">${RUN.sm&&RUN.sm[k]?"✓ ":""}${esc(subLab(actOf(t)))}${actOf(t)==="cat"?` <b class="bn">בונוס</b>`:""}</button></span>`:""}${v&&actOf(t)==="vol"?volUI(x,k):""}${v&&DOSEA[actOf(t)]?doseUI(k,DOSEA[actOf(t)](x,ci)):""}${v&&IVROW.test(t)?ivUI(x,k):""}${v&&TUBEROW.test(t)?tubeUI(x,k):""}</span>${v?`<small>${fmtT(v)}</small>`:""}</label>`}
@@ -1843,6 +1873,17 @@ const SCREENS={home:{t:"בתרנגול",s:"תרגולי טראומה לפי הס
 const lvlHTML=(L,pre)=>(L.secs||[[null,L.l]]).map(([h,l],k)=>`<div class="lvl"><h3>${L.t}${h?" – "+h:""}${pre&&k===0&&!h?" – מה יידרש":""}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 const scOf=x=>SCN.find(s=>s[0]===x.scen);
 /* תדריך פתיחה – מה שהצוות יודע לפני שהשעון רץ */
+const SCIC={fire:"🎯",blast:"💥",terror:"🚨",vehicle:"🚗",accident:"⚠️",env:"🔥"};
+const scSz=x=>{const [a,b]=scRange(x[0]);return {one:b===1,s:a<=4&&b>=2,m:b>=5}};
+function scPrac(){const M={};try{load().forEach(r=>{if(r.scen&&r.status==="done"&&!r.part)M[r.scen]=(M[r.scen]||0)+1})}catch(e){}return M}
+function scFilt(){const L=draft.loc,sz=draft.sz||"all",q=(draft.q||"").trim(),P=scPrac();return SCN.filter(x=>x[4].split(" ").includes(L)).filter(x=>{const z=scSz(x);return sz==="all"||(sz==="1"&&z.one)||(sz==="s"&&z.s)||(sz==="m"&&z.m)||(sz==="new"&&!P[x[0]])}).filter(x=>!q||q.split(/\s+/).every(w=>(x[2]+" "+x[3]+" "+CATS[x[1]]).includes(w)))}
+function scRow(x,P,showCat){const on=draft.scen===x[0],n=P[x[0]]||0;return `<button class="srow2 ${on?"on":""}" data-scen="${x[0]}"><span class="rd"></span><b>${esc(x[2])}</b><em>${x[5]==="1"?"פצוע בודד":x[5]+" פצועים"}</em><p>${showCat?`<i class="scct">${SCIC[x[1]]||""} ${esc(CATS[x[1]])}</i> `:""}${esc(x[3])}${n?` <i class="scdone">✓ תורגל${n>1?" ×"+n:""}</i>`:""}</p></button>`}
+function scBody(){const P=scPrac(),cat=draft.cat&&draft.cat!=="all"?draft.cat:null,q=(draft.q||"").trim(),sz=draft.sz||"all",F=scFilt();
+  if(!cat&&!q){const tiles=Object.entries(CATS).map(([k,v])=>{const n=F.filter(x=>x[1]===k).length;return n?`<button class="tile" data-cat="${k}"><i>${SCIC[k]||"•"}</i><b>${esc(v)}</b><small>${n} תרחישים</small></button>`:""}).join("");
+    return F.length?`<div class="tiles">${tiles}<button class="tile alt" id="rand"><i>🎲</i><b>תרחיש אקראי</b><small>${Object.keys(P).length?"עדיפות למה שלא תרגלתם":"האתר יבחר"}</small></button></div>`:`<p class="note" style="margin-top:12px">אין תרחישים שמתאימים לסינון בגזרה הזו.</p>`}
+  const list=cat?F.filter(x=>x[1]===cat):F;
+  return `${cat?`<button class="scback" data-cat="all">→ חזרה לכל הקטגוריות</button><p class="lab" style="margin-top:6px">${SCIC[cat]||""} ${esc(CATS[cat])}</p>`:`<p class="lab" style="margin-top:12px">${list.length} תרחישים</p>`}
+   ${list.length?`<div class="srows">${list.map(x=>scRow(x,P,!cat)).join("")}</div>`:`<p class="note">לא נמצא תרחיש. נסו מילה אחרת${sz!=="all"?" או ״הכל״":""}.</p>`}`}
 const CATHINT={fire:"הכוח עדיין במגע – נכנסים לטיפול רק כשהזירה מאובטחת.",blast:"ייתכנו מטענים נוספים – מבצעים סריקות ונכנסים בציר בטוח.",terror:"המחבל נוטרל, הזירה בתהליך אבטחה.",vehicle:"ייתכן שיש לכודים ברכב – היערכו לחילוץ.",accident:"אירוע בטיחות, הזירה בטוחה.",env:"אין איום בזירה."};
 const MECH=[[/נ״ט|טיל נ/,"טיל נ״ט"],[/רחפן|כטב״ם/,"רחפן נפץ"],[/פצמ״ר|תלול|רקטה/,"ירי תלול מסלול"],[/קריסת מבנה|הריסות/,"קריסת מבנה"],[/מוקש/,"מוקש"],[/רימון/,"רימון"],[/מטען|ממולכד|פיצוץ/,"מטען"],[/צלף|צלפ/,"ירי צלפים"],[/דקירה|דוקר/,"דקירה"],[/להב|חתך/,"חתך מלהב"],[/דריסה|רכב פוגע/,"דריסה"],[/התהפכות|תאונה|התנגשות/,"תאונת רכב"],[/נמחצ|מעיכה/,"מעיכה"],[/פליטה|פליטת/,"פליטת כדור"],[/נפילה|נפל/,"נפילה"],[/התחשמלות/,"התחשמלות"],[/פחמן חד/,"הרעלת פחמן חד-חמצני"],[/עשן|אבק/,"שאיפת עשן"],[/נחש/,"הכשת נחש"],[/כוויה|התלקחות|שריפה/,"כוויה"],[/אבן|אבנים/,"יידוי אבנים"],[/חום|מסע/,"מכת חום"],[/רטוב|קור|חורף|היפותרמיה/,"היפותרמיה"],[/ירי|אש|היתקלות|מארב|יורה|הסתערות|חטיפה|מחבלים/,"ירי מנשק קל"]];
 const mechOf=sc=>{const t=(sc[2]||"")+" "+(sc[3]||"");const m=MECH.find(([r])=>r.test(t));return m?m[1]:""};
@@ -1893,13 +1934,10 @@ const VIEW={
   const list=SCN.filter(x=>(!L||x[4].split(" ").includes(L))&&(cat==="all"||x[1]===cat||(cat==="one"&&x[5]==="1"))&&(!q||(x[2]+" "+x[3]).includes(q)));
   return `<p class="lab">גזרה</p><div class="segs">${Object.entries(LOC).map(([k,v])=>`<button class="seg ${L===k?"on":""}" data-loc="${k}">${v.n}</button>`).join("")}</div>
   ${L?`<p class="evl1">🚁 פינוי: ${esc(rngTxt(LOC[L]))} <small>· נקבע אקראית בכל תרגול</small></p>`:`<p class="note">בחרו גזרה כדי לראות את התרחישים שלה ואת אפשרויות הפינוי.</p>`}
-  ${L?(()=>{const IC={fire:"🎯",blast:"💥",terror:"🚨",vehicle:"🚗",accident:"⚠️",env:"🔥"},inL=SCN.filter(x=>x[4].split(" ").includes(L)),cat=draft.cat&&draft.cat!=="all"?draft.cat:null,cur=SCN.find(x=>x[0]===draft.scen);
-   const pick=cur?`<div class="scpick"><span>נבחר</span><b>${esc(cur[2])}</b><small>${cur[5]==="1"?"פצוע בודד":cur[5]+" פצועים"}</small></div>`:"";
-   if(!cat)return `<p class="lab" style="margin-top:18px">תרחיש</p>${pick}<div class="tiles">${Object.entries(CATS).map(([k,v])=>{const n=inL.filter(x=>x[1]===k).length;return n?`<button class="tile" data-cat="${k}"><i>${IC[k]||"•"}</i><b>${esc(v)}</b><small>${n} תרחישים</small></button>`:""}).join("")}
-     <button class="tile" data-cat="one"><i>👤</i><b>פצוע בודד</b><small>${inL.filter(x=>x[5]==="1").length} תרחישים</small></button><button class="tile alt" id="rand"><i>🎲</i><b>תרחיש אקראי</b><small>האתר יבחר</small></button></div>`;
-   const list=inL.filter(x=>cat==="one"?x[5]==="1":x[1]===cat);
-   return `<button class="scback" data-cat="all">→ חזרה לכל הקטגוריות</button><p class="lab" style="margin-top:6px">${cat==="one"?"פצוע בודד":esc(CATS[cat])}</p>
-   <div class="srows">${list.map(x=>`<button class="srow2 ${draft.scen===x[0]?"on":""}" data-scen="${x[0]}"><span class="rd"></span><b>${esc(x[2])}</b><em>${x[5]==="1"?"פצוע בודד":x[5]+" פצועים"}</em>${draft.scen===x[0]?`<p>${esc(x[3])}</p>`:""}</button>`).join("")}</div>`})():""}`},
+  ${L?`<div class="scq"><input id="scq" type="search" placeholder="חיפוש תרחיש – למשל רחפן, נמר, דקירה" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></div>
+  <div class="szs">${[["all","הכל"],["1","פצוע בודד"],["s","2–4 פצועים"],["m","אר״ן 5+"],["new","לא תרגלתם"]].map(([k,v])=>`<button class="szc ${(draft.sz||"all")===k?"on":""}" data-sz="${k}">${v}</button>`).join("")}</div>
+  ${(()=>{const cur=SCN.find(x=>x[0]===draft.scen);return cur?`<div class="scpick"><span>נבחר</span><b>${esc(cur[2])}</b><small>${cur[5]==="1"?"פצוע בודד":cur[5]+" פצועים"}</small></div>`:""})()}
+  <div id="scbody">${scBody()}</div>`:""}`},
  cas(){const x=draft;return `${diffHTML(x)}${eqHTML(x)}<p class="lab" style="margin:0 2px 7px;font-size:15px">מי ממשב?</p><div class="segs two"><button class="seg ${x.fb==="rp"?"on":""}" data-fb="rp">הנפגעים המדומים</button><button class="seg ${x.fb==="tr"?"on":""}" data-fb="tr">המדריך</button></div>
   ${x.fb!=="rp"&&x.cas.length>1?`<label class="spl"><input type="checkbox" id="split" ${x.split?"checked":""}><span><b>חלוקת המישוב בין כמה ממשבים</b><small>${mceOf(x)?"אר״ן: כל ממשב לוקח פצועים כשהוא מגיע אליהם":"כל ממשב מקבל את הפצועים שלו בטלפון שלו"}</small></span></label>${x.split?(mceOf(x)?mclPanel(x):grpPanel(x)):""}${x.split&&!FB_CONFIG?`<label class="spl st"><span><b>שעת התחלה משותפת</b><small>השעון של כולם יתחיל בדיוק בשעה הזו</small></span><input type="time" id="stime" value="${(()=>{const d=new Date(x.startAt||Date.now());return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")})()}"></label>`:""}`:""}
   ${x.fb==="rp"?`<p class="note" style="margin:6px 2px 0">כל נפגע מקבל קישור לכרטיס שלו ומסמן מה בוצע. פצוע שתרצה למשב בעצמך – לוחצים עליו ״המדריך ימשב״. תוך כדי אפשר להיכנס לכל פצוע ולתקן סימונים.</p>`:""}
@@ -1928,9 +1966,12 @@ const BIND={
  team(){document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r,[,mn,mx]=WHO[draft.who].roles[r];draft.team[r]=Math.max(mn,Math.min(mx,draft.team[r]+ +b.dataset.d));render()});
    $("#next").disabled=false;$("#next").textContent=draft.quick?"התחלת תרגול מהיר":"המשך"},
  scen(){document.querySelectorAll("[data-loc]").forEach(b=>b.onclick=()=>{draft.loc=b.dataset.loc;const c=scOf(draft);if(c&&!c[4].split(" ").includes(draft.loc))draft.scen=null;render()});
-   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{draft.cat=b.dataset.cat;render();scrollTo({top:0})});
-   document.querySelectorAll("[data-scen]").forEach(b=>b.onclick=()=>{draft.scen=b.dataset.scen;const y=scrollY;QUIET=true;render();scrollTo(0,y)});
-   const r=$("#rand");if(r)r.onclick=()=>{const l=SCN.filter(x=>x[4].split(" ").includes(draft.loc));const x=l[Math.floor(Math.random()*l.length)];draft.scen=x[0];draft.cat=x[1];render()};
+   const body=$("#scbody"),redraw=()=>{if(body)body.innerHTML=scBody()};
+   document.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{draft.sz=b.dataset.sz;document.querySelectorAll("[data-sz]").forEach(z=>z.classList.toggle("on",z===b));redraw()});
+   const qi=$("#scq");if(qi){qi.oninput=()=>{draft.q=qi.value;if(qi.value.trim())draft.cat=null;redraw()};qi.onkeydown=e=>{if(e.key==="Enter")qi.blur()}}
+   if(body)body.onclick=e=>{const c=e.target.closest("[data-cat]");if(c){draft.cat=c.dataset.cat==="all"?null:c.dataset.cat;redraw();const t=$("#scq");scrollTo({top:t?t.getBoundingClientRect().top+scrollY-80:0,behavior:"smooth"});return}
+     const r=e.target.closest("[data-scen]");if(r){draft.scen=r.dataset.scen;const y=scrollY;QUIET=true;render();scrollTo(0,y);return}
+     if(e.target.closest("#rand")){const P=scPrac(),F=scFilt(),U=F.filter(x=>!P[x[0]]),l=U.length?U:F;if(!l.length)return;const x=l[Math.floor(Math.random()*l.length)];draft.scen=x[0];draft.cat=x[1];draft.q="";const y=scrollY;QUIET=true;render();scrollTo(0,y)}};
    $("#next").disabled=!(draft.loc&&draft.scen);$("#next").textContent="המשך"},
  cas(){document.querySelectorAll("[data-nm]").forEach(b=>{b.oninput=()=>{const c=draft.cas[+b.dataset.nm];if(!c)return;const v=b.value.replace(/[<>&"'`]/g,"").trim();if(v)c.nm=v;else delete c.nm};b.onkeydown=e=>{if(e.key==="Enter")b.blur()}});document.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{const k=b.dataset.eq;draft.eq={...(draft.eq||{}),[k]:!(draft.eq&&draft.eq[k])};const y=scrollY;QUIET=true;render();scrollTo(0,y)});document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{draft.diff=b.dataset.diff;const y=scrollY;QUIET=true;render();scrollTo(0,y)});document.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{draft.fb=b.dataset.fb;render()});
    document.querySelectorAll("[data-cn]").forEach(b=>b.onclick=()=>{const d=+b.dataset.cn;if(d>0){const inj=pickInj(scTags(draft.scen),draft.cas.map(c=>c.src));draft.cas.push(mkCas(inj,draft.cas.length))}else draft.cas.pop();EDIT=-1;render()});
