@@ -555,7 +555,7 @@ const CAPS=[
  ["אינטובציה וקוניוטומיה לפי התוויה","mtb",""],
  ["קפנוגרפיה (ETCO2) באמבו בזמן פרוצדורות","mtb","יעד 35–45, בלי היפרוונטילציה"],
  ["נקז חזה לפי התוויה","mtb","ניקור חזה אסור"],
- ["פגיעת ראש: יעדי ל״ד וסטורציה","mtb","ל״ד סיסטולי 110, סטורציה 92 ומעלה, ראש מורם 30°"],
+ ["פגיעת ראש: ראש מורם 30°, החזר נפח בפלזמה עד ל״ד סיסטולי 110","mtb",""],
  ["כריכת אגן וצווארון","pel","כריכת אגן ע״י שני אנשי צוות"],
  ["סד תומאס לשבר בירך","mtb","מתיחה ע״י מטפל בכיר בלבד"],
  ["שיכוך כאב: קטמין, מורפיום ואקטיק","mtb","קטמין ומורפיום בהשגחת מט״ב ועם גישה ורידית"],
@@ -578,7 +578,7 @@ const has=(t,c,w)=>{const m=t.mtb||0,g=t.mgr||0,d=t.med||0;return c==="med"?d+m>
 const WHY={mtb:"דורש מט״ב",mgr:"דורש מט״ב ומנהל אירוע",med2:"דורש שני אנשי צוות",pel:"לא בתרגול חובש מחלקה",wb:"בתאג״ד בלבד",tg:"בציוד התאג״ד בלבד",par:"דורש מט״ב ולפחות שני חובשים",mon:"לא בציוד של חובש מחלקה",iv:"לא בתרגול חובש מחלקה"};
 const LEVEL={
  mahlaka:{t:"תרגול חובש מחלקה",l:["סכמת X-CARE מלאה – מ-X ועד E וחבירה לפינוי","עצירת דימומים: CAT בראש הגפה, פאקינג באזורי מעבר ולחץ, חבישת FC מעל לפחות 3 דקות אחרי הפאקינג, ושימוש ב-FC גם בראש","ללא מדידת לחץ דם: הערכת הלם לפי דופק רדיאלי (נוכחות ואיכות), מצב הכרה ופאלס אצבע – אם הפאלס לא נותן מדידה, זה סימן להלם","מדידת סטורציה בפאלס אצבע והערכת נשימה: הסתכלות, קצב נשימה ומצוקה נשימתית","שימוש במנתב אוויר (AW) לפי התוויות","גישה ורידית פריפרית – עד 2 ניסיונות לכל מטפל, עד 4 לפצוע","טיפול באקטיק לפי התוויות","כיסוי, חימום ותיעוד ב-101","העלאת דיווחים: דיווח אגמי בהגעה ודיווח רפואי לרמה הממונה","כמה פצועים: סריקה, ריכוז ועצירת דימומים עד שמגיע צוות בכיר","זיהוי וטיפול בתגובת דחק","חבירה לפינוי: העמסה, העברת דיווח ומקל לצוות המפנה"]},
- hulia:{t:"תרגול חוליה רפואית",l:["כל הדרישות של תרגול חובשי מחלקה","מדידת לחץ דם והערכת הלם עמוק (ל״ד סיסטולי מתחת ל-90 או סימני הלם עמוק)","הנחיית החובש להשגת גישה ולהכנת מוצרי דם","החזר נפח בפלזמה בלבד – החובש מחבר רק באישור המט״ב","TXA לפי התוויה","גישה תוך-גרמית (IO)","אינטובציה וקוניוטומיה לפי התוויה","מדידת קפנוגרפיה (ETCO2) באמבו בזמן פרוצדורות","נקז חזה לפי התוויה","פגיעת ראש: ל״ד סיסטולי 110, סטורציה 92 ומעלה, ראש מורם 30°","כריכת אגן וצווארון","סד תומאס לשבר בירך – מתיחה ע״י המט״ב","שיכוך כאב: קטמין, מורפיום ואקטיק","דיווח רפואי מלא לרמה הממונה","פינוי מוסק: הערכת הצורך, דיווח מלא וחבירה לצוות המסוק"]},
+ hulia:{t:"תרגול חוליה רפואית",l:["כל הדרישות של תרגול חובשי מחלקה","מדידת לחץ דם והערכת הלם עמוק (ל״ד סיסטולי מתחת ל-90 או סימני הלם עמוק)","הנחיית החובש להשגת גישה ולהכנת מוצרי דם","החזר נפח בפלזמה בלבד – החובש מחבר רק באישור המט״ב","TXA לפי התוויה","גישה תוך-גרמית (IO)","אינטובציה וקוניוטומיה לפי התוויה","מדידת קפנוגרפיה (ETCO2) באמבו בזמן פרוצדורות","נקז חזה לפי התוויה","פגיעת ראש: ראש מורם 30°, החזר נפח בפלזמה עד ל״ד סיסטולי 110","כריכת אגן וצווארון","סד תומאס לשבר בירך – מתיחה ע״י המט״ב","שיכוך כאב: קטמין, מורפיום ואקטיק","דיווח רפואי מלא לרמה הממונה","פינוי מוסק: הערכת הצורך, דיווח מלא וחבירה לצוות המסוק"]},
  taagad:{t:"תרגול תאג״ד",secs:[["פצוע בודד",["כל הדרישות של תרגול החוליה הרפואית","חלוקת עבודה מקבילה: המט״ב מוביל את הסכמה, החובשים מבצעים במקביל – דימומים, גישה, פלזמה, חבישות","מנהל אירוע: ניהול הזירה, תיעוד זמנים, דיווחים וחבירה לפינוי","דם מלא – ע״י מט״ב מוסמך בלבד","אנטיביוטיקה בפציעה חודרת"]],
   ["ציוד ויכולות",["EZ-IO – החדרה במיקום הנכון: Tibia או Humerus","מוצרי דם: מנת דם מלא אחת ו-2 מנות פלזמה","חמצן ואינהלציה","חימום נוזלים ומוצרי דם בקינפלו","מוניטור N1","נונין – מדידת סטורציה מהאוזן כשבאצבע לא נמדד","צווארון","מנשם טקטי"]],
   ["אר״ן",["תדריך מקדים לצוות","הכרזת מוקי באירוע","הכרזת מיקום נאפ״ל, כיוון הראש, כניסה ויציאה מסודרת","חלוקת חובשים ומחצ״ים לגזרות – סריקה ועצירת דימומים בכל גזרה","דיווח ראשוני בסיסי","נאפ״ל מסודר וברור ומספור הפצועים","טריאז׳ ראשוני בצמוד למט״ב עם טבלת שליטה","סיכום טריאז׳ ודחיפויות לפינוי – טיפול ביחס לאפשרויות הפינוי","וידוא שכל הפצועים מוכנים לפינוי, בדגש על הראשונים – אלונקה, כיסוי (וריד – בונוס)","הפעלת החובשים לסבב טיפולי לפי הנחיות המט״ב","חבירה טובה לפינוי והעברת מקל מקיפה"]]]}};
@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 12:25";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 12:42";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -947,7 +947,7 @@ const INJ=[
 ["g4","ירי בצוואר","gsw","u","פצע בצד הצוואר, דימום, מחזיק את הצוואר וצועק","130","חזק","28","105/70","95","A","דימום מתגבר ונפיחות בצוואר תוך 3 דק׳",[["לחץ ישיר ופאקינג בצוואר","med"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med"],["מעקב נתיב אוויר ונפיחות","med"],["TXA","mtb"]]],
 ["g5","ירי בחזה","gsw","u","פצע כניסה בחזה ימין, נשימה מהירה וקשה","125","חזק","32","110/70","88","A","סטורציה 82 ומצוקה מחמירה תוך 5 דק׳",[["חשיפת בית החזה וחיפוש פצע יציאה בגב","med"],["הושבה ומעקב נשימה ופאלס","med"],["חמצן","tg"],["TXA; נקז חזה רק לפי התוויה – ניקור אסור","mtb"]]],
 ["g6","ירי בבטן","gsw","u","פצע בבטן ימנית עליונה, בטן קשה, חיוור","124","חלש","24","92/60","96","A","ל״ד 75/45 ודופק רדיאלי נעלם תוך 8 דק׳",[["חבישת FC וחיפוש פצע יציאה","med"],["וריד פריפרי, אין לתת לשתות","med"],["החזר נפח","mtb"],["TXA","mtb"],["אנטיביוטיקה, דם מלא בהלם עמוק","tg"]]],
-["g7","ירי בראש","gsw","u","פצע במצח, לא מגיב גם לכאב, נשימה לא סדירה","56","חזק","8","170/95","90","U","הפסקת נשימה תוך 3 דק׳",[["פתיחת נתיב אוויר ו-AW (אין תגובה לכאב)","med"],["חבישת FC על הראש","med"],["אינטובציה לפי התוויה, ETCO2 35–45","mtb"],["יעדים: ל״ד סיסטולי 110, סטורציה 92 ומעלה","mtb"],["חיבור למנשם טקטי","tg"]]],
+["g7","ירי בראש","gsw","u","פצע במצח, לא מגיב גם לכאב, נשימה לא סדירה","56","חזק","8","170/95","90","U","הפסקת נשימה תוך 3 דק׳",[["פתיחת נתיב אוויר ו-AW (אין תגובה לכאב)","med"],["חבישת FC על הראש","med"],["אינטובציה לפי התוויה, ETCO2 35–45","mtb"],["ראש מורם ב-30°","mtb"],["חיבור למנשם טקטי","tg"]]],
 ["g8","ירי בזרוע – דימום עורקי","gsw","u","דימום פועם מהזרוע, ער ומפוחד","118","חזק","22","110/70","98","A","ללא CAT תוך 4 דק׳ – מנומנם",[["CAT בראש הגפה","med"],["וריד פריפרי ביד השנייה","med"],["אקטיק לפי התוויות","med"]]],
 ["l1","חתך עמוק בזרוע – דימום עורקי","cut","u","חתך עמוק באמה, דימום פועם, ער ומפוחד","118","חזק","22","110/70","98","A","ללא CAT תוך 4 דק׳ – מנומנם",[["CAT בראש הגפה","med"],["וריד פריפרי ביד השנייה","med"],["אקטיק לפי התוויות","med"]]],
 ["g9","ירי בשוק עם שבר","gsw","n","שוק מעוותת עם פצע ירי, דימום מתון, כאב חזק","104","חזק","20","130/80","98","A","דימום מתגבר אם לא נחבש",[["חבישת FC","med"],["קיבוע ואקטיק לפי התוויות","med"],["קטמין / מורפיום לכאב","mtb"]]],
@@ -1008,7 +1008,7 @@ const PROCS=[
  {id:"cric",n:"קוניוטומיה",lv:"mtb",inj:["j1"],ovr:{spo2:"84",rr:"34"},flag:"tubex",note:"הרס אנטומיה בפנים – לא רואים מיתרי קול, אינטובציה לא תצליח"},
  {id:"drain",n:"נקז חזה",lv:"mtb",inj:["g5","s1","k4"],ovr:{avpu:"U",rr:"6",spo2:"84"},ev:"ppv",note:"יונשם בלחץ חיובי ויתדרדר – זו ההתוויה לנקז"},
  {id:"vol",n:"החזר נפח",lv:"med",inj:["g6","b5","k6","g2","k1","b1","b2"],ovr:{bp:"74/42",rad:"לא נמוש",hr:"142",rr:"28",avpu:"V"},note:"הלם עמוק מדימום – גישה, מוצרי דם ו-TXA"},
- {id:"pelv",n:"מקבע אגן",lv:"nm",inj:["k1","g11","b1"],ovr:{bp:"82/50",rad:"חלש",hr:"134"},note:"חשד לפגיעה באגן – מקבע אגן בלי לגלגל את הפצוע"},
+ {id:"pelv",n:"מקבע אגן",lv:"nm",inj:["k1","g11","k1","g11","k1","g11","b1"],ovr:{bp:"82/50",rad:"חלש",hr:"134"},note:"חשד לפגיעה באגן – מקבע אגן בלי לגלגל את הפצוע"},
  {id:"io",n:"EZ-IO",lv:"mtb",inj:["g6","g2","b2","b1","k1"],ovr:{bp:"78/45",rad:"לא נמוש",hr:"140"},flag:"ivx",note:"ורידים קרסו – ניסיונות הווריד ייכשלו"}];
 function applyProcs(){const P=PROCS.filter(p=>(draft.procs||[]).includes(p.id)&&lvOK(p.lv,draft.who));draft.tsince=0;draft.fev=[];
   draft.cas=draft.cas.map((c,i)=>c.alt?mkCas(INJS.find(q=>q.id===c.src),i):c);draft.cas.forEach(c=>{delete c.proc;delete c.pnote;delete c.ivx;delete c.tubex});if(!P.length)return;
@@ -1210,7 +1210,7 @@ const XB=[
  {l:"C",n:"החלטה על הלם",it:[["וריד פריפרי – עד 2 ניסיונות למטפל","med"],["הלם עמוק – הנחיית הצוות לגישה ולהכנת מוצרי דם","mtb","dshock"],["החזר נפח – יעד SBP 90, הערכה חוזרת אחרי כל מנה","mtb","dshock"],["TXA 1 גרם – הלם עמוק או פציעה חודרת בגו או באזור מעבר","mtb","txa"]]},
  {l:"A",n:"נתיב אוויר – דרדור אמצעים",t:30,it:[["הערכת נתיב אוויר בפנייה לפצוע – הסתכלות (חבלה בפנים ובצוואר, נושם?) והערכת קול (סטרידור, נחירות, חרחורים)","med"],["הושבה ורכינה קדימה – או שכיבה על הצד","med","sit"],["פתיחת פה וסילוק הפרשות","med","mouth"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["JT והחדרת AW – בהיעדר תגובה לכאב","med","unc"],["הנשמה באמבו ומסכה – בהיעדר נשימה, או סטורציה 88% ומטה אחרי האמצעים השמרניים","med","vent"],["אינטובציה עם בוז׳י – הסטורציה לא נשמרת אחרי אמבו, או פגיעה בפנים/בצוואר עם סטרידור או חרחורים ומצוקה שלא משתפרת","mtb","intub"]]},
  {l:"R",n:"נשימה",it:[["הערכת נשימה איכותית – סימני מצוקה","med"],["ספירת נשימות – 30 שניות","med"],["מדידת סטורציה","med"],["בחשד – שמירה על עמש״צ","med","spine"],["חשיפת בית החזה והתרשמות מסימני חבלה","med"],["חבישה ל-3 צדדים על פצע חזה פתוח","nm","chestw"],["נקז חזה – רק לפי התוויה","mtb","chestw"]]},
- {l:"E",n:"חשיפה",t:60,it:[["הפשטה מלאה והפיכה – איתור כל הפציעות","med"],["ראש – סימני חבלה","med"],["בדיקת אישונים","med","pupil"],["פגיעת ראש: SBP 110, סטורציה 92 ומעלה, ראש ב-30°","mtb","tbi"],["צווארון בחשד לפגיעה בעמש״צ","nm","spine"],["כריכת אגן לפי התוויה","nm","pelv"],["סד תומאס לשבר בירך","mtb","femur"],["טיפול בכאב","med","pain"],["וריד שני – סקר שניוני","med","iv2"],["אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה","tg"],["כיסוי וחימום","med"],["חיתוך מצב וקביעת דחיפות פינוי","mtb"]]},
+ {l:"E",n:"חשיפה",t:60,it:[["הפשטה מלאה והפיכה – איתור כל הפציעות","med"],["ראש – סימני חבלה","med"],["בדיקת אישונים","med","pupil"],["ראש מורם ב-30° בפגיעת ראש","mtb","tbi"],["צווארון בחשד לפגיעה בעמש״צ","nm","spine"],["כריכת אגן לפי התוויה","nm","pelv"],["סד תומאס לשבר בירך","mtb","femur"],["טיפול בכאב","med","pain"],["וריד שני – סקר שניוני","med","iv2"],["אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה","tg"],["פלגיל (מטרונידזול) 500 מ״ג ב-100 מ״ל IV – פגיעה חודרת בראש או בבטן","tg","flagyl"],["כיסוי וחימום","med"],["חיתוך מצב וקביעת דחיפות פינוי","mtb"]]},
  {l:"פ",n:"הכנה לפינוי",it:[["העמסה וקיבוע לאלונקה","med"],["הערכה חוזרת לפני התזוזה – מדדים, חסמים וחבישות","med"],["דיווח לרמה הממונה ותיעוד ב-101","med"],["תיאום נקודת חבירה או מנחת","med"],["חבירה לפינוי והעברת מקל – דיווח מסודר לצוות המפנה","med"]]}];
 const RND="\u2060";
 const pN=c=>"פצוע "+c.n+(c&&c.nm?" ("+c.nm+")":"");
@@ -1386,7 +1386,7 @@ function runBind(){const x=getX();evBind();swPre();{const tb=$("#tabs2");if(tb&&
       T.ce=[a==="cricj"?(face?"":"קוניוטומיה ישירה בלי פגיעה באנטומיית הפנים/צוואר"):fails<2?"קוניוטומיה לפני 2 ניסיונות אינטובציה שנכשלו":"",T.lid||!needSed(x,i)?"":"קוניוטומיה בלי אלחוש מקומי בלידוקאין – המטופל מגיב לכאב",T.asp?"":"קוניוטומיה בלי שאיבה לוידוא מיקום (ואקום ולא דם)"].filter(Boolean).join(" · ");T.cric=Math.random()<.9?"ok":"fail"}
     saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-iv]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.iv,i=+b.dataset.ici,a=b.dataset.ia;RUN.iv=RUN.iv||{};const M=RUN.iv[k]||{},L=M[i]||[];
-    if(a==="undo")L.pop();else if(a[0]==="v")L.push(["v",a==="v1"?1:0]);else{const st=ioSites(x,i)[+a.slice(2)],ind=deepShock(effCas(x,RUN,i),x.who)||hasAct(x,RUN,i,["intub"]);L.push(["io",st[0],st[1],ind?"":"אין התוויה מוחלטת ל-IO – רק הלם עמוק (מוצרי דם) או אינדוקציה לאינטובציה"])}
+    if(a==="undo")L.pop();else if(a[0]==="v")L.push(["v",a==="v1"?1:0]);else{const st=ioSites(x,i)[+a.slice(2)];L.push(["io",st[0],st[1]])}
     M[i]=L;RUN.iv[k]=M;saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.pm;RUN.pm=RUN.pm||{};RUN.pm[k]=RUN.pm[k]===b.dataset.pv?"":b.dataset.pv;saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-sm]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.sm;RUN.sm=RUN.sm||{};if(RUN.sm[k])delete RUN.sm[k];else RUN.sm[k]=Math.round(rNow());saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
@@ -1419,7 +1419,7 @@ const EVT=[
  {id:"vomit",n:"הקאה",w:c=>alive(c)&&c.avpu!=="U"?(HEAD.includes(c.src)||["g6","b5","k6"].includes(c.src)?3:1):0,see:"הפצוע מקיא ומשתעל, יש קיא בפה",adj:{aw:"קיא בפה"},
   exp:[["סיבוב על הצד תוך שמירה על עמש״צ","med"],["פתיחת פה וסילוק הפרשות","med"],["הערכה חוזרת של נתיב האוויר והנשימה","med"],["שאיבת הפרשות ושקילת נתיב אוויר מתקדם","mtb"]]},
  {id:"seize",n:"פרכוס",w:c=>alive(c)&&HEAD.includes(c.src)?4:0,see:"הפצוע מתחיל לפרכס – תנועות קצביות בכל הגוף ולא מגיב, כ-30 שניות",adj:{avpu:"P",hr:12,aw:"הפרשות ורוק בפה",gz:"1"},
-  exp:[["הגנה על הראש והרחקת חפצים – לא מכניסים דבר לפה","med"],["אחרי הפרכוס: נתיב אוויר ושכיבה על הצד","med"],["הערכת הכרה ומדדים חוזרת ודיווח","med"],["יעדי פגיעת ראש: SBP 110, סטורציה 92 ומעלה, ראש ב-30°","mtb"],["חמצן","tg"]]},
+  exp:[["הגנה על הראש והרחקת חפצים – לא מכניסים דבר לפה","med"],["אחרי הפרכוס: נתיב אוויר ושכיבה על הצד","med"],["הערכת הכרה ומדדים חוזרת ודיווח","med"],["ראש מורם ב-30°","mtb"],["חמצן","tg"]]},
  {id:"rebleed",n:"דימום חוזר",w:c=>alive(c)&&BLEED.includes(c.src)?4:0,see:"דם מחלחל דרך החבישה / מתחת ל-CAT – הדימום חוזר",adj:{hr:12},
   exp:[["לחץ ישיר מיידי","med"],["הידוק ה-CAT או CAT נוסף מעל הראשון","med"],["פאקינג חוזר ו-FC באזור מעבר","med"],["הערכת הלם חוזרת – דופק רדיאלי ופאלס","med"],["מדידת ל״ד","mtb"],["החזר נפח לפי התוויה","mtb"],["TXA לפי התוויה","mtb"]]},
  {id:"desat",n:"מצוקה נשימתית מחמירה",w:c=>alive(c)&&CHEST.includes(c.src)?4:0,see:"הנשימה נהיית מהירה ושטחית, הפצוע אומר שאין לו אוויר",adj:{spo2:-8,rr:8,hr:10},
@@ -1490,7 +1490,7 @@ function vitVal(c,k,who){if(k==="skin")return {t:skinOf(c),c:"av"};const finger=
 /* ---- סבב חוזר אחרי אירוע ---- */
 const EVB={
  vomit:[["עצירה וחזרה ל-A","med"],["סיבוב על הצד תוך שמירה על עמש״צ","med"],["פתיחת פה וסילוק הפרשות","med"],["הערכת נתיב אוויר חוזרת","med"],["פאלס אצבע חוזר","med"]],
- seize:[["הגנה על הראש – לא מכניסים דבר לפה","med"],["אחרי הפרכוס: חזרה לתחילת הסכמה","med"],["בדיקת הכרה לפי AVPU","med"],["בדיקת אישונים","med"],["פתיחת פה וסילוק הפרשות","med"],["הערכת נתיב אוויר חוזרת","med"],["JT והחדרת AW בהיעדר תגובה","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["מידאזולם 5 מ״ג IV או 10 מ״ג IM – חזרה פעם אחת אחרי 5 דק׳","mtb"],["יעדי פגיעת ראש: SBP 110, סטורציה 92, ראש ב-30°","mtb"],["העשרה בחמצן","tg"]],
+ seize:[["הגנה על הראש – לא מכניסים דבר לפה","med"],["אחרי הפרכוס: חזרה לתחילת הסכמה","med"],["בדיקת הכרה לפי AVPU","med"],["בדיקת אישונים","med"],["פתיחת פה וסילוק הפרשות","med"],["הערכת נתיב אוויר חוזרת","med"],["JT והחדרת AW בהיעדר תגובה","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["מידאזולם 5 מ״ג IV או 10 מ״ג IM – חזרה פעם אחת אחרי 5 דק׳","mtb"],["ראש מורם ב-30°","mtb"],["העשרה בחמצן","tg"]],
  rebleed:[["עצירה וחזרה ל-C","med"],["לחץ ישיר מיידי","med"],["הידוק ה-CAT או CAT נוסף מעל הראשון","med"],["פאקינג חוזר ו-FC באזור מעבר","med"],["וידוא שהדימום נעצר","med"],["דופק רדיאלי – הערכת הלם חוזרת","med"],["פאלס אצבע חוזר","med"],["מדידת לחץ דם","mtb"],["החזר נפח לפי התוויה","mtb"],["TXA לפי התוויה","mtb"]],
  desat:[["עצירה וחזרה ל-A ו-R","med"],["הערכת נתיב אוויר חוזרת","med"],["הושבה","med"],["חשיפת בית החזה והתרשמות","med"],["פאלס אצבע חוזר","med"],["נקז חזה – רק לפי התוויה","mtb"],["העשרה בחמצן","tg"],["דיווח ובקשה להאיץ את הפינוי","med"]],
  agit:[["עצירה וחזרה ל-C","med"],["בדיקת הכרה לפי AVPU","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["פאלס אצבע חוזר","med"],["בדיקת החבישות וה-CAT","med"],["הערכת נתיב אוויר חוזרת","med"]],
@@ -1519,7 +1519,7 @@ const FND={m1:["עיוות בקרסול, ללא פציעות נוספות"],g1:[
  e1:["","עור חם ויבש – דורש קירור"],e2:["","עור קר, רועד – דורש חימום"],e3:["","","כאב ראש, ללא חבלה"],e4:["","","פיח באף ובפה – סכנה לנתיב האוויר"],e5:["סימני הכשה בשוק עם נפיחות – קיבוע ללא חסם"],
  j1:["","","שבר בלסת התחתונה – דם בפה, הושבה ורכינה קדימה"],w1:["","","פגיעה קשה בראש"]};
 const HX={gsw:["רסיס קטן בגב – דימום קל, לא דחוף","פצע רסיס בבית השחי – מדמם משמעותית, דורש פאקינג","חתך קטן בברך – לא מדמם משמעותית"],blast:["רסיסים קטנים בגב – לא מדממים משמעותית","רסיס בצוואר – מדמם, דורש לחץ ופאקינג","חתכים ביד שמאל – דימום קל, חבישה"],blunt:["חתך בקרקפת – מדמם, דורש חבישה","חבורה בצלעות – לא דורש טיפול מיידי","שפשופים בברכיים – לא מדממים"],crush:["חבורות ברגל השנייה – לא דורש טיפול מיידי"],stab:["חתך הגנה בכף היד – דימום קל, חבישה"]};
-const ACTS=[[/^TXA/,"txa"],[/^החזר נפח/,"vol"],[/^פולי/,"foley"],[/^אנטיביוטיקה/,"abx"],[/ל-3 צדדים/,"w3"],[/^דם מלא/,"plasma"],[/^סד תומאס/,"thomas"],[/^מידאזולם/,"midaz"],[/^טיפול בכאב/,"painx"],[/^טיפול בממצא/,"fx"],[/בדיקת החבישות|בדיקה חוזרת של ה-CAT/,"chk"],[/הפיכה והפשטה|הפשטה מלאה/,"hid"],[/חשיפת בית החזה/,"chest"],[/^ראש – סימני חבלה/,"head"],[/CAT/,"cat"],[/וידוא שהדימום/,"bleedok"],[/^לחץ ישיר/,"press"],
+const ACTS=[[/^פלגיל/,"flagyl"],[/^TXA/,"txa"],[/^החזר נפח/,"vol"],[/^פולי/,"foley"],[/^אנטיביוטיקה/,"abx"],[/ל-3 צדדים/,"w3"],[/^דם מלא/,"plasma"],[/^סד תומאס/,"thomas"],[/^מידאזולם/,"midaz"],[/^טיפול בכאב/,"painx"],[/^טיפול בממצא/,"fx"],[/בדיקת החבישות|בדיקה חוזרת של ה-CAT/,"chk"],[/הפיכה והפשטה|הפשטה מלאה/,"hid"],[/חשיפת בית החזה/,"chest"],[/^ראש – סימני חבלה/,"head"],[/CAT/,"cat"],[/וידוא שהדימום/,"bleedok"],[/^לחץ ישיר/,"press"],
  [/^חבישת FC/,"fc"],[/פאקינג/,"pack"],[/JT|החדרת AW/,"jt"],[/אינטובציה/,"intub"],[/סילוק הפרשות/,"mouth"],[/^סיבוב על הצד/,"side"],[/^הושבה/,"sit"],[/חמצן/,"o2"],[/אמבו/,"vent"],
  [/נונין/,"nonin"],[/וריד/,"iv"],[/פלזמה/,"plasma"],[/מוצרי דם/,"prep"],[/^IO/,"io"],[/אקטיק/,"actiq"],[/קטמין|מורפיום/,"anal"],[/הערכת כאב/,"painq"],[/כיסוי וחימום/,"warm"],
  [/צווארון|עמש״צ/,"spine"],[/כריכת אגן/,"pelv"],[/נקז חזה/,"drain"],[/^מחסה/,"cover"],[/קיבוע הגפה/,"splint"]];
@@ -1584,11 +1584,11 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"actiq":r=unc?"הפצוע לא בהכרה – אין התוויה":"הכאב יורד ל-4/10";break;case"anal":r="הכאב יורד, הפצוע רגוע יותר";break;
     case"painx":r="";break;case"foley":r=S_JUNC.includes(src)||isS(c0,["g4"])?"הבלון נופח – הדימום נעצר":"אין דימום מאזור מעבר";break;
     case"abx":{const pen=tags.some(q=>["gsw","stab","blast"].includes(q))&&!["b6","b7"].includes(src),iv=ivOK(x,RUN,i)||hasAct(x,RUN,i,["io"]);
-     r=!pen&&idx.length>1?"":!pen?"⚠ אנטיביוטיקה בלי התוויה – אין פציעה חודרת":!iv&&deepShock(o,x.who)?"⚠ אין גישה ורידית ו-IM אסור בהלם":`צפטריאקסון 2 גרם ${iv?"IV":"IM"}${["g6","b5","g7"].includes(src)?" + מטרונידזול 500 מ״ג IV (בטן / ראש)":""}`;break}case"w3":r="החבישה במקום – צד אחד פתוח לשחרור אוויר";break;case"thomas":r="סד תומאס הונח, משיכה – דופק דיסטלי נבדק לפני ואחרי";break;case"midaz":r="הפרכוס פוסק";break;case"fx":r="הדימום נשלט";break;
+     r=!pen&&idx.length>1?"":!pen?"⚠ אנטיביוטיקה בלי התוויה – אין פציעה חודרת":!iv&&deepShock(o,x.who)?"⚠ אין גישה ורידית ו-IM אסור בהלם":`צפטריאקסון 2 גרם ${iv?"IV":"IM"}${["g6","b5","g7"].includes(src)?" – לא לשכוח פלגיל (בטן / ראש)":""}`;break}case"flagyl":{const iv=ivOK(x,RUN,i)||hasAct(x,RUN,i,["io"]);r=!["g6","b5","g7"].includes(src)?(idx.length>1?"":"⚠ פלגיל בלי התוויה – רק בפגיעה חודרת בראש או בבטן"):!iv?"⚠ אין גישה ורידית – פלגיל ניתן רק IV":"פלגיל 500 מ״ג ב-100 מ״ל IV – בטפטוף";break}case"w3":r="החבישה במקום – צד אחד פתוח לשחרור אוויר";break;case"thomas":r="סד תומאס הונח, משיכה – דופק דיסטלי נבדק לפני ואחרי";break;case"midaz":r="הפרכוס פוסק";break;case"fx":r="הדימום נשלט";break;
     case"painq":r=unc?"לא ניתן להעריך":`כאב ${PAIN.includes(src)?"9":"6"}/10`;break;
     case"warm":r=src==="e1"?"הפצוע מכוסה – שימו לב שהוא חם מאוד":"הפצוע מכוסה ומבודד מהקרקע";break;
     case"spine":r="הראש והצוואר מקובעים";break;case"pelv":r=S_PELV.includes(src)?"האגן כרוך":"אין סימנים לשבר אגן";break;
-    case"drain":r=(hasAct(x,RUN,i,["vent"])||tubeOK(RUN,i))&&isS(x.cas[i],["g5","s1","k4"])&&((RUN.evs||[]).some(e=>e.id==="ppv"&&e.ci===i)||deepShock(o,x.who)&&(isNaN(sp)||sp<=88))||(isS(x.cas[i],["g5","s1","k4"])&&(isNaN(sp)||sp<=88)&&(x.tsince||0)+rTime(RUN)/60>=120)?"יצא אוויר – הנשימה משתפרת":"⚠ אין התוויה לנקז: בפצוע שנושם עצמונית רק עם סימן ממקם, החמרה, סטורציה 88 ומטה ולפחות שעתיים מהפציעה";break;case"cover":r="הצוות במחסה";break;case"splint":r="הגפה מקובעת";break}
+    case"drain":r=drainWhy(x,i,o);r=r?"⚠ אין התוויה לנקז – חסר: "+r:"יצא אוויר – הנשימה משתפרת";break;case"cover":r="הצוות במחסה";break;case"splint":r="הגפה מקובעת";break}
    if(r)out.push(multi&&idx.length>1?`${c0.n}: ${r}`:r)});return out}
 
 function evFire(force){const x=getX();if(!x||!RUN||RUN.end)return;RUN.evs=RUN.evs||[];
@@ -1671,9 +1671,9 @@ function relWho(key,x,R){if(!key)return null;
     case"mouth":ok=unc||!!SEC0[src]||src==="f1";break;
     case"sit":ok=!unc&&(S_RESP.includes(src)||src==="j1"||rr>=28||sp<92);break;
     case"o2":ok=S_RESP.includes(src)||sp<94||c.spo2==="—"||deepShock(c,x.who)||["e3","g7","b9","k8"].includes(src);break;
-    case"carot":ok=c.rad==="לא נמוש";break;case"shock":ok=shockish(c)||c.rad!=="חזק"||c.spo2==="—";break;case"dshock":ok=deepShock(c,x.who);break;
+    case"carot":ok=c.rad==="לא נמוש";break;case"shock":ok=shockish(c)||c.rad!=="חזק"||c.spo2==="—";break;case"dshock":ok=deepShock(c,x.who)||tbiVol(x,c,i);break;
     case"txa":ok=["g2","g3","g4","g5","g6","g11","b5","s1"].includes(src)||deepShock(c,x.who);break;case"chestw":ok=isS(c0,["g5","s1"]);break;
-    case"tbi":ok=["g7","b9"].includes(src);break;case"femur":ok=src==="k2";break;case"intub":ok=isS(c0,["j1","g4","f1"]);break;
+    case"tbi":ok=["g7","b9"].includes(src);break;case"flagyl":ok=["g6","b5","g7"].includes(src);break;case"femur":ok=src==="k2";break;case"intub":ok=isS(c0,["j1","g4","f1"]);break;
     case"spine":ok=tags.some(t=>["blunt","blast","crush","elec"].includes(t))&&!["g4"].includes(src);break;
     case"pelv":ok=S_PELV.includes(src)||src==="g11";break;case"pupil":ok=HEAD.includes(src);break;case"iv2":ok=ivOK(x,R,i)||hasAct(x,R,i,["io"]);break;case"pain":ok=!unc&&PAIN.includes(src);break}
    return ok?i:-1}).filter(i=>i>=0)}
@@ -1683,8 +1683,8 @@ const relKey=(key,x,R)=>{const w=relWho(key,x,R);return !w||w.length>0};
 function rowVit(t,x,k,ci){const m=ROWV.find(([r])=>r.test(t));if(!m||!x.cas||!x.cas.length)return"";const L=(RUN.meas&&RUN.meas[k])||[];
   const last=L[L.length-1],nm=(e,j)=>x.cas.length>1?`<i>${x.cas[e.ix?e.ix[j]:j].n}</i>`:"";
   return `<span class="rv">${last?last.v.map((v,j)=>`<em class="v-${v.c}">${nm(last,j)}${esc(v.t)}</em>`).join(""):`<em class="v-none">עוד לא נמדד</em>`}<button type="button" class="mbtn" data-meas="${k}" data-mk="${m[1]}" data-ci="${ci}">${L.length?"מדידה חוזרת":"מדידה"}</button></span>${L.length>1?`<span class="mh">${L.slice(0,-1).reverse().map(e=>`<span>${fmtT(e.t)} · ${e.v.map(v=>esc(v.t)).join(" / ")}</span>`).join("")}</span>`:""}`}
-const BONUS=new Set(["כריכת אגן לפי התוויה","בדיקת עור – צבע, חום והזעה","פולי – דימום מאזור מעבר שלא ניתן לפאקינג","העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
- "דיווח עדכון","דיווח עדכון והאצת הפינוי","דיווח ובקשה להאיץ את הפינוי","יעדי פגיעת ראש: SBP 110, סטורציה 92, ראש ב-30°","חימום נוזלים בקינפלו",
+const BONUS=new Set(["ראש מורם ב-30° בפגיעת ראש","ראש מורם ב-30°","כריכת אגן לפי התוויה","בדיקת עור – צבע, חום והזעה","פולי – דימום מאזור מעבר שלא ניתן לפאקינג","העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
+ "דיווח עדכון","דיווח עדכון והאצת הפינוי","דיווח ובקשה להאיץ את הפינוי","ראש מורם ב-30°","חימום נוזלים בקינפלו",
  "הערכת כאב 1–10","קטמין או מורפיום לפי התוויה","קיבוע הגפה","עדכון הדיווח ותיעוד ב-101","נונין לסטורציה מהאוזן","וריד שני – סקר שניוני","אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה"]);
 const isBonus=t=>BONUS.has(t)||(typeof t==="string"&&t.endsWith("\u2060"));
 const SUBM={cat:"נרשמה שעת הנחה על ה-CAT",fc:"סומן על הפצוע: CG / פולי מתחת לחבישה"};
@@ -1700,6 +1700,11 @@ const tbState=(R,i)=>Object.values(R.tb||{}).map(M=>M[i]).filter(Boolean);
 const tubeOK=(R,i)=>tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok");
 /* פרוטוקול נתיב אוויר: אחרי אמבו – אם ריווי החמצן נשמר (גם מתחת ל-88) לא מדרדרים לאינטובציה */
 function satFail(x,i){const c=x.cas[i];return isS(c,["j1","g4","f1"])||!!c.tubex||(c.proc||[]).some(q=>q==="tube"||q==="cric")}
+function drainWhy(x,i,o){const c0=x.cas[i],sp=parseInt(o.spo2,10),lowSp=isNaN(sp)||sp<=88,loc=isS(c0,["g5","s1","k4"]),vent=hasAct(x,RUN,i,["vent"])||tubeOK(RUN,i);
+  if(vent){const m=[];if(!loc)m.push("סימן ממקם לצד הפגוע");if(!((RUN.evs||[]).some(e=>e.id==="ppv"&&e.ci===i)||deepShock(o,x.who)))m.push("סימני הלם עמוק שהחלו אחרי ההנשמה");
+    if(!ckRows(x,RUN).some(r=>/שלילת מקור דימום/.test(r.t)&&(r.ci===-1||r.ci===i)))m.push("שלילת מקור דימום אחר שמסביר את ההלם");if(!lowSp)m.push("סטורציה 88% ומטה או לא נמדדת");return m.join(", ")}
+  const m=[];if(!loc)m.push("סימן ממקם לצד הפגוע");if(!(parseInt(o.rr,10)>=28))m.push("מצוקה נשימתית במגמת החמרה");if(!lowSp)m.push("סטורציה 88% ומטה");if((x.tsince||0)+rTime(RUN)/60<120)m.push("לפחות שעתיים מהפציעה");return m.join(", ")}
+function tbiVol(x,c,i){const m=/^(\d+)/.exec(c.bp||"");return ["g7","b9"].includes(x.cas[i].src)&&!!m&&+m[1]<110}
 function needSed(x,i){const c=x.cas[i];return (c.avpu||"A")!=="U"}
 function tubeInd(x,i){return hasAct(x,RUN,i,["vent"])&&satFail(x,i)}
 function tubeErr(x,i){if(!hasAct(x,RUN,i,["vent"]))return hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"דילוג בדרדור אמצעים – אינטובציה לפני הנשמה באמבו":"דילוג בדרדור אמצעים – אינטובציה לפני פעולות שמרניות ואמבו";return satFail(x,i)?"":"אין התוויה – ריווי החמצן נשמר באמבו, לא מדרדרים אמצעים"}
@@ -1718,7 +1723,7 @@ function tubeUI(x,k){const r=RT[k]||{ci:-1},idx=(r.ci>=0?[r.ci]:r.who&&r.who.len
 const IVROW=/^וריד פריפרי|^ניסיון וריד חוזר/;
 /* החזר נפח: אחרי הסימון בוחרים מה ניתן – פלזמה / דם מלא (דם מלא רק בתאג״ד), כל לחיצה = מנה */
 function volUI(x,k){const L=(RUN.vol&&RUN.vol[k])||[],O=x.who==="taagad"?["פלזמה","דם מלא"]:["פלזמה"];
-  return `<span class="pnq">מה ניתן? (כל לחיצה = מנה)</span><span class="pch">${O.map(o=>`<button type="button" data-vol="${k}" data-vo="${o}">+ ${o}</button>`).join("")}${L.length?`<button type="button" data-vol="${k}" data-vo="-">ביטול אחרון</button>`:""}</span>${L.map((q,i)=>`<span class="rsp">מנה ${i+1}: ${esc(q[0])} · ${fmtT(q[1])} – הערכה חוזרת: דופק רדיאלי ול״ד</span>`).join("")}`}
+  const tbi=x.cas.some(c=>["g7","b9"].includes(c.src));return `${tbi?`<span class="pnq">פגיעת ראש חמורה: יעד ל״ד סיסטולי 110 – בלי הלם עמוק פלזמה בלבד, עד 2 מנות</span>`:""}<span class="pnq">מה ניתן? (כל לחיצה = מנה)</span><span class="pch">${O.map(o=>`<button type="button" data-vol="${k}" data-vo="${o}">+ ${o}</button>`).join("")}${L.length?`<button type="button" data-vol="${k}" data-vo="-">ביטול אחרון</button>`:""}</span>${L.map((q,i)=>`<span class="rsp">מנה ${i+1}: ${esc(q[0])} · ${fmtT(q[1])} – הערכה חוזרת: דופק רדיאלי ול״ד</span>`).join("")}`}
 const LEGI=["g1","g9","b1","b3","s2","c1","k2","k5","b4","f3","e5","m1"],ARMI=["g8","l1","g3","k7"];
 const ivMap=(R,k)=>(R.iv&&R.iv[k])||{};
 const ivOKL=L=>L.some(a=>(a[0]==="v"&&a[1])||(a[0]==="io"&&!a[2]));
@@ -1730,7 +1735,7 @@ function ivUI(x,k){const r=RT[k]||{ci:-1},idx=(r.ci>=0?[r.ci]:r.who&&r.who.lengt
   return idx.map(i=>{const L=M[i]||[],vc=L.filter(a=>a[0]==="v").length,ok=ivOKL(L),pn=x.cas.length>1?`<i class="pci">פצוע ${x.cas[i].n}</i>`:"";
     const hist=L.map((a,n)=>a[0]==="v"?`<span class="rsp ${a[1]?"":"bad"}">ניסיון וריד ${L.slice(0,n+1).filter(q=>q[0]==="v").length}: ${a[1]?"הצליח – וריד מקובע":"לא הצליח"}</span>`:`<span class="rsp ${a[2]||a[3]?"bad":""}">IO ב-${esc(a[1])}${a[2]?` – ⚠ ${esc(a[2])}, מוריד נקודות`:" – הוכנס ומקובע"}${a[3]?` · ⚠ ${esc(a[3])}`:""}</span>`).join("");
     let q="";if(!ok){
-      if(!L.length)q=`<span class="pnq">ניסיון ראשון:</span><span class="pch">${pn}${x.cas[i].ivx?"":B(i,"v1","הצליח")}${B(i,"v0","לא הצליח")}</span>`;
+      if(!L.length)q=`<span class="pnq">ניסיון ראשון:</span><span class="pch">${pn}${x.cas[i].ivx?"":B(i,"v1","הצליח")}${B(i,"v0","לא הצליח")}</span>${mh?"":`<span class="pnq">או IO ישירות – צריך דם או תרופות והמט״ב מעריך שהוריד ייכשל:</span><span class="pch">${ioSites(x,i).map(([s0],n)=>B(i,"io"+n,s0)).join("")}</span>`}`;
       else if(mh)q=vc<2?`<span class="pnq">ניסיון נוסף:</span><span class="pch">${pn}${x.cas[i].ivx?"":B(i,"v1","הצליח")}${B(i,"v0","לא הצליח")}</span>`:`<span class="rsp bad">2 ניסיונות נכשלו – אין גישה. דיווח לרמה הממונה והמשך הסכמה</span>`;
       else q=`<span class="pnq">לפי שיקול דעת:</span><span class="pch">${pn}${vc<4?(x.cas[i].ivx?"":B(i,"v1","וריד נוסף – הצליח"))+B(i,"v0","וריד נוסף – לא הצליח"):""}</span><span class="pnq">או גישה תוך-גרמית (IO) – מיקום:</span><span class="pch">${ioSites(x,i).map(([s0],n)=>B(i,"io"+n,s0)).join("")}</span>`}
     return `${x.cas.length>1?`<span class="pnq">פצוע ${x.cas[i].n}</span>`:""}${hist}${q}${L.length?`<span class="pch"><button type="button" class="ghost" data-iv="${k}" data-ici="${i}" data-ia="undo">ביטול צעד אחרון</button></span>`:""}`}).join("")}
@@ -1867,7 +1872,7 @@ function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")retur
   const pg=[],perr=[],acc=[],tbs=[];x.cas.forEach((c,i)=>{const v=(R.tri||{})[i];if(v&&v[0]!==c.tri)perr.push(`טריאז׳ שגוי – ${pN(c)} סווג ${TRI[v[0]]}, הנכון ${TRI[c.tri]}`)});Object.keys(R.tb||{}).forEach(k=>{if(!R.ck[k])return;Object.entries(R.tb[k]).forEach(([ci,T])=>{if(!T.att.length&&!T.cric)return;const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
     tbs.push(pn+T.att.map((a,m)=>`ניסיון ${m+1} ${a[0]==="fail"?"✗":a[0]==="deep"?"✓ (עמוק מדי – לא תוקן)":a[0]==="fixed"?"✓ (עומק תוקן)":"✓"}`).join(" → ")+(T.cric?`${T.att.length?" → ":""}קוניוטומיה${T.cj?" ישירה":""} ${T.cric==="ok"?"✓":"✗"}`:""));
     T.att.forEach((a,m)=>{if(!a[2]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי חמצון מקדים`);mA++}if(m>0&&!a[1]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי בוז׳י`);mA++}if(a[4]===0){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי הרדמה – המטופל מגיב לכאב`);mA++}if(a[3]){perr.push(`${pn}אינטובציה – ${a[3]}`);mA++}if(a[0]==="deep"){perr.push(`${pn}צינור עמוק מדי שלא תוקן`);mA++}});if(T.ce){perr.push(`${pn}${T.ce}`);mA++}})});Object.entries(R.rs||{}).forEach(([k,l])=>{if(!R.ck[k])return;(l||[]).forEach(t=>{if(/⚠/.test(t)){perr.push(t.replace("⚠ ",""));mA++}})});Object.keys(R.iv||{}).forEach(k=>{if(!R.ck[k])return;Object.entries(R.iv[k]).forEach(([ci,L])=>{if(!L.length)return;const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
-    acc.push(pn+L.map(a=>a[0]==="v"?(a[1]?"וריד ✓":"וריד ✗"):`IO ב-${a[1]}${a[2]?" ✗":" ✓"}`).join(" → "));L.forEach(a=>{if(a[0]==="io"&&a[2]){perr.push(`${pn}IO ב-${a[1]} – ${a[2]}`);mA++}if(a[0]==="io"&&a[3]){perr.push(`${pn}${a[3]}`);mA++}})})});
+    acc.push(pn+L.map(a=>a[0]==="v"?(a[1]?"וריד ✓":"וריד ✗"):`IO ב-${a[1]}${a[2]?" ✗":" ✓"}`).join(" → "));L.forEach(a=>{if(a[0]==="io"&&a[2]){perr.push(`${pn}IO ב-${a[1]} – ${a[2]}`);mA++}if(a[0]==="io"&&!hasAct(x,R,+ci,["vol","plasma","txa","abx","anal","flagyl","intub","midaz"])){perr.push(`${pn}IO בלי צורך במתן דם או תרופות`);mA++}})})});
 Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Object.entries(M).forEach(([ci,l])=>{const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
     if(l.length)pg.push(pn+l.map(q=>q[0]).join(", "));l.forEach(([d,e])=>{if(e){perr.push(`${pn}${d} בניגוד להתוויות – ${e}`);mA++}})})});
   Object.entries(R.dose||{}).forEach(([key,v])=>{const [st,lab]=String(v).split("|");if(st!=="bad")return;const [k,ci,d]=key.split("|");if(!R.ck[k])return;if(d){const M=painMap(R,k);if(!(M[ci]||[]).some(q=>q[0]===d))return}const pn=d&&x.cas.length>1?`פצוע ${x.cas[+ci].n}: `:"";perr.push(`${pn}${d?d+" – ":""}מינון שגוי (הנכון: ${lab||"לפי הפרוטוקול"})`);mA++});
