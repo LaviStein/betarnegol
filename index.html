@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 07:29";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 07:34";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1003,7 +1003,7 @@ function pickInj(tags,avoid,want){const all=INJS.filter(x=>injOK(x,tags)&&x.tri!
 /* ---- פרוצדורות לתרגול: הפצוע והתרחיש מותאמים כדי שתהיה התוויה ---- */
 const PROCS=[
  {id:"tube",n:"אינטובציה",lv:"mtb",inj:["j1","g4","g7","b9","f1"],ovr:{spo2:"85",rr:"32"}},
- {id:"cric",n:"קוניוטומיה",lv:"mtb",inj:["j1","f1"],ovr:{spo2:"84",rr:"34"},flag:"tubex",note:"שינוי צורה בפנים – אינטובציה לא תצליח"},
+ {id:"cric",n:"קוניוטומיה",lv:"mtb",inj:["j1","f1"],ovr:{spo2:"84",rr:"34"},flag:"tubex",note:"ניסיונות האינטובציה ייכשלו – מעבר לקוניוטומיה אחרי 3 ניסיונות של 2 מטפלים"},
  {id:"drain",n:"נקז חזה",lv:"mtb",inj:["g5","s1","k4"],ovr:{avpu:"U",rr:"6",spo2:"84"},ev:"ppv",note:"יונשם בלחץ חיובי ויתדרדר – זו ההתוויה לנקז"},
  {id:"vol",n:"החזר נפח",lv:"med",inj:["g6","b5","k6","g2","k1","b1","b2"],ovr:{bp:"74/42",rad:"לא נמוש",hr:"142",rr:"28",avpu:"V"},note:"הלם עמוק מדימום – גישה, פלזמה או דם ו-TXA"},
  {id:"pelv",n:"מקבע אגן",lv:"nm",inj:["k1","g11","b1"],ovr:{bp:"82/50",rad:"חלש",hr:"134"},note:"חשד לפגיעה באגן – מקבע אגן בלי לגלגל את הפצוע"},
@@ -1206,8 +1206,8 @@ const XB=[
  {l:"X",n:"עצירת דימומים",t:30,it:[["וידוא שהדימום הפורץ נעצר","med","bleed"],["הפיכה והפשטה – חיפוש פציעות ודימומים באזורים נסתרים","med"],["פאקינג באזורי מעבר ולחץ","med","junc"],["פולי – דימום מאזור מעבר שלא ניתן לפאקינג","mtb","junc"],["חבישת FC מעל – לפחות 3 דק׳ אחרי הפאקינג","med","junc"]]},
  {l:"C",n:"הערכה קלינית",t:60,it:[["בדיקת הכרה לפי AVPU","med"],["בדיקת נשימה – נושם / לא נושם","med"],["דופק רדיאלי – נוכחות ואיכות","med"],["דופק קרוטידי – כשהרדיאלי לא נמוש","med","carot"],["בדיקת עור – צבע, חום והזעה","med"],["פאלס אצבע – חוסר מדידה = סימן להלם","med"],["מדידת לחץ דם","nm"]]},
  {l:"C",n:"החלטה על הלם",it:[["וריד פריפרי – עד 2 ניסיונות למטפל","med"],["הלם עמוק – הנחיית הצוות לגישה ולהכנת מוצרי דם","mtb","dshock"],["החזר נפח – יעד SBP 90, הערכה חוזרת אחרי כל מנה","mtb","dshock"],["TXA 1 גרם – פציעה חודרת בגו או באזור מעבר","mtb","txa"]]},
- {l:"A",n:"נתיב אוויר – דרדור אמצעים",t:30,it:[["הערכת נתיב אוויר ומצוקה נשימתית","med"],["הושבה ורכינה קדימה – או שכיבה על הצד","med","sit"],["פתיחת פה וסילוק הפרשות","med","mouth"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["JT והחדרת AW – בהיעדר תגובה לכאב","med","unc"],["הנשמה באמבו – בהיעדר נשימה או סטורציה 88 ומטה אחרי הפעולות השמרניות","med","vent"],["אינטובציה – פגיעת נתיב אוויר משמעותית שלא נשלטת בפעולות שמרניות","mtb","intub"]]},
- {l:"R",n:"נשימה",it:[["ספירת נשימות – 30 שניות","med"],["בחשד – שמירה על עמש״צ","med","spine"],["חשיפת בית החזה והתרשמות מסימני חבלה","med"],["חבישה ל-3 צדדים על פצע חזה פתוח","nm","chestw"],["נקז חזה – רק לפי התוויה","mtb","chestw"]]},
+ {l:"A",n:"נתיב אוויר – דרדור אמצעים",t:30,it:[["הערכת נתיב אוויר – פנים, קול, מיתרי קול (בצקת, חסימה, סימני פיח) והפרשות","med"],["הושבה ורכינה קדימה – או שכיבה על הצד","med","sit"],["פתיחת פה וסילוק הפרשות","med","mouth"],["העשרה בחמצן","tg","o2"],["העשרה בחמצן – אם יש","hl","o2"],["JT והחדרת AW – בהיעדר תגובה לכאב","med","unc"],["טיפול בכאב – כחלק מהאמצעים השמרניים","med"],["הנשמה באמבו ומסכה – המטופל לא נושם או נושם בצורה לא מספקת והסטורציה ממשיכה לרדת למרות האמצעים השמרניים","med","vent"],["אינטובציה – הסטורציה ממשיכה לרדת מתחת ל-88% למרות האמצעים השמרניים והאמבו","mtb","intub"]]},
+ {l:"R",n:"נשימה",it:[["נשימה – איכות וכמות: משלים משפטים, מדבר, צרידות","med"],["ספירת נשימות – 30 שניות","med"],["סטורציה (תקין 94–100%) וחיבור לחמצן","med"],["בחשד – שמירה על עמש״צ","med","spine"],["חשיפת בית החזה והתרשמות מסימני חבלה","med"],["חבישה ל-3 צדדים על פצע חזה פתוח","nm","chestw"],["נקז חזה – רק לפי התוויה","mtb","chestw"]]},
  {l:"E",n:"חשיפה",t:60,it:[["הפשטה מלאה והפיכה – איתור כל הפציעות","med"],["ראש – סימני חבלה","med"],["בדיקת אישונים","med","pupil"],["פגיעת ראש: SBP 110, סטורציה 92 ומעלה, ראש ב-30°","mtb","tbi"],["צווארון בחשד לפגיעה בעמש״צ","nm","spine"],["כריכת אגן לפי התוויה","nm","pelv"],["סד תומאס לשבר בירך","mtb","femur"],["טיפול בכאב","med","pain"],["וריד שני – סקר שניוני","med","iv2"],["אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה","tg"],["כיסוי וחימום","med"],["חיתוך מצב וקביעת דחיפות פינוי","mtb"]]},
  {l:"פ",n:"הכנה לפינוי",it:[["העמסה וקיבוע לאלונקה","med"],["הערכה חוזרת לפני התזוזה – מדדים, חסמים וחבישות","med"],["דיווח לרמה הממונה ותיעוד ב-101","med"],["תיאום נקודת חבירה או מנחת","med"],["חבירה לפינוי והעברת מקל – דיווח מסודר לצוות המפנה","med"]]}];
 const RND="\u2060";
@@ -1377,11 +1377,11 @@ function runBind(){const x=getX();evBind();swPre();{const tb=$("#tabs2");if(tb&&
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;render()});
   document.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>{RUN.tri=RUN.tri||{};const i=+b.dataset.tri,v=b.dataset.tv;if(RUN.tri[i]&&RUN.tri[i][0]===v)delete RUN.tri[i];else RUN.tri[i]=[v,Math.round(rNow())];saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-tb]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.tb,i=+b.dataset.tci,a=b.dataset.ta,T=tbGet(RUN,k,i);
-    if(a==="pre")T.pre=T.pre?0:1;else if(a==="bg")T.bg=T.bg?0:1;
-    else if(a==="try"){const r=Math.random(),p=x.cas[i].tubex?0:T.bg?.75:.6,res=r<p*.85?"ok":r<p?"deep":"fail";T.att.push([res,T.bg,T.pre,T.att.length?"":tubeErr(x,i)]);T.pre=0}
+    if(a==="pre")T.pre=T.pre?0:1;else if(a==="sed")T.sed=T.sed?0:1;else if(a==="lid")T.lid=T.lid?0:1;else if(a==="asp")T.asp=T.asp?0:1;
+    else if(a==="try"){const r=Math.random(),p=x.cas[i].tubex?0:.65,res=r<p*.85?"ok":r<p?"deep":"fail";T.att.push([res,T.sed?1:0,T.pre,T.att.length?"":tubeErr(x,i)]);T.pre=0}
     else if(a==="fix"){T.att[T.att.length-1][0]="fixed"}
-    else if(a==="cric"||a==="cricj"){const fails=T.att.filter(q=>q[0]==="fail").length,face=isS(x.cas[i],["j1"])||!!x.cas[i].tubex;T.cj=a==="cricj"?1:0;
-      T.ce=fails>=2?"":a==="cric"?"קוניוטומיה לפני 2 ניסיונות אינטובציה שנכשלו":face?"":"קוניוטומיה ישירה בלי שינוי צורה בפנים";T.cric=Math.random()<.9?"ok":"fail"}
+    else if(a==="cric"){const fails=T.att.filter(q=>q[0]==="fail").length;T.cj=0;
+      T.ce=[fails<3?"קוניוטומיה לפני 3 ניסיונות אינטובציה שנכשלו (2 מטפלים)":"",T.lid?"":"קוניוטומיה בלי אלחוש מקומי בלידוקאין",T.asp?"":"קוניוטומיה בלי שאיבה לוידוא מיקום (ואקום ולא דם)"].filter(Boolean).join(" · ");T.cric=Math.random()<.9?"ok":"fail"}
     saveRun();const y=scrollY;QUIET=true;render();scrollTo(0,y)});
   document.querySelectorAll("[data-iv]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=b.dataset.iv,i=+b.dataset.ici,a=b.dataset.ia;RUN.iv=RUN.iv||{};const M=RUN.iv[k]||{},L=M[i]||[];
     if(a==="undo")L.pop();else if(a[0]==="v")L.push(["v",a==="v1"?1:0]);else{const st=ioSites(x,i)[+a.slice(2)];L.push(["io",st[0],st[1]])}
@@ -1693,7 +1693,7 @@ const PAINO=w=>w==="mahlaka"?["אקטיק"]:["קטמין IV","מורפיום IV"
 /* ---- וריד: מוצלח / לא מוצלח, ואז ניסיון נוסף או IO ---- */
 /* ---- אינטובציה: האתר מגריל את תוצאת הניסיון ---- */
 const TUBEROW=/^אינטובציה/;
-const tbGet=(R,k,i)=>{R.tb=R.tb||{};R.tb[k]=R.tb[k]||{};return R.tb[k][i]=R.tb[k][i]||{pre:0,bg:0,ind:0,att:[],cric:""}};
+const tbGet=(R,k,i)=>{R.tb=R.tb||{};R.tb[k]=R.tb[k]||{};return R.tb[k][i]=R.tb[k][i]||{pre:0,sed:0,ind:0,att:[],cric:""}};
 const tbState=(R,i)=>Object.values(R.tb||{}).map(M=>M[i]).filter(Boolean);
 const tubeOK=(R,i)=>tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok");
 /* פרוטוקול נתיב אוויר: אחרי אמבו – אם ריווי החמצן נשמר (גם מתחת ל-88) לא מדרדרים לאינטובציה */
@@ -1702,15 +1702,15 @@ function tubeInd(x,i){return hasAct(x,RUN,i,["vent"])&&satFail(x,i)}
 function tubeErr(x,i){if(!hasAct(x,RUN,i,["vent"]))return hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"דילוג בדרדור אמצעים – אינטובציה לפני הנשמה באמבו":"דילוג בדרדור אמצעים – אינטובציה לפני פעולות שמרניות ואמבו";return satFail(x,i)?"":"אין התוויה – ריווי החמצן נשמר באמבו, לא מדרדרים אמצעים"}
 function tubeUI(x,k){const r=RT[k]||{ci:-1},idx=(r.ci>=0?[r.ci]:r.who&&r.who.length?r.who:x.cas.map((_,i)=>i)).filter(i=>x.cas[i].tri!=="d"&&x.cas[i].tri!=="w");
   const B=(i,a,lab,cls)=>`<button type="button" class="${cls||""}" data-tb="${k}" data-tci="${i}" data-ta="${a}">${esc(lab)}</button>`;
-  return idx.map(i=>{const T=(RUN.tb&&RUN.tb[k]&&RUN.tb[k][i])||{pre:0,bg:0,att:[],cric:""},n=T.att.length,ok=T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok",deep=T.att.length&&T.att[n-1][0]==="deep";
-    const hist=T.att.map((a,m)=>{const tag=`ניסיון ${m+1}${a[1]?" עם בוז׳י":""}${a[2]?"":" · ⚠ בלי חמצון מקדים"}${m>0&&!a[1]?" · ⚠ בוז׳י חובה בניסיון השני":""}${a[3]?" · ⚠ "+a[3]:""}`;
-      return `<span class="rsp ${a[0]==="fail"||!a[2]||(m>0&&!a[1])||a[3]?"bad":""}">${esc(tag)}: ${a[0]==="fail"?"לא הצליח – רואים רק ושט, הסטורציה יורדת. חמצון חוזר באמבו":a[0]==="deep"?"הצינור עמוק מדי – התפשטות רק בצד ימין, ETCO2 תקין":a[0]==="fixed"?"הצינור נמשך ל-23 ס״מ – התפשטות שווה, ETCO2 36 ב-3 נשימות (יעד 35–45)":"הצליח – ETCO2 37 ב-3 נשימות רצופות (יעד 35–45), התפשטות שווה, צינור ב-23 ס״מ"}</span>`}).join("")+
-      (T.cric?`<span class="rsp ${T.cric==="ok"&&!T.ce?"":"bad"}">קוניוטומיה${T.cj?" ישירה":""}: ${T.cric==="ok"?"הצליחה – ETCO2 35, התפשטות שווה":"לא הצליחה – חזרה לאמבו ופינוי מיידי"}${T.ce?` · ⚠ ${esc(T.ce)} – מוריד נקודות`:""}</span>`:"");
+  return idx.map(i=>{const T=(RUN.tb&&RUN.tb[k]&&RUN.tb[k][i])||{pre:0,sed:0,att:[],cric:""},n=T.att.length,ok=T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok",deep=T.att.length&&T.att[n-1][0]==="deep";
+    const hist=T.att.map((a,m)=>{const tag=`ניסיון ${m+1}${m===2?" (מטפל שני)":""}${a[2]?"":" · ⚠ בלי חמצון מקדים"}${a[1]?"":" · ⚠ בלי הרדמה (דורמיקום + קטאמין)"}${a[3]?" · ⚠ "+a[3]:""}`;
+      return `<span class="rsp ${a[0]==="fail"||!a[2]||!a[1]||a[3]?"bad":""}">${esc(tag)}: ${a[0]==="fail"?"לא הצליח – רואים רק ושט, הסטורציה יורדת. חמצון חוזר באמבו":a[0]==="deep"?"הצינור עמוק מדי – התפשטות רק בצד ימין, ETCO2 תקין":a[0]==="fixed"?"הצינור נמשך ל-23 ס״מ – התפשטות שווה, ETCO2 36 ב-3 נשימות (יעד 35–45)":"הצליח – ETCO2 37 ב-3 נשימות רצופות (יעד 35–45), התפשטות שווה, צינור ב-23 ס״מ – לקבע את הצינור"}</span>`}).join("")+
+      (T.cric?`<span class="rsp ${T.cric==="ok"&&!T.ce?"":"bad"}">קוניוטומיה: ${T.cric==="ok"?"הצליחה – ETCO2 35, התפשטות שווה":"לא הצליחה – חזרה לאמבו ופינוי מיידי"}${T.ce?` · ⚠ ${esc(T.ce)} – מוריד נקודות`:""}</span>`:"");
     let q="";
     if(deep)q=`<span class="pch">${B(i,"fix","תיקון עומק הצינור")}</span>`;
     else if(!ok&&!T.cric){const fails=T.att.filter(a=>a[0]==="fail").length;
-      q=`<span class="pnq">לפני הניסיון:</span><span class="pch">${B(i,"pre","חמצון מקדים",T.pre?"on":"")}${B(i,"bg","בוז׳י",T.bg?"on":"")}</span>
-        <span class="pch">${fails<3?B(i,"try",`ביצוע ניסיון ${n+1}${fails===2?" – על ידי מטפל אחר":""}`):""}${fails>=2?B(i,"cric","מעבר לקוניוטומיה"):B(i,"cricj","קוניוטומיה ישירה – שינוי צורה בפנים, אין סיכוי לאינטובציה")+B(i,"cric","קוניוטומיה")}</span>`}
+      q=`<span class="pnq">לפני הניסיון:</span><span class="pch">${B(i,"pre","חמצון מקדים",T.pre?"on":"")}${B(i,"sed","הרדמה – דורמיקום + קטאמין",T.sed?"on":"")}</span>
+        <span class="pch">${fails<3?B(i,"try",`ביצוע ניסיון ${n+1}${fails===2?" – על ידי מטפל שני":""}`):""}${fails<3?B(i,"cric","קוניוטומיה"):""}</span>${fails>=3?`<span class="pnq">לפני הקוניוטומיה (חמצון מקדים אם אפשר):</span><span class="pch">${B(i,"lid","אלחוש מקומי – לידוקאין",T.lid?"on":"")}${B(i,"asp","שאיבה – ואקום ולא דם",T.asp?"on":"")}${B(i,"cric","מעבר לקוניוטומיה")}</span>`:""}`}
     return `${x.cas.length>1?`<span class="pnq">פצוע ${x.cas[i].n}</span>`:""}${hist}${q}`}).join("")}
 const IVROW=/^וריד פריפרי|^ניסיון וריד חוזר/;
 /* החזר נפח: אחרי הסימון בוחרים מה ניתן – פלזמה / דם מלא (דם מלא רק בתאג״ד), כל לחיצה = מנה */
@@ -1862,8 +1862,8 @@ function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")retur
     const a=actOf(t);if(SUBM[a]){if(a==="cat"){bA++;if(R.sm&&R.sm[k])bD++;else bmiss.push("בונוס: לא נרשמה שעה על ה-CAT")}else{mA++;if(R.sm&&R.sm[k])mD++;else miss.push("לא סומן CG / פולי מתחת ל-FC")}}});
   const trs=[];if(x.cas.length>=2){const T=R.tri||{};x.cas.forEach((c,i)=>{const v=T[i];mA++;if(!v){miss.push(`טריאז׳: ${pN(c)} לא סווג`)}else if(v[0]===c.tri){mD++;trs.push(`${pN(c)}: ${TRI[c.tri]} ✓`)}else trs.push(`${pN(c)}: סווג ${TRI[v[0]]} – הנכון ${TRI[c.tri]} ✗`)})}
   const pg=[],perr=[],acc=[],tbs=[];x.cas.forEach((c,i)=>{const v=(R.tri||{})[i];if(v&&v[0]!==c.tri)perr.push(`טריאז׳ שגוי – ${pN(c)} סווג ${TRI[v[0]]}, הנכון ${TRI[c.tri]}`)});Object.keys(R.tb||{}).forEach(k=>{if(!R.ck[k])return;Object.entries(R.tb[k]).forEach(([ci,T])=>{if(!T.att.length&&!T.cric)return;const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
-    tbs.push(pn+T.att.map((a,m)=>`ניסיון ${m+1} ${a[0]==="fail"?"✗":a[0]==="deep"?"✓ (עמוק מדי – לא תוקן)":a[0]==="fixed"?"✓ (עומק תוקן)":"✓"}`).join(" → ")+(T.cric?`${T.att.length?" → ":""}קוניוטומיה${T.cj?" ישירה":""} ${T.cric==="ok"?"✓":"✗"}`:""));
-    T.att.forEach((a,m)=>{if(!a[2]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי חמצון מקדים`);mA++}if(m>0&&!a[1]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי בוז׳י`);mA++}if(a[3]){perr.push(`${pn}אינטובציה – ${a[3]}`);mA++}if(a[0]==="deep"){perr.push(`${pn}צינור עמוק מדי שלא תוקן`);mA++}});if(T.ce){perr.push(`${pn}${T.ce}`);mA++}})});Object.entries(R.rs||{}).forEach(([k,l])=>{if(!R.ck[k])return;(l||[]).forEach(t=>{if(/⚠/.test(t)){perr.push(t.replace("⚠ ",""));mA++}})});Object.keys(R.iv||{}).forEach(k=>{if(!R.ck[k])return;Object.entries(R.iv[k]).forEach(([ci,L])=>{if(!L.length)return;const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
+    tbs.push(pn+T.att.map((a,m)=>`ניסיון ${m+1} ${a[0]==="fail"?"✗":a[0]==="deep"?"✓ (עמוק מדי – לא תוקן)":a[0]==="fixed"?"✓ (עומק תוקן)":"✓"}`).join(" → ")+(T.cric?`${T.att.length?" → ":""}קוניוטומיה ${T.cric==="ok"?"✓":"✗"}`:""));
+    T.att.forEach((a,m)=>{if(!a[2]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי חמצון מקדים`);mA++}if(!a[1]){perr.push(`${pn}ניסיון אינטובציה ${m+1} בלי הרדמה (דורמיקום + קטאמין)`);mA++}if(a[3]){perr.push(`${pn}אינטובציה – ${a[3]}`);mA++}if(a[0]==="deep"){perr.push(`${pn}צינור עמוק מדי שלא תוקן`);mA++}});if(T.ce){perr.push(`${pn}${T.ce}`);mA++}})});Object.entries(R.rs||{}).forEach(([k,l])=>{if(!R.ck[k])return;(l||[]).forEach(t=>{if(/⚠/.test(t)){perr.push(t.replace("⚠ ",""));mA++}})});Object.keys(R.iv||{}).forEach(k=>{if(!R.ck[k])return;Object.entries(R.iv[k]).forEach(([ci,L])=>{if(!L.length)return;const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
     acc.push(pn+L.map(a=>a[0]==="v"?(a[1]?"וריד ✓":"וריד ✗"):`IO ב-${a[1]}${a[2]?" ✗":" ✓"}`).join(" → "));L.forEach(a=>{if(a[0]==="io"&&a[2]){perr.push(`${pn}IO ב-${a[1]} – ${a[2]}`);mA++}})})});
 Object.keys(R.pain||{}).forEach(k=>{if(!R.ck[k])return;const M=painMap(R,k);Object.entries(M).forEach(([ci,l])=>{const pn=x.cas.length>1?`פצוע ${x.cas[ci].n}: `:"";
     if(l.length)pg.push(pn+l.map(q=>q[0]).join(", "));l.forEach(([d,e])=>{if(e){perr.push(`${pn}${d} בניגוד להתוויות – ${e}`);mA++}})})});
