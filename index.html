@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 12:05";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 12:08";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1540,8 +1540,8 @@ function baseCas(x,R,i){const c=x.cas[i],first=firstTx(x,R,i),t=rTime(R);const w
 function actFx(o,v,x,i){const N=k=>parseInt(o[k],10),S=(k,val)=>{o[k]=String(val)},unc=isUnc(o);
     switch(v){case"mouth":o.sec="";break;case"jt":if(unc)o.adj=true;break;
      case"intub":break;
-     case"sit":if(!unc){if(N("rr")>20)S("rr",N("rr")-3);if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+2))}break;
-     case"o2":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+5));break;
+     case"sit":if(!unc){if(N("rr")>20)S("rr",N("rr")-3);if(!isNaN(N("spo2")))S("spo2",satFail(x,i)?Math.min(87,N("spo2")+1):Math.min(99,N("spo2")+2))}break;
+     case"o2":if(!isNaN(N("spo2")))S("spo2",satFail(x,i)?Math.min(87,N("spo2")+1):Math.min(99,N("spo2")+5));break;
      case"vent":if(!isNaN(N("spo2")))S("spo2",satFail(x,i)?Math.max(70,N("spo2")-3):Math.min(99,N("spo2")+5));break;
      case"drain":if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+10));if(N("rr")>20)S("rr",N("rr")-6);if(o.rad==="לא נמוש"){o.rad="חלש";o.bp="98/60";if(N("hr")>110)S("hr",N("hr")-15)}break;
      case"vol":case"plasma":{const m=/(\d+)\/(\d+)/.exec(o.bp||"");if(m)o.bp=`${+m[1]+12}/${+m[2]+8}`;if(N("hr")>100)S("hr",N("hr")-8);if(o.rad==="לא נמוש")o.rad="חלש";break}
@@ -1576,8 +1576,8 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"intub":r="";break;
     case"mouth":r=o.sec?`נוקה: ${o.sec}`+(unc&&!o.adj?" · עדיין נוחר":""):"אין הפרשות בפה";break;
     case"side":r="הפצוע על הצד, הקיא יוצא מהפה";break;
-    case"sit":r=unc?"הפצוע לא בהכרה – לא ניתן להושיב":"הפצוע יושב, הנשימה קלה יותר";break;
-    case"o2":r=isNaN(sp)?"חמצן מחובר":`סטורציה עולה ל-${Math.min(99,sp+5)}`;break;
+    case"sit":r=unc?"הפצוע לא בהכרה – לא ניתן להושיב":satFail(x,i)?"הפצוע יושב – עדיין במצוקה נשימתית":"הפצוע יושב, הנשימה קלה יותר";break;
+    case"o2":r=isNaN(sp)?"חמצן מחובר":satFail(x,i)?`סטורציה ${Math.min(87,sp+1)} – כמעט לא משתפרת`:`סטורציה עולה ל-${Math.min(99,sp+5)}`;break;
     case"vent":r=parseInt(o.rr,10)>0&&sp>88?"⚠ אין התוויה לאמבו – הפצוע נושם וסטורציה מעל 88":parseInt(o.rr,10)>0&&!hasAct(x,RUN,i,["sit","mouth","jt","o2"])?"⚠ דילוג בדרדור אמצעים – אמבו לפני הפעולות השמרניות":(!parseInt(o.rr,10)||parseInt(o.rr,10)<10||o.avpu==="U"?"בית החזה עולה בהנשמות":"הפצוע נושם עצמונית")+(satFail(x,i)?" – ריווי החמצן לא נשמר למרות אמבו (ממשיך לרדת)":" – ריווי החמצן נשמר: ממשיכים להנשים ולהעריך, לא מדרדרים לאינטובציה");break;
     case"nonin":r=o.spo2==="—"?"נונין: לא נמדד":`נונין: ${o.spo2}`;break;
     case"iv":r=IVROW.test(t)?"":"וריד הוכנס ומקובע";break;case"plasma":r="פלזמה זורמת";break;case"vol":r="";break;case"prep":r="הגישה ומוצרי הדם בהכנה";break;case"io":r="IO הוכנס ומקובע";break;
