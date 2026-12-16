@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 13:27";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 13:31";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1091,7 +1091,7 @@ function casCard(c,i,x,edit){const tx=txFor(c,x.who);
    <div class="cca"><button class="mini pri" data-save="${i}">שמירה</button><button class="mini" data-cancel="1">ביטול</button></div></div>`;
   return `<div class="cc tri-${c.tri}"><div class="cch"><span class="no">${c.n}</span><b>${c.nm?`<span class="cnm">${esc(c.nm)}</span> · `:""}${esc(c.t)}</b><span class="trp">${TRI[c.tri]}</span><button class="ib" data-swap="${i}" aria-label="החלפת פצוע" title="החלפת פצוע"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button><button class="ib" data-edit="${i}" aria-label="עריכה" title="עריכה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
    ${x===draft?`<input class="nmi" type="text" data-nm="${i}" value="${esc(c.nm||"")}" placeholder="שם הנפגע (לא חובה)" maxlength="20" autocomplete="off" enterkeyhint="done">`:""}
-   ${c.req&&c.req.length?`<p class="pnote">✱ לבצע לפי התרחיש: ${esc(c.req.join(" · "))}</p>`:""}
+   
    ${c.proc?`<p class="pnote">🎯 לתרגול: ${esc(c.proc.join(", "))}${c.pnote?` · ${esc(c.pnote)}`:""}</p>`:""}<p class="see">${esc(c.see)}</p>${vitHTML(c,x.who,x.eq)}
    ${c.dyn&&c.dyn!=="—"?`<p class="dyn">אם לא מטפלים: ${esc(c.dyn)}</p>`:""}
    ${tx.length?`<details class="tx"><summary>טיפול צפוי (${WHO[x.who].name})</summary><ul>${tx.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
@@ -1245,7 +1245,7 @@ function reqSlot(b,t){const a=actOf(t),has=(l,re)=>b.findIndex(k=>k.l===l&&(!re|
 const uscBlocks=(x,b)=>{let SR=(SCN.find(z=>z[0]===x.scen)||[])[6];if(!SR&&!(x.cas||[]).some(c=>c.req&&c.req.length))return b;SR=SR||{};b=b.map(k=>({...k,it:k.it.slice(),ks:(k.ks||[]).slice()}));const nrm=t=>String(t).replace(/[\u2060"״׳'\-–]/g,"").replace(/\s+/g," ").trim(),have=new Set(b.flatMap(k=>k.it.map(nrm))),nd=a=>(a||[]).filter(t=>!have.has(nrm(t)));
   const reqs=[];if(x.scope!=="scene"&&!(x.mcl&&!sceneMgr(x))){(x.cas||[]).forEach(c=>reqs.push(...(c.req||[])));if(!x.rpx&&(!x.scope||(x.allCas||x.cas||[]).length===1))reqs.push(...(SR.req||[]))}
   const add=[...new Set(nd(reqs).map(String))];
-  if(b.length&&x.scope!=="scene"){add.forEach(t=>{const a=actOf(t);if(a){const ex=b.flatMap(k=>k.it).find(q=>actOf(q)===a);if(ex){AUTH_T.add(ex);return}}AUTH_T.add(t);const ix=reqSlot(b,t);b[ix].it.push(t);b[ix].ks.push("");have.add(nrm(t))});return b}
+  if(b.length&&x.scope!=="scene"){add.forEach(t=>{const a=actOf(t)||(/טובוס|צנרור|קוניו/.test(t)?"intub":"");if(a){const ex=b.flatMap(k=>k.it).find(q=>actOf(q)===a);if(ex){AUTH_T.add(ex);return}}{const n=nrm(t);const ex=n.length>=4&&b.flatMap(k=>k.it).find(q=>{const m=nrm(q);return m.includes(n)||n.includes(m)});if(ex){AUTH_T.add(ex);return}}AUTH_T.add(t);const ix=reqSlot(b,t);b[ix].it.push(t);b[ix].ks.push("");have.add(nrm(t))});return b}
   const sr=nd(SR.req);if(sr.length&&(x.scope==="scene"||!x.scope||(x.allCas||x.cas||[]).length===1)&&!x.rpx&&!(x.mcl&&!sceneMgr(x)))b.push({l:"⚑",n:"דגשי התרחיש – זירה",it:sr.slice(),ks:sr.map(()=>"")});return b};
 const blocksFor0=x=>{if(x.scope==="cas"&&mceOf(x))return mceCasBlocks(x);let b=XB.map(k=>{const f=k.it.filter(([t,l])=>lvOK(l,x.who)||eqOK(t,x));return {...k,it:f.map(([t])=>t),ks:f.map(r=>r[2]||"")}}).filter(k=>k.it.length);
   if(x.scope==="scene")b=[];if(x.scope==="scene"&&x.mcl&&!sceneMgr(x))return b;
