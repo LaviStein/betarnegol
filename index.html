@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:20";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:22";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1426,7 +1426,7 @@ function finishRun(){{const gx=getX();if(gx&&!gx.part&&gx.sid&&(gx.split||gx.fb=
 const HEAD=["g7","b9","k8","e3","f4","e1"],BLEED=["g1","g2","g3","g4","g8","l1","g11","b1","b2","b3","s2","c1"],CHEST=["g5","s1","k4","b6","f1","e4","e3"],PAIN=["m1","l1","g9","k2","k5","k7","b1","b2","b3","b4","f2","f3","k1","c1","s2","g8","g1"];
 const alive=c=>c.tri!=="w"&&c.tri!=="d"&&c.src!=="a1";
 const EVT=[
- {id:"vomit",n:"הקאה",w:c=>alive(c)&&c.avpu!=="U"?(HEAD.includes(c.src)||["g6","b5","k6"].includes(c.src)?3:1):0,see:"הפצוע מקיא ומשתעל, יש קיא בפה",adj:{aw:"קיא בפה"},
+ {id:"vomit",n:"הקאה",w:c=>alive(c)&&c.avpu!=="U"&&(HEAD.includes(c.src)||["g6","b5","k6"].includes(c.src))?3:0,see:"הפצוע מקיא ומשתעל, יש קיא בפה",adj:{aw:"קיא בפה"},
   exp:[["סיבוב על הצד תוך שמירה על עמש״צ","med"],["פתיחת פה וסילוק הפרשות","med"],["הערכה חוזרת של נתיב האוויר והנשימה","med"],["שאיבת הפרשות ושקילת נתיב אוויר מתקדם","mtb"]]},
  {id:"seize",n:"פרכוס",w:c=>alive(c)&&HEAD.includes(c.src)?4:0,see:"הפצוע מתחיל לפרכס – תנועות קצביות בכל הגוף ולא מגיב, כ-30 שניות",adj:{avpu:"P",hr:12,aw:"הפרשות ורוק בפה",gz:"1"},
   exp:[["הגנה על הראש והרחקת חפצים – לא מכניסים דבר לפה","med"],["אחרי הפרכוס: נתיב אוויר ושכיבה על הצד","med"],["הערכת הכרה ומדדים חוזרת ודיווח","med"],["מידאזולם לעצירת הפרכוס","mtb"],["ראש מורם ב-30°","mtb"],["חמצן","tg"]]},
@@ -1434,9 +1434,9 @@ const EVT=[
   exp:[["לחץ ישיר מיידי","med"],["הידוק ה-CAT או CAT נוסף מעל הראשון","med"],["פאקינג חוזר ו-FC באזור מעבר","med"],["הערכת הלם חוזרת – דופק רדיאלי ופאלס","med"],["מדידת ל״ד","mtb"],["החזר נפח לפי התוויה","mtb"],["TXA לפי התוויה","mtb"]]},
  {id:"desat",n:"מצוקה נשימתית מחמירה",w:c=>alive(c)&&["g5","s1","k4","b6"].includes(c.src)?4:0,see:"הנשימה נהיית מהירה ושטחית, הפצוע אומר שאין לו אוויר",adj:{spo2:-8,rr:8,hr:10},
   exp:[["חשיפת בית החזה והתרשמות חוזרת","med"],["הושבה אם אין מניעה","med"],["מדידת סטורציה חוזרת","med"],["חשד לחזה אוויר בלחץ – נקז חזה לפי התוויה","mtb"],["חמצן","tg"],["דיווח ובקשה להאיץ את הפינוי","med"]]},
- {id:"agit",n:"אי שקט",w:c=>alive(c)&&c.tri==="u"&&c.avpu==="A"?2:0,see:"הפצוע חסר מנוחה, מנסה לקום ולתלוש את החבישות",adj:{avpu:"V",hr:8},
+ {id:"agit",n:"אי שקט",eff:1,w:c=>{const sp=parseInt(c.spo2,10);return alive(c)&&c.tri==="u"&&c.avpu==="A"&&(shockish(c)||c.rad!=="חזק"||sp<92||HEAD.includes(c.src))?2:0},see:"הפצוע חסר מנוחה, מנסה לקום ולתלוש את החבישות",adj:{avpu:"V",hr:8},
   exp:[["לזכור: אי שקט יכול להיות סימן להלם או לחוסר חמצן","med"],["הערכת הכרה, דופק רדיאלי ופאלס חוזרת","med"],["הרגעה וקיבוע","med"],["בדיקת החבישות וה-CAT","med"]]},
- {id:"loc",n:"ירידה בהכרה",w:c=>alive(c)&&(HEAD.includes(c.src)||c.tri==="u")&&c.avpu!=="U"&&c.avpu!=="P"?2:0,see:"הפצוע מפסיק לענות לשאלות, מגיב רק לכאב",adj:{avpu:"P"},
+ {id:"loc",n:"ירידה בהכרה",eff:1,w:c=>alive(c)&&(HEAD.includes(c.src)||c.tri==="u"&&(shockish(c)||c.rad!=="חזק"))&&c.avpu!=="U"&&c.avpu!=="P"?2:0,see:"הפצוע מפסיק לענות לשאלות, מגיב רק לכאב",adj:{avpu:"P"},
   exp:[["AVPU חוזר","med"],["JT והחדרת AW לפי התוויה","med"],["הערכת נשימה ודופק","med"],["אינטובציה לפי התוויה וקפנוגרפיה","mtb"],["דיווח והאצת הפינוי","med"]]},
  {id:"cold",n:"רעד וקור",min:150,w:c=>alive(c)?1:0,see:"הפצוע רועד ואומר שקר לו",
   exp:[["כיסוי ובידוד מהקרקע","med"],["שמיכה או ערכת חימום","med"],["חימום נוזלים בקינפלו","tg"]]},
@@ -1446,7 +1446,7 @@ const EVT=[
   exp:[["ניסיון חוזר – עד 2 ניסיונות למטפל, 4 לפצוע","med"],["גישה תוך-גרמית (IO) אם אין וריד","mtb"],["EZ-IO במיקום הנכון: Tibia או Humerus","tg"]]},
  {id:"nopx",n:"הפאלס מפסיק לקרוא",eff:1,w:c=>{const m=/^(\d+)/.exec(c.bp||"");return alive(c)&&c.tri==="u"&&c.spo2!=="—"&&(c.rad!=="חזק"||(m&&+m[1]<100))?2:0},see:"מד הסטורציה באצבע מפסיק לתת קריאה",adj:{px:"1"},
   exp:[["לזכור: חוסר מדידה = סימן להלם","med"],["הערכת הלם חוזרת – דופק רדיאלי","med"],["מדידת ל״ד","mtb"],["נונין לסטורציה מהאוזן","tg"]]},
- {id:"fire",n:"ירי חוזר לזירה",g:x=>scTags(x.scen).some(t=>["gsw","blast"].includes(t))?2:0,see:"נשמע ירי לכיוון הכוח!",
+ {id:"fire",n:"ירי חוזר לזירה",g:x=>{const z=SCN.find(q=>q[0]===x.scen);return z&&["fire","terror","blast"].includes(z[1])&&scTags(x.scen).some(t=>["gsw","blast"].includes(t))?2:0},see:"נשמע ירי לכיוון הכוח!",
   exp:[["מחסה מיידי – עוצרים כל טיפול שאינו מציל חיים","med"],["גרירת הפצועים למחסה","med"],["חוזרים לטיפול רק כשהזירה מאובטחת","med"]]},
  {id:"ppv",n:"התדרדרות בהנשמה בלחץ חיובי",w:()=>0,see:"דקה אחרי תחילת ההנשמה: הסטורציה צונחת, הדופק הרדיאלי נעלם, ההנשמה קשה ובית החזה עולה רק בצד אחד",adj:{spo2:-10,rad:"לא נמוש",bp:"76/40",hr:18},
   exp:[["הערכה חוזרת של R","med"],["שלילת מקור דימום אחר","mtb"],["נקז חזה בצד הפגוע","mtb"]]},
@@ -1457,7 +1457,7 @@ const evOf=id=>EVT.find(e=>e.id===id);
 function evPick(x){const now=rNow(),used=RUN.evs||[],c=[];
   EVT.forEach(e=>{if(e.min&&now<e.min)return;
     if(e.g){if(!used.some(u=>u.id===e.id)){const w=e.g(x);if(w)c.push([w,e,-1])}return}
-    x.cas.forEach((k,i)=>{if(used.some(u=>u.id===e.id&&u.ci===i))return;if(e.id==="cold"&&hasAct(x,RUN,i,["warm"]))return;if(e.id==="rebleed"&&!hasAct(x,RUN,i,["cat","pack","press","fc"]))return;if(e.id==="ivout"&&!ivOK(x,RUN,i))return;const w=e.w(e.eff?{...effCas(x,RUN,i),src:k.src,tri:k.tri}:k);if(w)c.push([w,e,i])})});
+    x.cas.forEach((k,i)=>{if(used.some(u=>u.id===e.id&&u.ci===i))return;if(e.id==="cold"&&hasAct(x,RUN,i,["warm"]))return;if(e.id==="rebleed"&&!hasAct(x,RUN,i,["cat","pack","press","fc"]))return;if(e.id==="ivout"&&!ivOK(x,RUN,i))return;if(e.id==="pain"&&hasAct(x,RUN,i,["painx","anal","actiq"]))return;const w=e.w(e.eff?{...effCas(x,RUN,i),src:k.src,tri:k.tri}:k);if(w)c.push([w,e,i])})});
   if(!c.length)return null;let s=c.reduce((a,q)=>a+q[0],0)*Math.random();for(const q of c){s-=q[0];if(s<=0)return q}return c[c.length-1]}
 const ROWV=[[/דופק קרוטידי/,"carot"],[/בדיקת עור/,"skin"],[/AVPU/,"av"],[/ספירת נשימות/,"rr"],[/אישונים/,"pup"],[/בהיעדר נשימה|בדיקת נשימה/,"br"],[/דופק רדיאלי/,"pulse"],[/פאלס/,"sp"],[/לחץ דם/,"bp"],[/הערכת נתיב אוויר/,"aw"]];
 const SEC0={g7:"דם והפרשות בפה",g4:"דם בפה, נפיחות בצוואר",e4:"פיח בפה",j1:"דם מצטבר בפה – שבר בלסת"};
