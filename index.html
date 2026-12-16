@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 00:13";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 07:29";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1854,7 +1854,7 @@ function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")retur
     const ts=b.it.map((_,ii)=>R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
     if(m.length)miss.push(`${b.l} · ${b.n}: ${m.join(" · ")}`);else if(b.it.some((t,ii)=>b.sh[ii]&&!isBonus(t)))fullB.push(`${b.l} · ${b.n}`);if(bm.length)bmiss.push(`${b.l}: ${bm.join(" · ")}`);
     const st={l:b.l,n:b.n,A:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)).length,D:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&R.ck[bi+"-"+ii]).length,m,tm:null,t:b.t};blk.push(st);
-    if(!m.length&&ts.length){const end=Math.max(...ts),d=end-prev;if(b.t){st.tm=d;(d<=b.t?good:late).push(`${b.l} · ${b.n}: ${fmtT(d)} (יעד ${b.t} שנ׳)`)}prev=end}});
+    if(!m.length&&ts.length){const end=Math.max(...ts),d=Math.max(0,end-prev);if(b.t){st.tm=d;(d<=b.t?good:late).push(`${b.l} · ${b.n}: ${fmtT(d)} (יעד ${b.t} שנ׳)`)}prev=Math.max(prev,end)}});
   (R.evs||[]).forEach((ev,n)=>{const it=evItems(x,ev.id);it.forEach((t,ii)=>cnt(t,"E"+n+"-"+ii));const m=it.filter((t,ii)=>!isBonus(t)&&!R.ck["E"+n+"-"+ii]),bm=it.filter((t,ii)=>isBonus(t)&&!R.ck["E"+n+"-"+ii]);
     if(m.length)miss.push(`⚡ סבב חוזר · ${evOf(ev.id).n}: ${m.join(" · ")}`);if(bm.length)bmiss.push(`⚡ ${evOf(ev.id).n}: ${bm.join(" · ")}`)});
   (R.fr||[]).forEach((r,n)=>{cnt(r.t,"F"+n);if(!R.ck["F"+n])miss.push(`ממצא מהסריקה: ${r.t.replace("טיפול בממצא: ","")}${x.cas.length>1?` (פצוע ${x.cas[r.ci].n})`:""}`)});
