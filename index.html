@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 13:04";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 13:13";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1673,7 +1673,7 @@ function relWho(key,x,R){if(!key)return null;
     case"o2":ok=S_RESP.includes(src)||sp<94||c.spo2==="—"||deepShock(c,x.who)||["e3","g7","b9","k8"].includes(src);break;
     case"carot":ok=c.rad==="לא נמוש";break;case"shock":ok=shockish(c)||c.rad!=="חזק"||c.spo2==="—";break;case"dshock":ok=deepShock(c,x.who)||tbiVol(x,c,i);break;
     case"txa":ok=["g2","g3","g4","g5","g6","g11","b5","s1"].includes(src)||deepShock(c,x.who);break;case"chestw":ok=isS(c0,["g5","s1"]);break;
-    case"tbi":ok=["g7","b9"].includes(src);break;case"flagyl":ok=["g6","b5","g7"].includes(src);break;case"femur":ok=src==="k2";break;case"intub":ok=isS(c0,["j1","g4","f1"]);break;
+    case"tbi":ok=["g7","b9"].includes(src);break;case"flagyl":ok=["g6","b5","g7"].includes(src);break;case"femur":ok=src==="k2";break;case"intub":ok=satFail(x,i);break;
     case"spine":ok=tags.some(t=>["blunt","blast","crush","elec"].includes(t))&&!["g4"].includes(src);break;
     case"pelv":ok=S_PELV.includes(src)||src==="g11";break;case"pupil":ok=HEAD.includes(src);break;case"iv2":ok=ivOK(x,R,i)||hasAct(x,R,i,["io"]);break;case"pain":ok=!unc&&PAIN.includes(src);break}
    return ok?i:-1}).filter(i=>i>=0)}
@@ -1699,7 +1699,9 @@ const tbGet=(R,k,i)=>{R.tb=R.tb||{};R.tb[k]=R.tb[k]||{};return R.tb[k][i]=R.tb[k
 const tbState=(R,i)=>Object.values(R.tb||{}).map(M=>M[i]).filter(Boolean);
 const tubeOK=(R,i)=>tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed")||T.cric==="ok");
 /* פרוטוקול נתיב אוויר: אחרי אמבו – אם ריווי החמצן נשמר (גם מתחת ל-88) לא מדרדרים לאינטובציה */
-function satFail(x,i){const c=x.cas[i];return isS(c,["j1","g4","f1"])||!!c.tubex||(c.proc||[]).some(q=>q==="tube"||q==="cric")}
+function reqAW(x,i){const c=x.cas[i],SR=(SCN.find(z=>z[0]===x.scen)||[])[6],sc=SR&&Array.isArray(SR.cas)?SR.cas[(c.n||i+1)-1]:null;
+  const rq=[...(c.req||[]),...((sc&&sc.req)||[]),...(SR&&(x.cas.length===1||["g7","b9","j1","g4","f1"].includes(c.src))?(SR.req||[]):[])];return rq.some(t=>/אינטובציה|קוניוטומיה/.test(String(t)))}
+function satFail(x,i){const c=x.cas[i];return isS(c,["j1","g4","f1"])||!!c.tubex||(c.proc||[]).some(q=>q==="tube"||q==="cric")||reqAW(x,i)}
 function drainWhy(x,i,o){const c0=x.cas[i],sp=parseInt(o.spo2,10),lowSp=isNaN(sp)||sp<=88,loc=isS(c0,["g5","s1","k4"]),vent=hasAct(x,RUN,i,["vent"])||tubeOK(RUN,i);
   if(vent){const m=[];if(!loc)m.push("סימן ממקם לצד הפגוע");if(!((RUN.evs||[]).some(e=>e.id==="ppv"&&e.ci===i)||deepShock(o,x.who)))m.push("סימני הלם עמוק שהחלו אחרי ההנשמה");
     if(!ckRows(x,RUN).some(r=>/שלילת מקור דימום/.test(r.t)&&(r.ci===-1||r.ci===i)))m.push("שלילת מקור דימום אחר שמסביר את ההלם");if(!lowSp)m.push("סטורציה 88% ומטה או לא נמדדת");return m.join(", ")}
