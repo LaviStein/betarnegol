@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:30";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:33";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -995,7 +995,8 @@ const SC_TAGS={fire:["gsw"],blast:["blast"],terror:["gsw"],vehicle:["blunt","cru
 const SC_OVR={"s10": ["#b3", "#b2", "#b4"], "s12": ["stab"], "s14": ["stonehead"], "s15": ["#k3", "#k2", "#k7", "#k4", "#k1"], "s16": ["legcrush"], "s17": ["#g1"], "s18": ["#k2", "#k3", "#k4", "#k6", "#k1", "#b9", "#k7"], "s19": ["#l1"], "s20": ["burn"], "s21": ["heat"], "s22": ["hypo"], "s23": ["#g4"], "s25": ["#k1", "#m1", "#k5", "#k2"], "s26": ["#k2", "#k3", "#k4", "#k6", "#k1", "#b9", "#k7"], "b2": ["blast", "crush"], "b3": ["blast", "burn"], "b4": ["blast", "crush"], "b6": ["blast", "crush"], "b8": ["blast", "crush"], "b10": ["#b1", "#b2", "#b3", "#b4", "#b7"], "b12": ["blast", "burn"], "b13": ["blast", "burn"], "b15": ["blast", "crush"], "t2": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "t3": ["stab"], "t5": ["#k8", "#k7", "#b9"], "t7": ["#c1", "#k1", "#k2", "#k4", "#k3", "#k6", "#b9", "#k7"], "t9": ["#k1", "#k2", "#k5", "#k7", "#s1", "#s2"], "t10": ["blast"], "t11": ["gsw", "blast"], "v1": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v2": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v3": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v4": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v5": ["#k1", "#k4", "#k6", "#m1"], "v6": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v7": ["blast", "#k3", "#k2", "#k4"], "v8": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v9": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "v10": ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6", "#k7", "#b9", "#j1"], "a4": ["#b4", "#b5", "#b7", "#b8", "#g10", "#b3", "#j1"], "a5": ["#k2", "#k3", "#k4", "#k6", "#k1", "#b9", "#k7"], "a6": ["#k2", "#k3", "#k4", "#k6", "#k1", "#b9", "#k7"], "a7": ["#k2", "#k3", "#k4", "#k6", "#k1", "#b9", "#k7"], "a8": ["burn"], "a9": ["elec"], "a10": ["#l1"], "a11": ["#c1", "#k1", "#k2", "#k4", "#k3", "#k6", "#b9", "#k7"], "a13": ["#g10", "#b4", "#b8", "#b5"], "e1": ["heat"], "e2": ["hypo"], "e3": ["co"], "e4": ["smoke", "co"], "e5": ["smoke", "burn"], "e6": ["snake"], "e7": ["burn", "smoke"], "e8": ["smoke", "co"], "e9": ["heat"], "mc1": ["blast", "#c1", "#k1", "#k2", "#k4", "#k3", "#k6", "#b9", "#k7"], "mc2": ["blast"], "mc3": ["gsw", "blast"], "s8": ["#b4", "#b5", "#b8", "#b6", "#b9", "#j1", "#b3", "#g10"], "s9": ["#b5", "#b8", "#b4", "#b6", "#j1", "#b9", "#b3", "#g10"], "a2": ["#g1", "#g2", "#g11", "#g6", "#g8", "#g3", "#g9"]};
 const scTags=id=>{const s=SCN.find(x=>x[0]===id);return SC_OVR[id]||(s?SC_TAGS[s[1]]:["gsw"])};
 const scRange=id=>{const s=SCN.find(x=>x[0]===id);const m=(s?s[5]:"1").split("–").map(Number);return [m[0],m[1]||m[0]]};
-const mkCas=(inj,i)=>({n:i+1,src:inj.id,t:inj.t,tri:inj.tri,see:inj.see,hr:inj.hr,rad:inj.rad,rr:inj.rr,bp:inj.bp,spo2:inj.spo2,avpu:inj.avpu,dyn:inj.dyn});
+const NARX=["g2","g3","g4","g11"],NAR_SEE=" · פצע כניסה קטן מאוד – אי אפשר להכניס אצבע";
+const mkCas=(inj,i)=>{const c={n:i+1,src:inj.id,t:inj.t,tri:inj.tri,see:inj.see,hr:inj.hr,rad:inj.rad,rr:inj.rr,bp:inj.bp,spo2:inj.spo2,avpu:inj.avpu,dyn:inj.dyn};if(NARX.includes(inj.id)&&typeof draft!=="undefined"&&draft&&draft.who!=="mahlaka"&&Math.random()<.35){c.nar=1;c.see=(c.see||"")+NAR_SEE}return c};
 // הוצאו (לא מופיעים בספר הטראומה): הרעלת פחמן חד-חמצני, קרע בעור התוף
 const INJ_OFF=new Set(["e3","b7"]),SC_HIDE=new Set(["e3"]);
 const injOK=(x,tags)=>!!x&&(tags.includes("#"+x.id)||x.tags.some(t=>tags.includes(t)));
@@ -1009,15 +1010,16 @@ const PROCS=[
  {id:"drain",n:"נקז חזה",lv:"mtb",inj:["g5","s1","k4"],ovr:{avpu:"U",rr:"6",spo2:"84"},ev:"ppv",note:"יונשם בלחץ חיובי ויתדרדר – זו ההתוויה לנקז"},
  {id:"vol",n:"החזר נפח",lv:"med",inj:["g6","b5","k6","g2","k1","b1","b2"],ovr:{bp:"74/42",rad:"לא נמוש",hr:"142",rr:"28",avpu:"V"},note:"הלם עמוק מדימום – גישה, מוצרי דם ו-TXA"},
  {id:"pelv",n:"מקבע אגן",lv:"nm",inj:["k1","g11","k1","g11","k1","g11","b1"],ovr:{bp:"82/50",rad:"חלש",hr:"134"},note:"חשד לפגיעה באגן – מקבע אגן בלי לגלגל את הפצוע"},
+ {id:"foley",n:"פולי",lv:"mtb",inj:["g2","g3","g4","g11"],flag:"nar",note:"פצע כניסה קטן מדי לפאקינג – רק פולי יעצור את הדימום"},
  {id:"io",n:"EZ-IO",lv:"mtb",inj:["g6","g2","b2","b1","k1"],ovr:{bp:"78/45",rad:"לא נמוש",hr:"140"},flag:"ivx",note:"ורידים קרסו – ניסיונות הווריד ייכשלו"}];
 function applyProcs(){const P=PROCS.filter(p=>(draft.procs||[]).includes(p.id)&&lvOK(p.lv,draft.who));draft.tsince=0;draft.fev=[];
-  draft.cas=draft.cas.map((c,i)=>c.alt?mkCas(INJS.find(q=>q.id===c.src),i):c);draft.cas.forEach(c=>{delete c.proc;delete c.pnote;delete c.ivx;delete c.tubex});if(!P.length)return;
+  draft.cas=draft.cas.map((c,i)=>c.alt?mkCas(INJS.find(q=>q.id===c.src),i):c);draft.cas.forEach(c=>{delete c.proc;delete c.pnote;delete c.ivx;delete c.tubex;if(c.nar&&!(c.see||"").includes(NAR_SEE))delete c.nar});if(!P.length)return;
   const need=P.flatMap(p=>p.inj.map(id=>(INJS.find(q=>q.id===id)||{tags:[]}).tags)).flat();
   const ok=id=>{const t=scTags(id);return P.every(p=>p.inj.some(q=>injOK(INJS.find(z=>z.id===q),t)))};
   if(!ok(draft.scen)){const l=SCN.filter(z=>!SC_HIDE.has(z[0])&&z[4].split(" ").includes(draft.loc)&&ok(z[0]));if(l.length){draft.scen=l[Math.floor(Math.random()*l.length)][0];draft.casFor=draft.scen;
     const tg=scTags(draft.scen);draft.cas=draft.cas.map((c,i)=>c.src&&(INJS.find(q=>q.id===c.src)||{tags:[]})&&injOK(INJS.find(q=>q.id===c.src),tg)?c:mkCas(pickInj(tg,draft.cas.map(z=>z.src),c.tri==="n"?"n":"u"),i))}}
   const tg=scTags(draft.scen),inTg=id=>injOK(INJS.find(q=>q.id===id),tg),rndPick=a=>a[Math.floor(Math.random()*a.length)];
-  const applyP=(i,p)=>{const c=draft.cas[i];Object.assign(c,p.ovr||{});c.proc=[...(c.proc||[]),p.n];if(p.note)c.pnote=[c.pnote,p.note].filter(Boolean).join(" · ");if(p.flag)c[p.flag]=1;if(p.tsince)draft.tsince=p.tsince;if(p.ev)draft.fev.push({id:p.ev,ci:i})};
+  const applyP=(i,p)=>{const c=draft.cas[i];Object.assign(c,p.ovr||{});c.proc=[...(c.proc||[]),p.n];if(p.note)c.pnote=[c.pnote,p.note].filter(Boolean).join(" · ");if(p.flag){c[p.flag]=1;if(p.flag==="nar"&&!(c.see||"").includes(NAR_SEE))c.see=(c.see||"")+NAR_SEE};if(p.tsince)draft.tsince=p.tsince;if(p.ev)draft.fev.push({id:p.ev,ci:i})};
   let rem=P.slice();
   while(rem.length){const cnt={};rem.forEach(p=>p.inj.forEach(id=>cnt[id]=(cnt[id]||0)+1));const used=draft.cas.flatMap(c=>[c.src,...(c.alt||[])]);
     const ids=Object.keys(cnt),best=Math.max(...ids.map(id=>cnt[id]+(inTg(id)?.5:0)+(used.includes(id)&&!draft.cas.some(c=>c.src===id&&!c.proc)?-.3:0)));
@@ -1566,7 +1568,7 @@ function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
     actFx(o,v,x,i);}
   if(tubeOK(R,i)){o.adj=true;o.sec="";o.tube=true;o.rr="12";o.cric=!tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed"));if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+8))}
   return o}
-function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return["pack","press","foley"];if(isUnc(c0))return["jt","intub","mouth","vent"];
+function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return c0.nar?["foley"]:["pack","press","foley"];if(isUnc(c0))return["jt","intub","mouth","vent"];
   if(s==="j1")return["sit","mouth"];if(S_RESP.includes(s))return["sit","drain","o2","chest"];if(shockish(c0)||c0.rad!=="חזק")return["iv","plasma","io"];return null}
 function firstTx(x,R,i){if(!x||!R)return 0;const c0=x.cas[i],a=critActs(c0);let t=0;
   for(const r of ckRows(x,R)){if(!(r.ci===-1||r.ci===i))continue;const q=actOf(r.t);if(!q||(a&&!a.includes(q)))continue;if(!t||r.at<t)t=r.at}return t}
@@ -1578,9 +1580,9 @@ function respOf(x,t,ci,who){const a=actOf(t);if(!a)return [];const idx=ci>=0?[ci
     case"chest":r=f[1]||FDEF[1];break;case"head":r=f[2]||FDEF[2];break;
     case"cat":r=S_CAT.includes(src)?"CAT הוצב בראש הגפה – הדימום נעצר, אין דופק דיסטלי":"אין דימום פורץ מגפה";break;
     case"press":r=bl?"הדימום נחלש תחת הלחץ":"אין דימום פעיל";break;
-    case"bleedok":r=!bl?"אין דימום פורץ":hasAct(x,RUN,i,["cat","pack","foley"])?"הדימום נעצר":"הדימום ממשיך!";break;
+    case"bleedok":r=!bl?"אין דימום פורץ":hasAct(x,RUN,i,c0.nar?["cat","foley"]:["cat","pack","foley"])?"הדימום נעצר":"הדימום ממשיך!";break;
     case"chk":r=bl?"החבישות וה-CAT במקום, ללא דימום חוזר":"החבישות במקום";break;
-    case"pack":r=S_JUNC.includes(src)?"הפצע מולא – הדימום נעצר בלחץ":"אין דימום באזורי מעבר";break;
+    case"pack":r=c0.nar?"החור קטן מדי – אי אפשר לבצע פאקינג, הדימום ממשיך":S_JUNC.includes(src)?"הפצע מולא – הדימום נעצר בלחץ":"אין דימום באזורי מעבר";break;
     case"fc":r=S_JUNC.includes(src)?"החבישה מהודקת ולא מדממת":"החבישה במקום";break;
     case"jt":r=unc?"AW הוחדר – הנחירות פסקו":"הפצוע בהכרה ומשתעל – לא סובל AW";break;
     case"intub":r="";break;
@@ -1868,7 +1870,7 @@ function rpSummary(x){const R=x.run,dur=elapsed(R),T=R.tri||{};
 function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")return rpSummary(x);if(x.tabs&&!x.scope)return tabSummary(x);setDiff(x);const B=blocksFor(x),dur=elapsed(R);
   B.forEach((b,bi)=>{b.sh=b.it.map((t,ii)=>!!R.ck[bi+"-"+ii]||AUTH_T.has(t)||relKey(b.ks&&b.ks[ii],x,R)||isBonus(t)&&!t.endsWith(RND)&&!["pupil","iv2","junc"].includes(b.ks[ii]))});
   const miss=[],bmiss=[],late=[],good=[],fullB=[],blk=[];let prev=0,mA=0,mD=0,bA=0,bD=0;
-  const ckA=new Set(ckRows(x,R).map(r=>actOf(r.t))),altOK=t=>{const a=actOf(t);return a==="foley"||(a==="pack"&&ckA.has("foley"))};
+  const ckA=new Set(ckRows(x,R).map(r=>actOf(r.t))),narAny=(x.cas||[]).some(c=>c.nar),altOK=t=>{const a=actOf(t);return (a==="foley"&&!narAny)||(a==="pack"&&(ckA.has("foley")||narAny))};
   const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else if(R.ck[k]||!altOK(t)){mA++;if(R.ck[k])mD++}};
   B.forEach((b,bi)=>{b.it.forEach((t,ii)=>{const d=fcEarly(t,R.ck[bi+"-"+ii],b.it.map((q,qi)=>[q,R.ck[bi+"-"+qi]]));if(d)late.push(`חבישת FC ${fmtT(d)} אחרי הפאקינג – פחות מ-3 דקות`)});if(!b.sh.some(Boolean))return;
     b.it.forEach((t,ii)=>{if(b.sh[ii])cnt(t,bi+"-"+ii)});
@@ -2238,7 +2240,7 @@ const BIND={
    document.querySelectorAll("[data-swap]").forEach(b=>b.onclick=()=>{const i=+b.dataset.swap,old=draft.cas[i],tg=scTags(draft.scen);let hist=[...(old.hist||[]),old.src];
      if(old.proc&&old.proc.length&&!old.alt){const PP=PROCS.filter(p=>old.proc.includes(p.n));let ids=PP.reduce((a,p)=>a.filter(x=>p.inj.includes(x)),PP[0].inj.slice()).filter(id=>id!==old.src&&!draft.cas.some((c,j)=>j!==i&&c.src===id));
        if(!ids.length)ids=[...new Set(PP.flatMap(p=>p.inj))].filter(id=>id!==old.src&&!draft.cas.some((c,j)=>j!==i&&c.src===id));const av=ids.filter(id=>!hist.includes(id)),L=av.length?av:ids;
-       if(L.length){const id=L[Math.floor(Math.random()*L.length)],c=mkCas(INJS.find(q=>q.id===id),i);c.hist=av.length?hist:[old.src];PP.forEach(p=>{Object.assign(c,p.ovr||{});c.proc=[...(c.proc||[]),p.n];if(p.note)c.pnote=[c.pnote,p.note].filter(Boolean).join(" · ");if(p.flag)c[p.flag]=1});
+       if(L.length){const id=L[Math.floor(Math.random()*L.length)],c=mkCas(INJS.find(q=>q.id===id),i);c.hist=av.length?hist:[old.src];PP.forEach(p=>{Object.assign(c,p.ovr||{});c.proc=[...(c.proc||[]),p.n];if(p.note)c.pnote=[c.pnote,p.note].filter(Boolean).join(" · ");if(p.flag){c[p.flag]=1;if(p.flag==="nar"&&!(c.see||"").includes(NAR_SEE))c.see=(c.see||"")+NAR_SEE}});
          if(c.proc.length<PP.length||!PP.every(p=>p.inj.includes(id))){draft.cas[i]=c;applyProcs()}else draft.cas[i]=c;EDIT=-1;render();return}}
      const pool=INJS.filter(q=>!INJ_OFF.has(q.id)&&q.tags.some(t=>tg.includes(t))&&q.tri!=="w"&&q.tri!=="d"&&!draft.cas.some((c,j)=>j!==i&&c.src===q.id)&&q.id!==old.src);
      let av=pool.filter(q=>!hist.includes(q.id));if(!av.length){hist=[old.src];av=pool}
