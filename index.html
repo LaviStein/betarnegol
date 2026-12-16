@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:22";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 14:30";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1566,7 +1566,7 @@ function effCas(x,R,i){const o=baseCas(x,R,i),tl=[];
     actFx(o,v,x,i);}
   if(tubeOK(R,i)){o.adj=true;o.sec="";o.tube=true;o.rr="12";o.cric=!tbState(R,i).some(T=>T.att.some(a=>a[0]==="ok"||a[0]==="fixed"));if(!isNaN(N("spo2")))S("spo2",Math.min(99,N("spo2")+8))}
   return o}
-function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return["pack","press"];if(isUnc(c0))return["jt","intub","mouth","vent"];
+function critActs(c0){const s=c0.src;if(S_CAT.includes(s))return["cat"];if(S_JUNC.includes(s))return["pack","press","foley"];if(isUnc(c0))return["jt","intub","mouth","vent"];
   if(s==="j1")return["sit","mouth"];if(S_RESP.includes(s))return["sit","drain","o2","chest"];if(shockish(c0)||c0.rad!=="חזק")return["iv","plasma","io"];return null}
 function firstTx(x,R,i){if(!x||!R)return 0;const c0=x.cas[i],a=critActs(c0);let t=0;
   for(const r of ckRows(x,R)){if(!(r.ci===-1||r.ci===i))continue;const q=actOf(r.t);if(!q||(a&&!a.includes(q)))continue;if(!t||r.at<t)t=r.at}return t}
@@ -1693,7 +1693,7 @@ const relKey=(key,x,R)=>{const w=relWho(key,x,R);return !w||w.length>0};
 function rowVit(t,x,k,ci){const m=ROWV.find(([r])=>r.test(t));if(!m||!x.cas||!x.cas.length)return"";const L=(RUN.meas&&RUN.meas[k])||[];
   const last=L[L.length-1],nm=(e,j)=>x.cas.length>1?`<i>${x.cas[e.ix?e.ix[j]:j].n}</i>`:"";
   return `<span class="rv">${last?last.v.map((v,j)=>`<em class="v-${v.c}">${nm(last,j)}${esc(v.t)}</em>`).join(""):`<em class="v-none">עוד לא נמדד</em>`}<button type="button" class="mbtn" data-meas="${k}" data-mk="${m[1]}" data-ci="${ci}">${L.length?"מדידה חוזרת":"מדידה"}</button></span>${L.length>1?`<span class="mh">${L.slice(0,-1).reverse().map(e=>`<span>${fmtT(e.t)} · ${e.v.map(v=>esc(v.t)).join(" / ")}</span>`).join("")}</span>`:""}`}
-const BONUS=new Set(["פלגיל (מטרונידזול) 500 מ״ג ב-100 מ״ל IV – פגיעה חודרת בראש או בבטן","ראש מורם ב-30° בפגיעת ראש","ראש מורם ב-30°","כריכת אגן לפי התוויה","בדיקת עור – צבע, חום והזעה","פולי – דימום מאזור מעבר שלא ניתן לפאקינג","העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
+const BONUS=new Set(["פלגיל (מטרונידזול) 500 מ״ג ב-100 מ״ל IV – פגיעה חודרת בראש או בבטן","ראש מורם ב-30° בפגיעת ראש","ראש מורם ב-30°","כריכת אגן לפי התוויה","בדיקת עור – צבע, חום והזעה","העשרה בחמצן – אם יש","ראש – סימני חבלה","בדיקת אישונים","צווארון בחשד לפגיעה בעמש״צ","טיפול בכאב",
  "דיווח עדכון","דיווח עדכון והאצת הפינוי","דיווח ובקשה להאיץ את הפינוי","ראש מורם ב-30°","חימום נוזלים בקינפלו",
  "הערכת כאב 1–10","קטמין או מורפיום לפי התוויה","קיבוע הגפה","עדכון הדיווח ותיעוד ב-101","נונין לסטורציה מהאוזן","וריד שני – סקר שניוני","אנטיביוטיקה בפציעה חודרת – פינוי צפוי מעל שעה מהפציעה"]);
 const isBonus=t=>BONUS.has(t)||(typeof t==="string"&&t.endsWith("\u2060"));
@@ -1868,10 +1868,11 @@ function rpSummary(x){const R=x.run,dur=elapsed(R),T=R.tri||{};
 function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")return rpSummary(x);if(x.tabs&&!x.scope)return tabSummary(x);setDiff(x);const B=blocksFor(x),dur=elapsed(R);
   B.forEach((b,bi)=>{b.sh=b.it.map((t,ii)=>!!R.ck[bi+"-"+ii]||AUTH_T.has(t)||relKey(b.ks&&b.ks[ii],x,R)||isBonus(t)&&!t.endsWith(RND)&&!["pupil","iv2","junc"].includes(b.ks[ii]))});
   const miss=[],bmiss=[],late=[],good=[],fullB=[],blk=[];let prev=0,mA=0,mD=0,bA=0,bD=0;
-  const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else{mA++;if(R.ck[k])mD++}};
+  const ckA=new Set(ckRows(x,R).map(r=>actOf(r.t))),altOK=t=>{const a=actOf(t);return a==="foley"||(a==="pack"&&ckA.has("foley"))};
+  const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else if(R.ck[k]||!altOK(t)){mA++;if(R.ck[k])mD++}};
   B.forEach((b,bi)=>{b.it.forEach((t,ii)=>{const d=fcEarly(t,R.ck[bi+"-"+ii],b.it.map((q,qi)=>[q,R.ck[bi+"-"+qi]]));if(d)late.push(`חבישת FC ${fmtT(d)} אחרי הפאקינג – פחות מ-3 דקות`)});if(!b.sh.some(Boolean))return;
     b.it.forEach((t,ii)=>{if(b.sh[ii])cnt(t,bi+"-"+ii)});
-    const ts=b.it.map((_,ii)=>R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
+    const ts=b.it.map((_,ii)=>R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]&&!altOK(t)),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
     if(m.length)miss.push(`${b.l} · ${b.n}: ${m.join(" · ")}`);else if(b.it.some((t,ii)=>b.sh[ii]&&!isBonus(t)))fullB.push(`${b.l} · ${b.n}`);if(bm.length)bmiss.push(`${b.l}: ${bm.join(" · ")}`);
     const st={l:b.l,n:b.n,A:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)).length,D:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&R.ck[bi+"-"+ii]).length,m,tm:null,t:b.t};blk.push(st);
     if(!m.length&&ts.length){const end=Math.max(...ts),d=Math.max(0,end-prev);if(b.t){st.tm=d;(d<=b.t?good:late).push(`${b.l} · ${b.n}: ${fmtT(d)} (יעד ${b.t} שנ׳)`)}prev=Math.max(prev,end)}});
