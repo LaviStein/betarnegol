@@ -697,7 +697,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="16.12 22:58";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="21.12 13:31";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -725,7 +725,13 @@ function unitPop(){const el=document.createElement("div");el.id="unsheet";el.cla
   const skip=()=>{try{const st=JSON.parse(localStorage.getItem("drills_unit_sum")||"null");const n=load().filter(q=>q.status==="done"&&!q.part).length;localStorage.setItem("drills_unit_sum",JSON.stringify({n,k:(st?st.k:0)+1}))}catch(e){}el.remove()};
   const ok=()=>{if(!unitSave(i.value)){i.focus();return}el.querySelector(".pin").innerHTML=`<b class="lvh" style="padding:0;text-align:center">✓ נשמר – ${esc(myUnit())}</b><p class="note" style="text-align:center;margin:6px 0 0">מעכשיו התרגולים שלכם נספרים ליחידה. אפשר לשנות ב״תורגל לאחרונה״.</p>`;setTimeout(()=>el.remove(),1600)};
   $("#ucok").onclick=ok;i.onkeydown=k=>{if(k.key==="Enter")ok()};el.onclick=e=>{if(e.target===el||e.target.closest(".lvx,#ucno"))skip()}}
-function feedPush(x){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30)return;const sc=scOf(x)||[];fbReady().then(db=>{if(!db)return;try{const r=db.ref(FEED).push({t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&x.fb!=="rp"?x.score.pct:null,wk:x.who,sk:x.scen||null,lk:x.loc||null,d:x.diff||"mid",u:myUnit()||null,s:(SUMTXT||"").replace(/\n+\*הערות[:*][\s\S]*$/,"").slice(0,3500)||null});FKEY[x.id]=r.key;r.catch(()=>{})}catch(e){}})}catch(e){}}
+// משוב נפגעים מדומים: המשובים מגיעים מהטלפונים שלהם אחרי הסיום – מחכים להם (עד 3 דק׳) ורק אז שולחים לרשימה עם הציון
+var FPEND={};
+function feedPush(x,force){try{if(!FB_CONFIG||x.part||!x.run||elapsed(x.run)<30||FKEY[x.id])return;const rp=x.fb==="rp";
+  if(rp&&!force&&!(x.score&&x.score.got&&x.score.got>=x.score.of)){if(!FPEND[x.id])FPEND[x.id]=setTimeout(()=>{delete FPEND[x.id];const l=load(),q=l.find(z=>z.id===x.id);if(!q||FKEY[q.id])return;const sv=[SCORE,SUMTXT];try{runSummary(q);feedPush({...q,score:{...SCORE}},true)}finally{[SCORE,SUMTXT]=sv}},180000);return}
+  if(FPEND[x.id]){clearTimeout(FPEND[x.id]);delete FPEND[x.id]}
+  const sc=scOf(x)||[],P={t:Date.now(),sc:sc[2]||"",m:mechOf(sc),w:WHO[x.who].name,l:x.loc&&LOC[x.loc]?LOC[x.loc].n:"",n:x.cas.length,p:x.score&&(!rp||x.score.got)?x.score.pct:null,fb:rp?"rp":null,wk:x.who,sk:x.scen||null,lk:x.loc||null,d:x.diff||"mid",u:myUnit()||null,s:(SUMTXT||"").replace(/\n+\*הערות[:*][\s\S]*$/,"").slice(0,3500)||null};
+  FKEY[x.id]="…";fbReady().then(db=>{if(!db){delete FKEY[x.id];return}try{const r=db.ref(FEED).push(P);FKEY[x.id]=r.key;r.catch(()=>{})}catch(e){delete FKEY[x.id]}})}catch(e){}}
 function feedWatch(){if(!FB_CONFIG||FEEDW)return;FEEDW=1;fbReady().then(db=>{if(!db)return;try{db.ref(FEED).limitToLast(120).on("value",sn=>{FEEDD=Object.values(sn.val()||{}).filter(q=>q&&q.t).sort((a,b)=>b.t-a.t);const el=$("#feed");if(el)el.innerHTML=feedHTML()})}catch(e){}})}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"עכשיו":m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.round(m/60)} שע׳`:(Math.round(m/1440)===1?"אתמול":`לפני ${Math.round(m/1440)} ימים`)};
 let FDI=0,FDT=null;const fdLine=q=>`<span class="fdt">${q.u?`<i class="fdu">${esc(q.u)}</i>`:""}<b>${esc(q.sc)}</b> · ${esc([q.w,q.l].filter(Boolean).join(" · "))}</span>${q.p!=null?`<em class="${q.p>=80?"ok":"bad"}">${q.p}%</em>`:""}<small>${ago(q.t)}</small>`;
@@ -746,7 +752,7 @@ function fdRepeat(q){const ids=fdIds(q);if(!ids)return;const el=$("#fdsheet");if
 function fdBody(){const L=(FEEDD||[]).slice(0,40),u=myUnit();
   if(FDV!=null&&L[FDV]){const q=L[FDV],ok=!!fdIds(q);
     return {h:`<button type="button" class="fdhb" data-fdb="1" aria-label="חזרה">›</button><b>סיכום תרגול</b>`,
-      b:`<div class="fdcard"><b>${esc(q.sc)}</b><div class="fdchips">${q.u?`<span class="u">${esc(q.u)}</span>`:""}${[q.w,q.l,q.n?(q.n===1?"פצוע אחד":q.n+" פצועים"):"",ago(q.t)].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("")}</div>${q.p!=null?`<div class="fdsc ${q.p>=80?"ok":"bad"}"><em>${q.p}%</em><span>${q.p>=80?"עבר":"לא עבר"} · נדרש 80%</span></div>`:""}</div>
+      b:`<div class="fdcard"><b>${esc(q.sc)}</b><div class="fdchips">${q.u?`<span class="u">${esc(q.u)}</span>`:""}${[q.w,q.l,q.n?(q.n===1?"פצוע אחד":q.n+" פצועים"):"",q.fb==="rp"?"משוב נפגעים":"",ago(q.t)].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("")}</div>${q.p!=null?`<div class="fdsc ${q.p>=80?"ok":"bad"}"><em>${q.p}%</em><span>${q.p>=80?"עבר":"לא עבר"} · נדרש 80%</span></div>`:""}</div>
         ${q.s?`<div class="fsum">${fmtSum(q.s)}</div>`:`<p class="note" style="margin-top:12px">לתרגול הזה אין סיכום מפורט – הוא הסתיים לפני שהוספנו את האפשרות. תרגולים שמסתיימים מעכשיו יופיעו עם סיכום מלא.</p>`}`,
       f:ok?`<button type="button" class="btn" data-fdre="${FDV}">תרגול באותו תרחיש</button>`:""}}
   return {h:`<b>תורגל לאחרונה אצל כולם</b>`,
@@ -1847,13 +1853,14 @@ function rpSummary(x){const R=x.run,dur=elapsed(R),T=R.tri||{};
   const rows=x.cas.map(c=>{const f=rpEff(x,c),ms=f.items.filter((_,k)=>f.done[k]==null&&!f.bon[k]),mg=[];f.items.forEach((t,k)=>{if(f.done[k]!=null||f.bon[k])return;const L=f.blk[k]||"";let g=mg.find(q=>q.l===L);if(!g)mg.push(g={l:L,it:[]});g.it.push(t)});const ds=f.items.map((q,k)=>[q,f.done[k]]).filter(q=>q[1]!=null).sort((a,b)=>a[1]-b[1]);return {c,f,ms,mg,ds,pc:f.tot?Math.round(f.dn/f.tot*100):0,has:f.on||f.self||f.dn>0}});
   const got=rows.filter(q=>q.has),avg=got.length?Math.round(got.reduce((a,q)=>a+q.pc,0)/got.length):0,pass=avg>=80;
   const MC=mceOf(x);let MS=null,EV={lines:[],rep:[],bad:[]};if(MC){const sv=[SCORE,SUMTXT];runSummary({...x,scope:"scene",fb:"tr"});MS={...SCORE};[SCORE,SUMTXT]=sv;EV=evSum2(x,R,true)}
-  SCORE={pct:avg,bD:0,bA:0,mi:rows.flatMap(q=>q.ms),er:0,part:null};
+  SCORE={pct:avg,bD:0,bA:0,mi:rows.flatMap(q=>q.ms),er:0,part:null,got:got.length,of:rows.length};
   const who=q=>q.f.self?"המדריך":"נפגע מדומה";
   SUMTXT=[`*סיכום תרגול – ${nameOf(x)}*`,`⏱ ${fmtT(dur)} · בוצע ${got.length?avg+"%":"—"} מהפעולות`,
     ...(trs.length?["","*טריאז׳*",...trs.map(q=>(q.ok?"✅ ":"❌ ")+q.t.replace(/ ✓$/,""))]:[]),
     ...(MC?["",`*ניהול האירוע:* ${MS.pct}%`,...(MS.mi||[]).slice(0,8).map(m=>"❌ "+m),`📻 דיווחים: ${EV.rep.length?EV.rep.map(fmtT).join(", "):"לא סומן"}`,...EV.lines.map(t=>"🚁 "+t),...EV.bad.map(t=>"🔸 "+t)]:[]),
     ...rows.flatMap(q=>["",`*${pN(q.c)} – ${q.c.t}* (${who(q)})`,q.has?`${q.f.dn}/${q.f.tot} בוצעו (${q.pc}%)`:"לא התקבל משוב",...(q.has&&q.ms.length?["לא בוצע:",...q.mg.flatMap(g=>g.it.map(m=>`• ${g.l&&g.l!=="⚡"?g.l+" – ":""}${m}`))]:[])]),
     ...(R.notes.length?["","*הערות*",...R.notes.map(n=>`${fmtT(n.el)} – ${n.t}`)]:[])].join("\n");
+  if(R.end&&FPEND[x.id]&&got.length>=rows.length){const sx={...x,score:{...SCORE}};feedPush(sx,true)}
   const card=q=>{const c=q.c,lvl=q.pc>=80?"ok":q.pc>=50?"mid":"bad";return `<div class="rpsc tri-${c.tri}"><div class="rpsh"><span class="no">${c.n}</span><div class="rpst2"><b>${esc(c.t)}</b><small>${TRI[c.tri]} · ${who(q)}</small></div>${q.has?`<em class="${lvl}">${q.pc}%</em>`:""}</div>
     ${q.has?`<div class="rpbar2 ${lvl}"><i style="width:${q.pc}%"></i></div><p class="rpcount">בוצעו ${q.f.dn} מתוך ${q.f.tot}${q.f.btot?` · סבב טיפולי (בונוס) ${q.f.bdn}/${q.f.btot}`:""}</p>
     ${q.ms.length?`<details class="rpms"${q.ms.length<=8?" open":""}><summary><b>לא בוצע (${q.ms.length})</b><span class="rpch">${q.mg.map(g=>`<i>${esc(g.l||"·")} ${g.it.length}</i>`).join("")}</span><em>הצגה</em></summary>${q.mg.map(g=>`<div class="rpg">${g.l?`<span class="rpl">${esc(g.l)}</span>`:"<span></span>"}<ul>${g.it.map(m=>`<li>${esc(m.replace(/^⚡ /,""))}</li>`).join("")}</ul></div>`).join("")}</details>`:`<p class="rpall">✓ בוצעו כל הפעולות</p>`}
