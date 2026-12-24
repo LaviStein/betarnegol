@@ -703,7 +703,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 02:25";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 02:35";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1178,7 +1178,7 @@ const EVB_LAY={
  ivout:[["ניסו שוב לפתוח וריד","med"],["הכניסו מחט לעצם (IO)","mtb"]],
  nopx:[["בדקו לך דופק ביד","med"],["שמו שוב פאלס","med"],["מדדו לחץ דם","mtb"],["שמו מד סטורציה על האוזן","tg"],["נתנו לך עירוי או פלזמה","mtb"]]};
 function rpEvTick(){if(!RP.on)return;RP.evs=RP.evs||[];const t=rpNow(),due=[90,210][RP.evs.length];if(due==null||t<due)return;
-  const used=RP.evs.map(e=>e.id),c=RP.c,pool=EVT.filter(e=>e.w&&!e.g&&e.id!=="ppv"&&!used.includes(e.id)&&!(e.min&&t<e.min)&&!(e.id==="cold"&&RP.items.some(([q],i)=>/כיסו/.test(q)&&RP.done[i]!=null))&&e.w(c)>0);if(!pool.length){RP.evs.push({id:"",t});return}
+  const used=RP.evs.map(e=>e.id),c=(()=>{try{return {...rpCas(),src:RP.c.src,tri:RP.c.tri}}catch(_){return RP.c}})(),pool=EVT.filter(e=>e.w&&!e.g&&e.id!=="ppv"&&!used.includes(e.id)&&!(e.min&&t<e.min)&&!(e.id==="cold"&&RP.items.some(([q],i)=>/כיסו/.test(q)&&RP.done[i]!=null))&&e.w(c)>0);if(!pool.length){RP.evs.push({id:"",t});return}
   const tot=pool.reduce((a,e)=>a+e.w(c),0);let r=Math.random()*tot,e=pool[0];for(const q of pool){r-=q.w(c);if(r<=0){e=q;break}}
   RP.evs.push({id:e.id,t:Math.round(t)});(EVB_LAY[e.id]||EVB[e.id]||[]).filter(([q,l])=>lvOK(l,RP.w,q)).forEach(([q])=>RP.items.push(["⚡ "+q,""]));try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(_){}drawRP()}
 const rpWorse=()=>{if(RP.c.tri!=="u"||rpNow()<=180)return false;const a=critActs(RP.c)||[];const idx=RP.items.map((q,i)=>a.includes(actOf(q[2]||""))?i:-1).filter(i=>i>=0);return idx.length>0&&!idx.some(i=>RP.done[i]!=null)};
@@ -1474,7 +1474,7 @@ const EVT=[
   exp:[["AVPU חוזר","med"],["JT והחדרת AW לפי התוויה","med"],["הערכת נשימה ודופק","med"],["אינטובציה לפי התוויה וקפנוגרפיה","mtb"],["דיווח והאצת הפינוי","med"]]},
  {id:"cold",n:"רעד וקור",min:150,w:c=>alive(c)?1:0,see:"הפצוע רועד ואומר שקר לו",
   exp:[["כיסוי ובידוד מהקרקע","med"],["שמיכה או ערכת חימום","med"],["חימום נוזלים בקינפלו","tg"]]},
- {id:"pain",n:"כאב עז",w:c=>alive(c)&&PAIN.includes(c.src)&&c.avpu==="A"?3:0,see:"הפצוע צורח מכאבים ומבקש שיעזרו לו",adj:{hr:10},
+ {id:"pain",n:"כאב עז",eff:1,w:c=>alive(c)&&PAIN.includes(c.src)&&c.avpu==="A"&&!shockish(c)&&c.rad!=="לא נמוש"?3:0,see:"הפצוע צורח מכאבים ומבקש שיעזרו לו",adj:{hr:10},
   exp:[["הערכת כאב (1–10) והתוויות","med"],["אקטיק לפי התוויות","med"],["קטמין או מורפיום לפי התוויה","mtb"],["קיבוע הגפה","med"]]},
  {id:"ivout",n:"הווריד יצא",min:150,w:c=>alive(c)&&c.tri==="u"?1:0,see:"הווריד נשלף בזמן ההזזה – אין עירוי",
   exp:[["ניסיון חוזר – עד 2 ניסיונות למטפל, 4 לפצוע","med"],["גישה תוך-גרמית (IO) אם אין וריד","mtb"],["EZ-IO במיקום הנכון: Tibia או Humerus","tg"]]},
@@ -1907,7 +1907,7 @@ function runSummary(x){const R=x.run;if(!R||!R.end)return"";if(x.fb==="rp")retur
   const cnt=(t,k)=>{if(isBonus(t)){bA++;if(R.ck[k])bD++}else if(R.ck[k]||!altOK(t)){mA++;if(R.ck[k])mD++}};
   B.forEach((b,bi)=>{b.it.forEach((t,ii)=>{const d=fcEarly(t,R.ck[bi+"-"+ii],b.it.map((q,qi)=>[q,R.ck[bi+"-"+qi]]));if(d)late.push(`חבישת FC ${fmtT(d)} אחרי הפאקינג – פחות מ-3 דקות`)});if(!b.sh.some(Boolean))return;
     b.it.forEach((t,ii)=>{if(b.sh[ii])cnt(t,bi+"-"+ii)});
-    const ts=b.it.map((_,ii)=>R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]&&!altOK(t)),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
+    const ts=b.it.map((q,ii)=>/^חבישת FC מעל/.test(q)?0:R.ck[bi+"-"+ii]).filter(Boolean),m=b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&!R.ck[bi+"-"+ii]&&!altOK(t)),bm=b.it.filter((t,ii)=>b.sh[ii]&&isBonus(t)&&!R.ck[bi+"-"+ii]);
     if(m.length)miss.push(`${b.l} · ${b.n}: ${m.join(" · ")}`);else if(b.it.some((t,ii)=>b.sh[ii]&&!isBonus(t)))fullB.push(`${b.l} · ${b.n}`);if(bm.length)bmiss.push(`${b.l}: ${bm.join(" · ")}`);
     const st={l:b.l,n:b.n,A:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)).length,D:b.it.filter((t,ii)=>b.sh[ii]&&!isBonus(t)&&R.ck[bi+"-"+ii]).length,m,tm:null,t:b.t};blk.push(st);
     if(!m.length&&ts.length){const end=Math.max(...ts),d=Math.max(0,end-prev);if(b.t){st.tm=d;(d<=b.t?good:late).push(`${b.l} · ${b.n}: ${fmtT(d)} (יעד ${b.t} שנ׳)`)}prev=Math.max(prev,end)}});
