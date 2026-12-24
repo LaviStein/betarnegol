@@ -703,7 +703,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 02:35";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 02:45";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1283,7 +1283,7 @@ const uscBlocks=(x,b)=>{let SR=(SCN.find(z=>z[0]===x.scen)||[])[6];if(!SR&&!(x.c
   const sr=nd(SR.req);if(sr.length&&(x.scope==="scene"||!x.scope||(x.allCas||x.cas||[]).length===1)&&!x.rpx&&!(x.mcl&&!sceneMgr(x)))b.push({l:"⚑",n:"דגשי התרחיש – זירה",it:sr.slice(),ks:sr.map(()=>"")});return b};
 const blocksFor0=x=>{if(x.scope==="cas"&&mceOf(x))return mceCasBlocks(x);const pelvInd=(x.cas||[]).some(c=>isS(c,S_PELV)||isS(c,["g11"])||(c.proc||[]).includes("pelv"));let b=XB.map(k=>{const f=k.it.filter(([t,l])=>lvOK(l,x.who)||eqOK(t,x));return {...k,it:f.map(([t])=>pelvInd&&t==="כריכת אגן לפי התוויה"?"כריכת אגן בהתאם להתוויות":t),ks:f.map(r=>r[2]||"")}}).filter(k=>k.it.length);
   if(x.scope==="scene")b=[];if(x.scope==="scene"&&x.mcl&&!sceneMgr(x))return b;
-  if(x.who==="taagad"&&x.cas&&x.cas.length>=3)b.unshift({l:"אר״ן",n:"ניהול אירוע רב נפגעים",it:MCE});return b};
+  if(x.who!=="mahlaka"&&x.cas&&x.cas.length>=3)b.unshift({l:"אר״ן",n:"ניהול אירוע רב נפגעים",it:MCE});return b};
 let RUN=null,runT=null,TAB="ck";
 /* טאבים: כשהמדריך ממשב כמה פצועים – טאב "ניהול אירוע" (משותף) וטאב לכל פצוע עם צ׳קליסט משלו */
 let TABI=null,RUNM=null;const TSCR={};
