@@ -71,7 +71,7 @@ main{padding-block:20px 130px}
 .fdme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px;font-size:13.5px;color:var(--mut)}.fdme input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Heebo}
 .fdbk{margin-bottom:6px}.fsum{margin-top:10px;font-size:14.5px;line-height:1.55}.fsl.b{color:var(--red)}.fsl.g{color:var(--ok)}.fsp{height:8px}
 
-.eqb{margin:0 0 14px}.eqs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eqbx{margin:0 0 14px}.eqs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .eqt{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 15px Heebo;cursor:pointer}.eqt span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--soft);font:900 14px Heebo}.eqt.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}.eqt.on span{background:var(--ok);color:#fff}
 
 .shr{display:inline-block;margin-inline-start:6px;font:700 11px Heebo;color:var(--mut);background:var(--soft);border-radius:99px;padding:1px 7px;vertical-align:middle}
@@ -702,7 +702,7 @@ const SCN=[
 
 const BASE=/claude\.ai|claudeusercontent/.test(location.host)||location.protocol==="file:"?"https://claude.ai/artifact/7F9zoKcSNt95ZUTxarLLXh":location.origin+location.pathname;
 /* ---- סנכרון בזמן אמת (Firebase). בלי הגדרות – האתר עובד כמו קודם, עם העתק-הדבק ---- */
-const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 01:25";
+const FB_CONFIG={apiKey:"AIzaSyAQTkHBV0spbIstszS6fxx26HsuRlJTUEI",authDomain:"x-care-485e3.firebaseapp.com",databaseURL:"https://x-care-485e3-default-rtdb.europe-west1.firebasedatabase.app",projectId:"x-care-485e3",storageBucket:"x-care-485e3.firebasestorage.app",messagingSenderId:"213439680378",appId:"1:213439680378:web:caca49f078fcb94cfa90c3"};const BUILD="25.12 01:35";
 let FBDB=null,FBP=null,FBSUB=null,LIVE={};
 function fbReady(){if(!FB_CONFIG)return Promise.resolve(null);if(FBP)return FBP;
   const add=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
@@ -1215,7 +1215,7 @@ function drawRP(){const c=RP.c,w=rpWorse(),y0=scrollY,again=!!document.querySele
 let SCALE=0.4;            // זמני פינוי בתרגול = 40% מהזמן האמיתי, כדי שתרגול לא ייקח חצי שעה
 let WORSE_AT=120;         // פצוע דחוף שלא קיבל את הטיפול הראשון שלו – מחמיר אחרי 2 דקות תרגול
 const DSH={easy:"החמרה איטית · פינוי מהיר",mid:"קצב רגיל",hard:"החמרה מהירה · פינוי ארוך"};
-const eqHTML=x=>!MH(x.who)?"":`<div class="eqb"><div class="dfh"><b>ציוד נוסף</b><span>${x.who==="lorem"?"מד לחץ דם, פלזמה ו-TXA כבר כלולים. חמצן – רק אם יש":"מוסיף את הפעולה לצ׳קליסט ואת המדד לפצועים"}</span></div><div class="eqs">${(x.who==="lorem"?[["o2","חמצן"]]:[["o2","חמצן"],["bp","מד לחץ דם"]]).map(([k,n])=>{const on=!!(x.eq&&x.eq[k]);return `<button type="button" class="eqt ${on?"on":""}" data-eq="${k}"><span>${on?"✓":"+"}</span>${n}</button>`}).join("")}</div></div>`;
+const eqHTML=x=>!MH(x.who)?"":`<div class="eqbx"><div class="dfh"><b>ציוד נוסף</b><span>${x.who==="lorem"?"מד לחץ דם, פלזמה ו-TXA כבר כלולים. חמצן – רק אם יש":"מוסיף את הפעולה לצ׳קליסט ואת המדד לפצועים"}</span></div><div class="eqs">${(x.who==="lorem"?[["o2","חמצן"]]:[["o2","חמצן"],["bp","מד לחץ דם"]]).map(([k,n])=>{const on=!!(x.eq&&x.eq[k]);return `<button type="button" class="eqt ${on?"on":""}" data-eq="${k}"><span>${on?"✓":"+"}</span>${n}</button>`}).join("")}</div></div>`;
 const diffHTML=x=>{const cur=x.diff||"mid";return `<div class="dfc"><div class="dfh"><b>רמת קושי</b><span>משנה את קצב ההחמרה, כמות האירועים וזמן הפינוי</span></div><div class="dfs">${Object.entries(DIFF).map(([k,v],i)=>`<button class="df df-${k}${cur===k?" on":""}" data-diff="${k}"><i class="dbar">${[0,1,2].map(j=>`<b class="${j<=i?"f":""}"></b>`).join("")}</i><strong>${v.n}</strong></button>`).join("")}</div></div>`};
 const DIFF={easy:{n:"קל",w:180,s:.3,m:2,g:[150,240],d:"החמרה איטית, מעט אירועים, פינוי מהיר"},mid:{n:"בינוני",w:120,s:.4,m:4,g:[110,180],d:"כמו עד עכשיו"},hard:{n:"קשה",w:75,s:.55,m:6,g:[70,120],d:"החמרה מהירה, הרבה אירועים, פינוי ארוך"}};
 function setDiff(x){const d=DIFF[(x&&x.diff)||"mid"]||DIFF.mid;WORSE_AT=d.w;SCALE=d.s;EVMAX=d.m;EVG=d.g}
